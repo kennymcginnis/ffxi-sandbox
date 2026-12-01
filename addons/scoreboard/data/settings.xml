@@ -67,4 +67,12 @@
         <showfellow>true</showfellow>
         <visible>false</visible>
     </global>
+    <taylormade>
+        <display>
+            <pos>
+                <x>1388</x>
+                <y>78</y>
+            </pos>
+        </display>
+    </taylormade>
 </settings>

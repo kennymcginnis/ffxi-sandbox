@@ -25,101 +25,179 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.]]
 
-_addon.name = 'MyHome'
-_addon.author = 'from20020516'
-_addon.version = '1.1.2'
-_addon.commands = {'myhome','mh','warp'}
+_addon.name = "MyHome"
+_addon.author = "from20020516"
+_addon.version = "1.1.2"
+_addon.commands = { "myhome", "mh", "warp" }
 
-require('logger')
-extdata = require('extdata')
-res_bags = require('resources').bags
+require("logger")
+extdata = require("extdata")
+res_bags = require("resources").bags
 
 log_flag = true
 
 lang = string.lower(windower.ffxi.get_info().language)
 item_info = {
-    [1]={id=28540,japanese='デジョンリング',english='"Warp Ring"',slot=13},
-    [2]={id=17588,japanese='トリートスタッフII',english='"Treat Staff II"',slot=0},
-    [3]={id=17040,japanese='デジョンカジェル',english='"Warp Cudgel"',slot=0},
-    [4]={id=4181,japanese='呪符デジョン',english='"Instant Warp"'}}
+	[1] = { id = 28540, japanese = "デジョンリング", english = '"Warp Ring"', slot = 13 },
+	[2] = { id = 17588, japanese = "トリートスタッフII", english = '"Treat Staff II"', slot = 0 },
+	[3] = { id = 17040, japanese = "デジョンカジェル", english = '"Warp Cudgel"', slot = 0 },
+	[4] = { id = 4181, japanese = "呪符デジョン", english = '"Instant Warp"' },
+}
 
 function search_item()
-    if windower.ffxi.get_player().status > 1 then
-        log('You cannot use items at this time.')
-        return
-    end
+	if windower.ffxi.get_player().status > 1 then
+		log("You cannot use items at this time.")
+		return
+	end
 
-    local item_array = {}
-    local get_items = windower.ffxi.get_items
-    local set_equip = windower.ffxi.set_equip
-    
-    for bag_id in pairs(res_bags:equippable(true)) do
-        local bag = get_items(bag_id)
-        for _,item in ipairs(bag) do
-            if item.id > 0  then
-                item_array[item.id] = item
-                item_array[item.id].bag = bag_id
-                item_array[item.id].bag_enabled = bag.enabled
-            end
-        end
-    end
-    for index,stats in pairs(item_info) do
-        local item = item_array[stats.id]
-        if item and item.bag_enabled then
-            local ext = extdata.decode(item)
-            local enchant = ext.type == 'Enchanted Equipment'
-            local recast = enchant and ext.charges_remaining > 0 and math.max(ext.next_use_time+18000-os.time(),0)
-            local usable = recast and recast == 0
-            log(stats[lang],usable and '' or recast and recast..' sec recast.')
-            if usable or ext.type == 'General' then
-                if enchant and item.status ~= 5 then --not equipped
-                    set_equip(item.slot,stats.slot,item.bag)
-                    repeat --waiting cast delay
-                        coroutine.sleep(1)
-                        local ext = extdata.decode(get_items(item.bag,item.slot))
-                        local delay = ext.activation_time+18000-os.time()
-                        if delay > 0 then
-                            log(stats[lang],delay)
-                        elseif log_flag then
-                            log_flag = false
-                            log('Item use within 3 seconds..')
-                        end
-                    until ext.usable or delay > 30
-                end
-                windower.chat.input('/item '..windower.to_shift_jis(stats[lang])..' <me>')
-                break;
-            end
-        elseif item and not item.bag_enabled then
-            log('You cannot access '..stats[lang]..' from ' .. res_bags[item.bag].name ..' at this time.')
-        else
-            log('You don\'t have '..stats[lang]..'.')
-        end
-    end
+	local item_array = {}
+	local get_items = windower.ffxi.get_items
+	local set_equip = windower.ffxi.set_equip
+
+	for bag_id in pairs(res_bags:equippable(true)) do
+		local bag = get_items(bag_id)
+		for _, item in ipairs(bag) do
+			if item.id > 0 then
+				item_array[item.id] = item
+				item_array[item.id].bag = bag_id
+				item_array[item.id].bag_enabled = bag.enabled
+			end
+		end
+	end
+	for index, stats in pairs(item_info) do
+		local item = item_array[stats.id]
+		if item and item.bag_enabled then
+			local ext = extdata.decode(item)
+			local enchant = ext.type == "Enchanted Equipment"
+			local recast = enchant and ext.charges_remaining > 0 and math.max(ext.next_use_time + 18000 - os.time(), 0)
+			local usable = recast and recast == 0
+			log(stats[lang], usable and "" or recast and recast .. " sec recast.")
+			if usable or ext.type == "General" then
+				if enchant and item.status ~= 5 then --not equipped
+					set_equip(item.slot, stats.slot, item.bag)
+					repeat --waiting cast delay
+						coroutine.sleep(1)
+						local ext = extdata.decode(get_items(item.bag, item.slot))
+						local delay = ext.activation_time + 18000 - os.time()
+						if delay > 0 then
+							log(stats[lang], delay)
+						elseif log_flag then
+							log_flag = false
+							log("Item use within 3 seconds..")
+						end
+					until ext.usable or delay > 30
+				end
+				windower.chat.input("/item " .. windower.to_shift_jis(stats[lang]) .. " <me>")
+				break
+			end
+		elseif item and not item.bag_enabled then
+			log("You cannot access " .. stats[lang] .. " from " .. res_bags[item.bag].name .. " at this time.")
+		else
+			log("You don't have " .. stats[lang] .. ".")
+		end
+	end
 end
 
-windower.register_event('addon command',function(...)
-    local args = T{...}
-    local cmd = args[1]
-    if cmd == 'all' then
-        windower.chat.input('//myhome')
-        windower.send_ipc_message('myhome')
-    else
-    local player = windower.ffxi.get_player()
-    local get_spells = windower.ffxi.get_spells()
-    local has_blm_17 = (player.main_job_id == 4 and player.main_job_level >= 17) or (player.sub_job_id == 4 and player.sub_job_level >= 17)
-    local spell = has_blm_17
-        and (get_spells[261] and player.vitals.mp >= 100 and {japanese='デジョン',english='"Warp"'}
-        or get_spells[262] and player.vitals.mp >= 150 and {japanese='デジョンII',english='"Warp II"'})
-        if spell then
-            windower.chat.input('/ma '..windower.to_shift_jis(spell[lang])..' <me>')
-        else
-            search_item()
-        end
-    end
+local function use_home()
+	local player = windower.ffxi.get_player()
+	local get_spells = windower.ffxi.get_spells()
+	local has_blm_17 = (player.main_job_id == 4 and player.main_job_level >= 17) or (player.sub_job_id == 4 and player.sub_job_level >= 17)
+	local spell = has_blm_17
+		and (
+			get_spells[261] and player.vitals.mp >= 100 and { japanese = "デジョン", english = '"Warp"' }
+			or get_spells[262] and player.vitals.mp >= 150 and { japanese = "デジョンII", english = '"Warp II"' }
+		)
+	if spell then
+		windower.chat.input("/ma " .. windower.to_shift_jis(spell[lang]) .. " <me>")
+	else
+		search_item()
+	end
+end
+
+local function can_warp_ii(player)
+	local has_blm_40 = (player.main_job_id == 4 and player.main_job_level >= 40) or (player.sub_job_id == 4 and player.sub_job_level >= 40)
+	local recasts = windower.ffxi.get_spell_recasts()
+	return has_blm_40 and windower.ffxi.get_spells()[262] and player.vitals.mp >= 150 and recasts and recasts[262] == 0
+end
+
+local function execute_warp_all(caster, target)
+	local player = windower.ffxi.get_player()
+	if player.name == target then
+		return
+	end
+
+	if player.name == caster then
+		local party = windower.ffxi.get_party() or {}
+		if not party.p1 or party.p1.name ~= target then
+			log("Warp II target is no longer in <p1>; warp them manually.")
+			use_home()
+			return
+		end
+		local warp_ii = lang == "japanese" and "デジョンII" or '"Warp II"'
+		windower.chat.input("/ma " .. windower.to_shift_jis(warp_ii) .. " <p1>")
+		coroutine.schedule(function()
+			use_home()
+		end, 11)
+		return
+	end
+
+	use_home()
+end
+
+local request_number = 0
+local pending_requests = {}
+
+windower.register_event("addon command", function(...)
+	local args = T({ ... })
+	if args[1] == "all" then
+		local player = windower.ffxi.get_player()
+		local party = windower.ffxi.get_party() or {}
+		request_number = request_number + 1
+		local id = tostring(request_number)
+		local request = {}
+		pending_requests[id] = request
+		if party.p1 and party.p1.name and can_warp_ii(player) then
+			request.caster = player.name
+			request.target = party.p1.name
+		end
+		windower.send_ipc_message("myhome request " .. player.name .. " " .. id)
+		coroutine.schedule(function()
+			pending_requests[id] = nil
+			local caster = request.caster or "-"
+			local target = request.target or "-"
+			windower.send_ipc_message("myhome execute " .. player.name .. " " .. id .. " " .. caster .. " " .. target)
+			execute_warp_all(caster, target)
+		end, 1)
+	else
+		use_home()
+	end
 end)
 
-windower.register_event('ipc message',function (msg)
-    if msg == 'myhome' then
-        windower.chat.input('//myhome')
-    end
+windower.register_event("ipc message", function(msg)
+	local origin, id = msg:match("^myhome request (%S+) (%d+)$")
+	if origin then
+		local player = windower.ffxi.get_player()
+		local party = windower.ffxi.get_party() or {}
+		if player.name ~= origin and party.p1 and party.p1.name == origin and can_warp_ii(player) then
+			windower.send_ipc_message("myhome offer " .. origin .. " " .. id .. " " .. player.name)
+		end
+		return
+	end
+
+	local caster
+	origin, id, caster = msg:match("^myhome offer (%S+) (%d+) (%S+)$")
+	if origin then
+		local request = pending_requests[id]
+		if origin == windower.ffxi.get_player().name and request and not request.caster then
+			request.caster = caster
+			request.target = origin
+		end
+		return
+	end
+
+	local target
+	origin, id, caster, target = msg:match("^myhome execute (%S+) (%d+) (%S+) (%S+)$")
+	if origin and origin ~= windower.ffxi.get_player().name then
+		execute_warp_all(caster, target)
+	end
 end)

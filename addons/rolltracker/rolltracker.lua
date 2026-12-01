@@ -43,6 +43,78 @@ defaults.luckyinfo = true
 
 settings = config.load(defaults)
 
+local pending_double_up
+
+local function has_buff(current_player, buff_id)
+    for _, id in ipairs(current_player.buffs or {}) do
+        if id == buff_id then
+            return true
+        end
+    end
+    return false
+end
+
+local function snake_eye_ready()
+    local ability = res.job_abilities:with('en', 'Snake Eye')
+    local abilities = windower.ffxi.get_abilities()
+    local recasts = windower.ffxi.get_ability_recasts()
+    if not ability or not abilities or not abilities.job_abilities or not recasts
+        or recasts[ability.recast_id] ~= 0 then
+        return false
+    end
+    for _, id in ipairs(abilities.job_abilities) do
+        if id == ability.id then
+            return true
+        end
+    end
+    return false
+end
+
+local function queue_double_up(roll_num, lucky)
+    local request = { player_id = player.id }
+    pending_double_up = request
+    local high_roll = roll_num == 9 or roll_num == 10
+
+    if roll_num == lucky - 1 or high_roll then
+        coroutine.schedule(function()
+            if pending_double_up ~= request then return end
+            local current_player = windower.ffxi.get_player()
+            if not current_player or current_player.id ~= request.player_id or not has_buff(current_player, 308) then
+                pending_double_up = nil
+                windower.add_to_chat(167, 'RollTracker: Double-Up Chance is no longer available; canceled auto Double Up.')
+                return
+            end
+            if has_buff(current_player, 357) then
+                request.snake_eye = true
+            elseif snake_eye_ready() then
+                request.snake_eye = true
+                windower.add_to_chat(122, 'RollTracker: using Snake Eye before Double Up.')
+                windower.send_command('input /ja "Snake Eye" <me>')
+            elseif high_roll then
+                pending_double_up = nil
+                windower.add_to_chat(122, 'RollTracker: Snake Eye is unavailable; keeping roll ' .. roll_num .. '.')
+            else
+                windower.add_to_chat(122, 'RollTracker: Snake Eye is unavailable; using normal Double Up.')
+            end
+        end, 3)
+    end
+
+    coroutine.schedule(function()
+        if pending_double_up ~= request then return end
+        pending_double_up = nil
+        local current_player = windower.ffxi.get_player()
+        if not current_player or current_player.id ~= request.player_id or not has_buff(current_player, 308) then
+            windower.add_to_chat(167, 'RollTracker: Double-Up Chance is no longer available; canceled auto Double Up.')
+            return
+        end
+        if request.snake_eye and not has_buff(current_player, 357) then
+            windower.add_to_chat(167, 'RollTracker: Snake Eye was not confirmed; canceled auto Double Up.')
+            return
+        end
+        windower.send_command('input /ja "Double Up" <me>')
+    end, 5)
+end
+
 windower.register_event('addon command',function (...)
     cmd = {...}
     if cmd[1] ~= nil then
@@ -174,6 +246,9 @@ end)
 
 windower.register_event('action', function(act)
     if act.category == 6 and table.containskey(rollInfo, act.param) then
+        if player and act.actor_id == player.id then
+            pending_double_up = nil
+        end
         --This is used later to allow/disallow busting
         --If you are not the rollActor you will not be disallowed to bust.
         rollActor = act.actor_id
@@ -225,9 +300,10 @@ windower.register_event('action', function(act)
 
                 local should_double = (rollNum > 0 and rollNum < 6 and rollNum ~= lucky)
                     or (rollNum == 6 and rollNum == unlucky and rollNum ~= lucky)
+                    or (rollNum == 9 or rollNum == 10) and rollNum ~= lucky
                 if should_double then
                     windower.add_to_chat(122, 'RollTracker: auto Double Up queued after roll ' .. rollNum)
-                    windower.send_command('wait 5; input /ja "Double Up" <me>')
+                    queue_double_up(rollNum, lucky)
                 end
             end
 
@@ -378,13 +454,14 @@ end
 ranMultiple = false
 windower.register_event('outgoing text', function(original, modified)
     cleaned = windower.convert_auto_trans(original)
-    if settings.luckyinfo then
-        local rollName = cleaned:match('/ja%s+%[([^%]]+)%]')
+    local rollName = cleaned:match('/ja%s+%[([^%]]+)%]')
             or cleaned:match('/jobability%s+%[([^%]]+)%]')
             or cleaned:match('/ja%s+"([^"]+)"')
             or cleaned:match('/jobability%s+"([^"]+)"')
-        local ability = rollName and res.job_abilities:with('english', rollName)
-        if ability and ability.type == 'CorsairRoll' and rollInfo[ability.id] then
+    local ability = rollName and res.job_abilities:with('english', rollName)
+    if ability and ability.type == 'CorsairRoll' then
+        pending_double_up = nil
+        if settings.luckyinfo and rollInfo[ability.id] then
             local roll = rollInfo[ability.id]
             announcedRollInfo[ability.id] = true
             windower.add_to_chat(
@@ -395,6 +472,7 @@ windower.register_event('outgoing text', function(original, modified)
     end
 
     if cleaned:match('/jobability \"?Double.*Up') or cleaned:match('/ja \"?Double.*Up') then
+        pending_double_up = nil
         if isLucky and settings.autostopper and rollActor == player.id then
             windower.add_to_chat(159,'Attempting to Doubleup on a Lucky Roll: Re-double up to continue.')
             isLucky = false

@@ -72,6 +72,8 @@ Trustを日本語に翻訳したい場合は、Config > Languageの下で言語�
 ### Commands
 See [Windower Commands](https://github.com/cyritegamestudios/trust/wiki/Commands), [Shortcuts](https://github.com/cyritegamestudios/trust/wiki/Shortcuts)
 
+With AutoTrusts enabled, Sylvie (UC) and Kupipi are refreshed below 10% MP between fights when they are in the configured alter ego list. Automatic pulling waits up to 30 seconds for a refresh; a failed refresh reports an error. If the summon is on cooldown, the alter ego cannot return until it is ready.
+
 ## User Guide
 
 ![image](https://github.com/user-attachments/assets/2824d737-d4f3-4f23-8c35-8527916bd175)

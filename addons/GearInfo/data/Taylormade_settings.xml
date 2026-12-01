@@ -78,7 +78,7 @@
             <show_Evasion>false</show_Evasion>
             <show_MA_Stuff>false</show_MA_Stuff>
             <show_STP>false</show_STP>
-            <show_acc_Stuff>false</show_acc_Stuff>
+            <show_acc_Stuff>true</show_acc_Stuff>
             <show_att_Stuff>false</show_att_Stuff>
             <show_dt_Stuff>false</show_dt_Stuff>
             <show_logo>true</show_logo>

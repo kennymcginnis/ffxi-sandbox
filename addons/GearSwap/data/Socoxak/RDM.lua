@@ -5,14 +5,14 @@ include("common")
 -- Do not delete this line.
 sets = {}
 sets.default = {
-	main = "Vorpal Sword",
+	main = "Colada",
 	sub = "Ammurapi Shield",
 	range = "Mamoolbane",
-	head = "Aya. Zucchetto",
+	head = "Egbesu Beret",
 	body = "Egbesu Frock",
 	hands = "Egbesu Mitts",
 	legs = "Egbesu Slops",
-	feet = "Aya. Gambieras",
+	feet = "Egbesu Clogs",
 	neck = "Stone Gorget",
 	waist = "Swift Belt",
 	left_ear = "Ethereal Earring",
@@ -38,6 +38,14 @@ sets.resting = set_combine(sets.default, {
 
 function get_sets()
 	taylormade_common.setup()
+
+	windower.send_command("bind !` input /ma 'Dia II'")
+	windower.send_command("bind !1 input /ma 'Bio II'")
+	windower.send_command("bind !2 input /ma 'Paralyze II'")
+	windower.send_command("bind !3 input /ma 'Slow II'")
+	windower.send_command("bind !4 input /ma 'Gravity II'")
+
+	windower.send_command("bind f9 input //jc sub drg; input //wait 1; input //jc sam;input //wait 1; input //lua r trust;")
 end
 
 function file_unload()

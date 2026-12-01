@@ -164,6 +164,102 @@ local function communicate_with_server(payload_table, callback)
 	end
 end
 
+local json_string_escapes = {
+	['"'] = '"',
+	['\\'] = '\\',
+	['/'] = '/',
+	b = '\b',
+	f = '\f',
+	n = '\n',
+	r = '\r',
+	t = '\t',
+}
+
+local function utf8_from_codepoint(codepoint)
+	if codepoint < 0x80 then
+		return string.char(codepoint)
+	elseif codepoint < 0x800 then
+		return string.char(0xC0 + math.floor(codepoint / 0x40), 0x80 + codepoint % 0x40)
+	elseif codepoint < 0x10000 then
+		return string.char(0xE0 + math.floor(codepoint / 0x1000), 0x80 + math.floor(codepoint / 0x40) % 0x40, 0x80 + codepoint % 0x40)
+	end
+	return string.char(0xF0 + math.floor(codepoint / 0x40000), 0x80 + math.floor(codepoint / 0x1000) % 0x40, 0x80 + math.floor(codepoint / 0x40) % 0x40, 0x80 + codepoint % 0x40)
+end
+
+local function json_string_array(response, key)
+	local key_start = response:find('"' .. key .. '"', 1, true)
+	if not key_start then
+		return {}
+	end
+
+	local array_start = response:find('[', key_start + #key + 2, true)
+	if not array_start then
+		return nil
+	end
+
+	local values = {}
+	local i = array_start + 1
+	while i <= #response do
+		local char = response:sub(i, i)
+		if char == ']' then
+			return values
+		elseif char == '"' then
+			local value = {}
+			local closed = false
+			i = i + 1
+			while i <= #response do
+				char = response:sub(i, i)
+				if char == '"' then
+					values[#values + 1] = table.concat(value)
+					i = i + 1
+					closed = true
+					break
+				elseif char == '\\' then
+					local escape = response:sub(i + 1, i + 1)
+					if escape == 'u' then
+						local codepoint = tonumber(response:sub(i + 2, i + 5), 16)
+						if not codepoint then
+							return nil
+						end
+						i = i + 6
+						if codepoint >= 0xD800 and codepoint <= 0xDBFF then
+							if response:sub(i, i + 1) ~= '\\u' then
+								return nil
+							end
+							local low = tonumber(response:sub(i + 2, i + 5), 16)
+							if not low or low < 0xDC00 or low > 0xDFFF then
+								return nil
+							end
+							codepoint = 0x10000 + (codepoint - 0xD800) * 0x400 + (low - 0xDC00)
+							i = i + 6
+						elseif codepoint >= 0xDC00 and codepoint <= 0xDFFF then
+							return nil
+						end
+						value[#value + 1] = utf8_from_codepoint(codepoint)
+					else
+						local decoded = json_string_escapes[escape]
+						if not decoded then
+							return nil
+						end
+						value[#value + 1] = decoded
+						i = i + 2
+					end
+				else
+					value[#value + 1] = char
+					i = i + 1
+				end
+			end
+			if not closed then
+				return nil
+			end
+		else
+			i = i + 1
+		end
+	end
+
+	return nil
+end
+
 local function handle_unified_poll_response(response_str)
 	local server_lang = response_str:match('"user_lang"%s*:%s*"([^"]-)"')
 	if server_lang and server_lang ~= user_lang then
@@ -172,13 +268,10 @@ local function handle_unified_poll_response(response_str)
 	end
 
 	local query_trust = response_str:match('"query_trust"%s*:%s*true')
-	if query_trust and not is_transitioning_job then
-		trigger_silent_trust_query()
-	end
 
-	local cmds_block = response_str:match('"commands"%s*:%s*%[(.-)%]')
-	if cmds_block then
-		for cmd in cmds_block:gmatch('"([^"]+)"') do
+	local commands = json_string_array(response_str, "commands")
+	if commands then
+		for _, cmd in ipairs(commands) do
 			local final_cmd = cmd
 			if final_cmd:sub(1, 2) == "//" then
 				final_cmd = final_cmd:sub(3)
@@ -191,6 +284,12 @@ local function handle_unified_poll_response(response_str)
 				windower.send_command(final_cmd)
 			end
 		end
+	else
+		windower.add_to_chat(167, "[Bridge] Could not parse commands from the companion response.")
+	end
+
+	if query_trust and not is_transitioning_job then
+		trigger_silent_trust_query()
 	end
 
 	local trans_block = response_str:match('"translations"%s*:%s*%[(.-)%]')
@@ -332,10 +431,14 @@ windower.register_event("prerender", function()
 
 	if now - last_poll_time >= 0.5 then
 		last_poll_time = now
+		local party = windower.ffxi.get_party()
+		local leader_id = party and party.party1_leader
+		local party_leader = leader_id == player.id and player or leader_id and windower.ffxi.get_mob_by_id(leader_id)
 		communicate_with_server({
 			type = "UNIFIED_POLL",
 			my_name = player.name,
 			my_job = player.main_job,
+			party_leader = party_leader and party_leader.name or "",
 		}, handle_unified_poll_response)
 	end
 end)
@@ -432,7 +535,7 @@ end)
 
 windower.register_event("load", function()
 	update_hud_display()
-	windower.send_command("alias tr lua c bridge tr")
+	windower.send_command("alias tr lua c bridge")
 	windower.send_command("alias trt lua c bridge t")
 	windower.send_command("alias trl lua c bridge l")
 	windower.send_command("alias trl2 lua c bridge l2")

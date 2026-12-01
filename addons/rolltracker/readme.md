@@ -8,4 +8,9 @@ If you have rolled a lucky roll, it will prompt you and stop the first Double Up
 
 To have the Lucky and Unlucky numbers of a roll displayed once per roll type //rolltracker luckyinfo
 
+For automatic Double Up, RollTracker uses Snake Eye when the total is one
+below the lucky number, or is 9 or 10. It checks that Snake Eye took effect
+before doubling. If Snake Eye is unavailable, it keeps 9 or 10; for lower
+rolls, the usual Double Up rules still apply.
+
 Enjoy.

@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
     QLabel, QPushButton, QTextEdit, QDialog, QTabWidget, QLineEdit, 
     QFormLayout, QFrame, QScrollArea, QGridLayout, QComboBox
 )
-from PySide6.QtCore import Qt, QThread, Signal, Slot
+from PySide6.QtCore import Qt, QThread, QTimer, Signal, Slot
 from PySide6.QtGui import QFont
 
 from google import genai
@@ -59,6 +59,7 @@ DEFAULT_CONFIG = {
     "LOCK_OPACITY": 0.20,
     "LEADER_NAME": "Taylormade",
     "CHARACTERS": ["Taylormade", "Socoxak"], # , "Oletole"
+    "CHARACTER_DISPLAY_ORDER": ["Socoxak", "Taylormade"],
     "SE_PASSWORD": "",
     "POL_INITIAL_DELAY": 12.0,
     "POL_ACCOUNTS": {"Taylormade": 1, "Socoxak": 2}, # , "Oletole": 3
@@ -700,15 +701,17 @@ class UnifiedWorker(QThread):
     mode_signal = Signal(str)
     cycle_signal = Signal(str)
     trust_sync_signal = Signal(str, str, str)
-    assist_sync_signal = Signal(str, str)
     trans_lang_signal = Signal(str)
+    party_status_signal = Signal(str, str)
 
     def __init__(self):
         super().__init__()
         api_key = CONFIG.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY", "")
         self.gemini_client = genai.Client(api_key=api_key) if api_key else None
         self.command_queues = {c: [] for c in CONFIG.get("CHARACTERS", CHARACTERS)}
-        self.force_query_flags = {c: False for c in CONFIG.get("CHARACTERS", CHARACTERS)}
+        self.force_query_flags = {c: True for c in CONFIG.get("CHARACTERS", CHARACTERS)}
+        self.character_jobs = {}
+        self.party_status = {}
         self.current_hud_mode = "Normal"
 
     def reload_gemini(self):
@@ -759,13 +762,23 @@ class UnifiedWorker(QThread):
             # 3. UNIFIED POLL
             if p_type == "UNIFIED_POLL":
                 char_name = payload.get("my_name", "")
+                main_job = payload.get("my_job", "")
+                if isinstance(main_job, str) and len(main_job) == 3:
+                    self.character_jobs[char_name] = main_job.lower()
+                leader = payload.get("party_leader")
+                if isinstance(leader, str):
+                    self.party_status[char_name] = (leader, time.monotonic())
+                    self.party_status_signal.emit(char_name, leader)
                 do_query = self.force_query_flags.get(char_name, False)
                 self.force_query_flags[char_name] = False
 
                 cmds = []
                 if char_name in self.command_queues and len(self.command_queues[char_name]) > 0:
                     bot_payload = self.command_queues[char_name].pop(0)
-                    cmds = bot_payload.get("commands", [])
+                    if bot_payload.get("expires_at", float("inf")) < time.monotonic():
+                        self.log_signal.emit(f"[-] Expired command for {char_name}; it was not sent.")
+                    else:
+                        cmds = bot_payload.get("commands", [])
                     if cmds:
                         self.log_signal.emit(
                             f"[Bridge Debug] Sending to {char_name}: {' | '.join(cmds)}"
@@ -885,7 +898,6 @@ class UnifiedWorker(QThread):
             if p_type == "TRUST_FULL_STATUS":
                 c_name = payload.get("character", "")
                 raw_modes = payload.get("modes", {})
-                assist_target = payload.get("assist_target", "")
 
                 if c_name in CONFIG.get("TRUST_MODES", {}):
                     for real_mode, options in STANDARD_MODES.items():
@@ -897,7 +909,6 @@ class UnifiedWorker(QThread):
                                     self.trust_sync_signal.emit(c_name, real_mode, opt)
                                     break
                     save_config(CONFIG)
-                    if assist_target: self.assist_sync_signal.emit(c_name, assist_target)
                 conn.sendall(json.dumps({"commands":[], "reply":"", "sync_mode": self.current_hud_mode}).encode('utf-8') + b"\n")
                 return
 
@@ -1083,21 +1094,24 @@ class MasterControlGUI(QMainWindow):
         self.worker.log_signal.connect(self.log)
         self.worker.cycle_signal.connect(self.cycle_active_character)
         self.worker.trust_sync_signal.connect(self.sync_trust_mode_ui)
-        self.worker.assist_sync_signal.connect(self.sync_assist_target_ui)
         self.worker.trans_lang_signal.connect(self.update_lang_btn)
-        self.worker.start()
+        self.worker.party_status_signal.connect(self.confirm_party_leader)
 
         self.trust_toggle_buttons = {}
-        self.assist_labels = {}
         self.char_buttons = {}
+        self.action_layouts = {}
+        self.pending_leader = None
 
         self.setup_ui()
         self.apply_styles()
+        self.worker.start()
 
     def get_hwnd(self): return int(self.winId())
 
     def setup_ui(self):
         chars = CONFIG.get("CHARACTERS", CHARACTERS)
+        display_order = CONFIG.get("CHARACTER_DISPLAY_ORDER", [])
+        chars = [c for c in display_order if c in chars] + [c for c in chars if c not in display_order]
         central_widget = QWidget(self)
         self.setCentralWidget(central_widget)
         main_layout = QVBoxLayout(central_widget)
@@ -1160,16 +1174,17 @@ class MasterControlGUI(QMainWindow):
             c_btn = QPushButton(f"★ {char}")
             c_btn.setFixedHeight(24)
             c_btn.setFont(QFont("Consolas", 10, QFont.Bold))
-            c_btn.clicked.connect(lambda checked, c=char: self.handle_character_focus(c))
+            c_btn.clicked.connect(lambda checked, c=char: self.select_party_leader(c))
             self.char_buttons[char] = c_btn
             box_layout.addWidget(c_btn)
 
-            a_lbl = QLabel(f"Assist: {CONFIG.get('LEADER_NAME', 'Taylormade')}")
-            a_lbl.setAlignment(Qt.AlignCenter)
-            a_lbl.setFont(QFont("Consolas", 8))
-            a_lbl.setStyleSheet("color: #00E5FF; padding-bottom: 2px;")
-            self.assist_labels[char] = a_lbl
-            box_layout.addWidget(a_lbl)
+            action_rows = QWidget()
+            action_rows_layout = QVBoxLayout(action_rows)
+            action_rows_layout.setContentsMargins(1, 0, 1, 1)
+            action_rows_layout.setSpacing(3)
+            self.action_layouts[char] = action_rows_layout
+            self.update_character_actions(char)
+            box_layout.addWidget(action_rows)
 
             for mode_name, options in STANDARD_MODES.items():
                 row = QWidget()
@@ -1211,8 +1226,48 @@ class MasterControlGUI(QMainWindow):
         self.log_box.setStyleSheet("background-color: #0A0A0E; color: #00FF66; border: 1px solid #222230; border-radius: 4px;")
         main_layout.addWidget(self.log_box)
 
-        self.update_character_ui(chars[0])
+        self.update_character_ui(CONFIG.get("LEADER_NAME", "Taylormade"))
         self.update_lang_btn(CONFIG.get("USER_LANG", "EN"))
+
+    def update_character_actions(self, char):
+        layout = self.action_layouts[char]
+        while layout.count():
+            layout.takeAt(0).widget().deleteLater()
+
+        leader = CONFIG.get("LEADER_NAME", "Taylormade")
+        if char.lower() != leader.lower():
+            commands = [
+                [("Reload Trust", "//lua r trust"), ("Start Trust", "//trust start"),
+                 (f"Assist {leader}", f"//trust assist {leader}"),
+                 (f"Follow {leader}", f"//trust follow {leader}")],
+                [("Reload Gear", "//gs reload"), ("Stop Trust", "//trust stop"),
+                 ("Assist Clear", "//trust assist clear"), ("Follow Clear", "//trust follow clear")],
+            ]
+        else:
+            commands = [
+                [("Reload Trust", "//lua r trust"), ("Start Trust", "//trust start"),
+                 ("Mount All", "//trust mount all"), ("Warp All", "//warp all")],
+                [("Summon Trusts", None), ("Stop Trust", "//trust stop"),
+                 ("Dismount All", "//trust mount dismount all"), ("Sneaky All", "//pwat")],
+            ]
+        for command_row in commands:
+            row_widget = QWidget()
+            row_layout = QHBoxLayout(row_widget)
+            row_layout.setContentsMargins(0, 0, 0, 0)
+            row_layout.setSpacing(3)
+            for label, command in command_row:
+                button = QPushButton(label)
+                button.setFixedHeight(21)
+                button.setFont(QFont("Consolas", 8))
+                if label == "Summon Trusts":
+                    button.clicked.connect(lambda checked, c=char: self.queue_summon_trusts(c))
+                else:
+                    button.clicked.connect(
+                        lambda checked, c=char, cmd=command, name=label:
+                            self.queue_character_command(c, cmd, name)
+                    )
+                row_layout.addWidget(button, 1)
+            layout.addWidget(row_widget)
 
     def apply_styles(self):
         self.setStyleSheet("""
@@ -1286,10 +1341,26 @@ class MasterControlGUI(QMainWindow):
         btn = self.trust_toggle_buttons.get((char_name, mode_name))
         if btn: self.update_trust_btn_style(btn, val)
 
-    @Slot(str, str)
-    def sync_assist_target_ui(self, char_name, target):
-        lbl = self.assist_labels.get(char_name)
-        if lbl: lbl.setText(f"Assist: {target}")
+    def queue_character_command(self, char_name, command, action_name):
+        self.worker.command_queues.setdefault(char_name, []).append(
+            {"commands": [command], "reply": ""}
+        )
+        self.log(f"[{char_name}] Queued {action_name}: {command}")
+
+    def queue_all_character_command(self, command, action_name):
+        for char_name in CONFIG.get("CHARACTERS", CHARACTERS):
+            self.worker.command_queues.setdefault(char_name, []).append(
+                {"commands": [command], "reply": ""}
+            )
+        self.log(f"[All Screens] Queued {action_name}: {command}")
+
+    def queue_summon_trusts(self, char_name):
+        main_job = self.worker.character_jobs.get(char_name)
+        if not main_job:
+            self.log(f"[-] Cannot summon trusts for {char_name}: main job is not available yet.")
+            return
+        command = f"//tru {main_job}"
+        self.queue_character_command(char_name, command, "Summon Trusts")
 
     def update_trust_btn_style(self, btn: QPushButton, val: str):
         btn.setText(val)
@@ -1329,12 +1400,62 @@ class MasterControlGUI(QMainWindow):
         char_name = chars[current_active_index]
         self.handle_character_focus(char_name)
 
+    def select_party_leader(self, char_name):
+        if self.pending_leader:
+            self.log("[-] A party leader change is already pending.")
+            return
+
+        status = self.worker.party_status.get(char_name)
+        if not status or time.monotonic() - status[1] > 10:
+            self.log(f"[-] Cannot select {char_name}: no recent party status. Reload Bridge on both characters.")
+            return
+        leader = status[0]
+        if not leader:
+            self.log(f"[-] Cannot select {char_name}: party leader is unavailable.")
+            return
+        if leader.lower() == char_name.lower():
+            self.set_party_leader_ui(char_name)
+            return
+
+        chars = CONFIG.get("CHARACTERS", CHARACTERS)
+        leader_status = self.worker.party_status.get(leader)
+        if leader not in chars or not leader_status or time.monotonic() - leader_status[1] > 10:
+            self.log(f"[-] Cannot pass leadership to {char_name}: current leader {leader} is not connected to Bridge.")
+            return
+
+        deadline = time.monotonic() + 10
+        self.pending_leader = (char_name, deadline)
+        self.worker.command_queues.setdefault(leader, []).append({
+            "commands": [f"/pcmd leader {char_name}"], "reply": "", "expires_at": deadline
+        })
+        self.log(f"[Party] Requesting {leader} pass leadership to {char_name}.")
+        QTimer.singleShot(10000, lambda: self.expire_party_leader_request(char_name, deadline))
+
+    @Slot(str, str)
+    def confirm_party_leader(self, char_name, leader):
+        if (self.pending_leader and time.monotonic() <= self.pending_leader[1]
+                and char_name == self.pending_leader[0] and leader.lower() == char_name.lower()):
+            self.pending_leader = None
+            self.set_party_leader_ui(char_name)
+            self.log(f"[Party] {char_name} is now party leader.")
+
+    def expire_party_leader_request(self, char_name, deadline):
+        if self.pending_leader == (char_name, deadline):
+            self.pending_leader = None
+            self.log(f"[-] Leadership change to {char_name} was not confirmed. Check the game party and Bridge connections.")
+
+    def set_party_leader_ui(self, char_name):
+        CONFIG["LEADER_NAME"] = char_name
+        save_config(CONFIG)
+        for char in self.action_layouts:
+            self.update_character_actions(char)
+        self.update_character_ui(char_name)
+
     def handle_character_focus(self, char_name):
         hwnds = find_running_windows()
         if char_name not in hwnds:
             self.log(f"[Launcher] '{char_name}' not detected. Launching via POL...")
             launch_character_process(char_name, auto_type_pwd=True, log_callback=self.log)
-        self.update_character_ui(char_name)
         apply_layout(char_name, self.get_hwnd())
 
     def update_character_ui(self, active_char):

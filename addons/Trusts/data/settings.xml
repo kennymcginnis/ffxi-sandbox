@@ -11,10 +11,10 @@
                 <4>Selh&apos;teus</4>
             </aoe>
             <apex>
-                <1>Shantotto II</1>
-                <2>Koru-Moru</2>
-                <3>Apururu (UC)</3>
-                <4>Iroha II</4>
+                <1>Apururu (UC)</1>
+                <2>Shantotto II</2>
+                <3>Koru-Moru</3>
+                <4>Qultada</4>
             </apex>
             <blu>
                 <1>Apururu (UC)</1>
@@ -36,6 +36,12 @@
                 <3>Valaineral</3>
                 <4>Joachim</4>
             </brdhaste>
+            <buffs>
+                <1>Apururu (UC)</1>
+                <2>Joachim</2>
+                <3>Ulmia</3>
+                <4>Qultada</4>
+            </buffs>
             <cor>
                 <1>Valaineral</1>
                 <2>Apururu (UC)</2>
@@ -50,6 +56,19 @@
                 <4>Adelheid</4>
                 <5>Joachim</5>
             </default>
+            <frog>
+                <1>Sylvie (UC)</1>
+                <2>Kupipi</2>
+                <3>Koru-Moru</3>
+                <4>Qultada</4>
+                <5>Joachim</5>
+            </frog>
+            <frogs>
+                <1>Sylvie (UC)</1>
+                <2>Koru-Moru</2>
+                <3>Qultada</3>
+                <4>Joachim</4>
+            </frogs>
             <mb>
                 <1>Shantotto II</1>
                 <2>Apururu (UC)</2>
@@ -77,6 +96,12 @@
                 <4>Iroha II</4>
                 <5>Ulmia</5>
             </pld>
+            <rdm>
+                <1>Sylvie (UC)</1>
+                <2>Kupipi</2>
+                <3>Koru-Moru</3>
+                <4>Qultada</4>
+            </rdm>
             <run>
                 <1>Apururu (UC)</1>
                 <2>Ulmia</2>
@@ -85,11 +110,7 @@
                 <5>Ayame</5>
             </run>
             <sam>
-                <1>Valaineral</1>
-                <2>Koru-Moru</2>
-                <3>Apururu (UC)</3>
-                <4>Shantotto II</4>
-                <5>Zeid II</5>
+                <1>Sylvie (UC)</1>
             </sam>
             <soco>
                 <1>Valaineral</1>
@@ -98,6 +119,12 @@
                 <4>Ayame</4>
                 <5>Zeid II</5>
             </soco>
+            <supp>
+                <1>Valaineral</1>
+                <2>Apururu (UC)</2>
+                <3>Koru-Moru</3>
+                <4>Selh&apos;teus</4>
+            </supp>
             <t2>
                 <1>Valaineral</1>
                 <2>Apururu (UC)</2>
@@ -120,11 +147,10 @@
                 <5>Ayame</5>
             </thf>
             <war>
-                <1>Curilla</1>
-                <2>Apururu (UC)</2>
-                <3>Koru-Moru</3>
-                <4>Joachim</4>
-                <5>Ayame</5>
+                <1>Apururu (UC)</1>
+                <2>Joachim</2>
+                <3>Valaineral</3>
+                <4>Zeid II</4>
             </war>
             <wsbrd>
                 <1>Valaineral</1>

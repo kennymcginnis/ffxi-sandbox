@@ -5,20 +5,20 @@ include("common")
 -- Do not delete this line.
 sets = {}
 sets.default = {
-	main = "Izuna",
+	main = "Naegling",
 	sub = "Izuna",
 	range = "Lightning Bow +1",
 	ammo = "Scorpion Arrow",
-	head = "Mummu Bonnet",
+	head = "Olorun Mask",
 	body = "Olorun Harness",
-	hands = "SV Gauntlets +1",
-	legs = "SV Loincloth +1",
-	feet = "SV Gaiters +1",
+	hands = "Olorun Gloves",
+	legs = "Olorun Brais",
+	feet = "Olorun Boots",
 	neck = "Gaudryi Necklace",
 	waist = "Gerdr Belt",
 	left_ear = "Brutal Earring",
 	right_ear = "Alabaster Earring",
-	left_ring = "Jaeger Ring",
+	left_ring = "Mummu ring",
 	right_ring = "Rajas Ring",
 	back = "Bushido Cape",
 }

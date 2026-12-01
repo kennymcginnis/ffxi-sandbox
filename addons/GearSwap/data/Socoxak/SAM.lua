@@ -6,7 +6,7 @@ include("common")
 sets = {}
 sets.default = {
 	-- main = "Kaja Tachi",
-	main = "Spear of trials",
+	main = "Shining One",
 	sub = "Pole Grip",
 	ammo = "Jukukik Feather",
 	head = "Ruwa armet",
@@ -20,14 +20,13 @@ sets.default = {
 	right_ear = "Tati Earring",
 	left_ring = "Flamma Ring",
 	right_ring = "Chirich Ring",
-	back = "Aptitude Mantle +1",
+	-- back = "Aptitude Mantle +1",
 }
 
-sets.idle = set_combine(sets.default, {
+sets.idle = {
 	left_ring = "Shneddick Ring",
-	-- legs = "Track Pants +1",
-	-- feet = empty,
-})
+	right_ring = "Stikini Ring +1",
+}
 
 function get_sets()
 	taylormade_common.setup()
@@ -44,6 +43,8 @@ function get_sets()
 	windower.send_command('bind !2 input /ja "Meditate" <me>')
 	windower.send_command("bind !3 tachi_gekko")
 	windower.send_command('bind !4 input /ja "Konzen-ittai"')
+
+	windower.send_command("bind f9 input //jc sub blm; input //wait 1; input //jc rdm;input //wait 1; input //lua r trust;")
 end
 
 function file_unload()

@@ -6,21 +6,20 @@ include("common")
 sets = {}
 sets.default = {
 	main = "Kaja Knife",
-	sub = "Arasy knife",
 	range = "Homestead Gun",
 	ammo = "Bronze Bullet",
-	head = "Mummu Bonnet",
+	head = "Nzame Visor",
 	body = "SV Separates +1",
-	hands = "SV Gauntlets +1",
+	hands = "Nzame Bracers",
 	legs = "SV Loincloth +1",
-	feet = "SV Gaiters +1",
-	neck = "Sanctity necklace",
-	waist = "Gerdr Belt",
+	feet = "Nzame Socks",
+	neck = "Sanctity Necklace",
+	waist = "Swift Belt",
 	left_ear = "Brutal Earring",
 	right_ear = "Suppanomimi",
-	left_ring = "Meghanada Ring",
-	right_ring = "Mummu Ring",
-	back = "Nexus Cape",
+	left_ring = "Shneddick Ring",
+	right_ring = "Meghanada Ring",
+	back = { name = "Mecisto. Mantle", augments = { "Cap. Point+38%", "MP+25", "Mag. Acc.+3", "DEF+3" } },
 }
 
 sets.midcast = {}

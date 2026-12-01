@@ -611,7 +611,12 @@ end
 
 local function addon_command(cmd, ...)
     local cmd = cmd or 'help'
-	
+
+	if not hud then
+		addon_system_error("Trust is not ready. Wait for it to load or reload it with //lua r trust.")
+		return
+	end
+
 	if hud.trustMenu:isVisible() and not S{ 'assist', 'send', 'sendall'}:contains(cmd) then
 		addon_system_error("Unable to execute commands while the menu is open.")
 		return
@@ -699,9 +704,25 @@ function loaded()
 	end
 
 	local res = require('resources')
+	local initial_player = windower.ffxi.get_player()
+	local initial_main_job_id = initial_player.main_job_id
+	local initial_sub_job_id = initial_player.sub_job_id or 0
 
 	local finalize_init = function()
 		if not user_events then
+			local current_player = windower.ffxi.get_player()
+			if not current_player then
+				addon_system_error("Player unavailable while Trust was loading. Reload Trust after logging in.")
+				return
+			end
+			if current_player.main_job_id ~= initial_main_job_id
+				or (current_player.sub_job_id or 0) ~= initial_sub_job_id then
+				addon_system_error("Job changed while Trust was loading; reloading Trust.")
+				coroutine.schedule(function()
+					windower.send_command('lua reload trust')
+				end, 0)
+				return
+			end
 			load_chunk_event()
 			user_events = {}
 			user_events.tic = windower.register_event('time change', handle_tic)
@@ -734,7 +755,7 @@ function loaded()
 
 	local actions = L{
 		Loading.LoadDependenciesAction.new(import_paths),
-		Loading.LoadSettingsAction.new(settings, res.jobs[windower.ffxi.get_player().main_job_id].ens, res.jobs[windower.ffxi.get_player().sub_job_id or 0].ens),
+		Loading.LoadSettingsAction.new(settings, res.jobs[initial_main_job_id].ens, res.jobs[initial_sub_job_id].ens),
 		Loading.Loadi18nAction.new(),
 		Loading.LoadGlobalsAction.new(),
 		Loading.LoadLoggerAction.new(),

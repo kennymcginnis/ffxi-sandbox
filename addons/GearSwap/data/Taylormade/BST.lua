@@ -5,19 +5,19 @@ include("common")
 -- Do not delete this line.
 sets = {}
 sets.default = {
-	main = "Homestead Axe",
+	main = "Naegling",
 	sub = "Eminent Axe",
-	head = "Gorney Morion +1",
-	body = "SV Separates +1",
-	hands = "SV Gauntlets +1",
-	legs = "SV Loincloth +1",
-	feet = "SV Gaiters +1",
+	head = "Olorun Mask",
+	body = "Olorun Harness",
+	hands = "Olorun Gloves",
+	legs = "Olorun Brais",
+	feet = "Olorun Boots",
 	neck = "Sanctity necklace",
 	waist = "Gerdr Belt",
-	left_ear = "Brutal Earring",
+	left_ear = "Thrud Earring",
 	right_ear = "Alabaster Earring",
-	left_ring = "Rajas Ring",
-	right_ring = "Jaeger Ring",
+	left_ring = "Meghanada ring",
+	right_ring = "Etana Ring",
 	back = "Mauler's mantle",
 }
 

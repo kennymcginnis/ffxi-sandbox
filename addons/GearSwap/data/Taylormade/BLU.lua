@@ -5,23 +5,25 @@ include("common")
 -- Do not delete this line.
 sets = {}
 sets.default = {
-	main = "Homestead Blade",
-	head = "Weath. Corona +1",
-	body = "SV Separates +1",
-	hands = "SV Gauntlets +1",
-	legs = "SV Loincloth +1",
-	feet = "SV Gaiters +1",
-	neck = "Sanctity necklace",
+	main = "Naegling",
+	sub = "Sors Shield",
+	ammo = "Ombre Tathlum +1",
+	head = "Egbesu Beret",
+	body = "Egbesu Frock",
+	hands = "Egbesu Mitts",
+	legs = "Egbesu Slops",
+	feet = "Egbesu Clogs",
+	neck = "Sanctity Necklace",
 	waist = "Tarutaru Sash",
 	left_ear = "Moonshade Earring",
-	right_ear = "Moldavite Earring",
+	right_ear = "Alabaster Earring",
 	left_ring = "Stikini Ring +1",
 	right_ring = "Murky Ring",
 	back = "Cornflower Cape",
 }
 
 sets.idle = set_combine(sets.default, {
-	left_ring = "Stikini Ring +1",
+	left_ring = "Shneddick Ring",
 })
 
 sets.resting = set_combine(sets.default, {
@@ -60,7 +62,7 @@ function get_sets()
 	-- Step 4 - Finish and Repeat (The Cleanup Nukes)
 	-- Alt + 4 sequences Subduction, Tenebral Crush, and Scouring Spate to clear out survivors.
 	windower.send_command(
-		'bind !4 input /ma "Subduction" <t>; wait 5; input /ma "Tenebral Crush" <t>; wait 6.5; input /ma "Scouring Spate" <t>; input /echo --- CLEANUP: Executing finishing nukes! ---'
+		'bind !4 input /ma "Subduction" <t>; wait 5; input /ma "Tenebral Crush" <t>; wait 8; input /ma "Scouring Spate" <t>; input /echo --- CLEANUP: Executing finishing nukes! ---'
 	)
 end
 

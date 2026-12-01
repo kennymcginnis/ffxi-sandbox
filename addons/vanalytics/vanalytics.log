@@ -637,3 +637,453 @@
 [2026-10-28 19:19:29] [INFO] step Moves -> ok
 [2026-10-28 19:19:29] [INFO] sync summary: Socoxak, all 9 steps ok
 [2026-10-28 19:19:29] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 07:59:59] [INFO] --- session start | vanalytics 1.0.91 | url=https://vanalytics.soverance.com ---
+[2026-11-20 07:59:59] [INFO] character: Taylormade
+[2026-11-20 07:59:59] [INFO] Loaded. Auto-sync active (every 60 min).
+[2026-11-20 07:59:59] [ERROR] Addon out of date: you have 1.0.91, server is 1.0.93. Run //va update to update now.
+[2026-11-20 08:00:04] [INFO] --- session start | vanalytics 1.0.91 | url=https://vanalytics.soverance.com ---
+[2026-11-20 08:00:04] [INFO] character: Socoxak
+[2026-11-20 08:00:04] [INFO] Loaded. Auto-sync active (every 60 min).
+[2026-11-20 08:00:05] [ERROR] Addon out of date: you have 1.0.91, server is 1.0.93. Run //va update to update now.
+[2026-11-20 08:00:13] [INFO] Syncing...
+[2026-11-20 08:00:13] [INFO] sync chain start (trigger=manual)
+[2026-11-20 08:00:22] [INFO] step Character -> ok
+[2026-11-20 08:00:22] [INFO] inventory: fullSync=true changes=877
+[2026-11-20 08:00:23] [INFO] inventory: POST status=200
+[2026-11-20 08:00:23] [INFO] step Inventory -> ok
+[2026-11-20 08:00:23] [INFO] step Porter -> ok
+[2026-11-20 08:00:23] [INFO] step Progression -> ok
+[2026-11-20 08:00:23] [INFO] step Currencies -> ok
+[2026-11-20 08:00:24] [INFO] step Missions -> ok
+[2026-11-20 08:00:24] [INFO] step Collection -> ok
+[2026-11-20 08:00:24] [INFO] step Bazaar -> ok
+[2026-11-20 08:00:24] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 08:00:24] [INFO] step Moves -> ok
+[2026-11-20 08:00:24] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 08:00:24] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 08:00:30] [INFO] Syncing...
+[2026-11-20 08:00:30] [INFO] sync chain start (trigger=manual)
+[2026-11-20 08:00:30] [INFO] step Character -> ok
+[2026-11-20 08:00:30] [INFO] inventory: fullSync=true changes=668
+[2026-11-20 08:00:31] [INFO] inventory: POST status=200
+[2026-11-20 08:00:31] [INFO] step Inventory -> ok
+[2026-11-20 08:00:31] [INFO] step Porter -> ok
+[2026-11-20 08:00:31] [INFO] step Progression -> ok
+[2026-11-20 08:00:31] [INFO] step Currencies -> ok
+[2026-11-20 08:00:31] [INFO] step Missions -> ok
+[2026-11-20 08:00:31] [INFO] step Collection -> ok
+[2026-11-20 08:00:31] [INFO] step Bazaar -> ok
+[2026-11-20 08:00:32] [INFO] step Moves -> ok
+[2026-11-20 08:00:32] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 08:00:32] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 08:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 09:00:04] [INFO] sync chain start (trigger=auto)
+[2026-11-20 09:00:07] [INFO] step Character -> ok
+[2026-11-20 09:00:07] [INFO] inventory: fullSync=false changes=4
+[2026-11-20 09:00:09] [INFO] inventory: POST status=200
+[2026-11-20 09:00:09] [INFO] step Inventory -> ok
+[2026-11-20 09:00:09] [INFO] step Character -> ok
+[2026-11-20 09:00:09] [INFO] inventory: fullSync=false changes=5
+[2026-11-20 09:00:09] [INFO] step Porter -> ok
+[2026-11-20 09:00:09] [INFO] step Progression -> ok
+[2026-11-20 09:00:09] [INFO] step Currencies -> ok
+[2026-11-20 09:00:09] [INFO] step Missions -> ok
+[2026-11-20 09:00:09] [INFO] inventory: POST status=200
+[2026-11-20 09:00:09] [INFO] step Inventory -> ok
+[2026-11-20 09:00:09] [INFO] step Collection -> ok
+[2026-11-20 09:00:09] [INFO] step Bazaar -> ok
+[2026-11-20 09:00:09] [INFO] step Porter -> ok
+[2026-11-20 09:00:10] [ERROR] Progression sync failed with status 429
+[2026-11-20 09:00:10] [INFO] step Progression -> FAILED
+[2026-11-20 09:00:10] [INFO] step Currencies -> ok
+[2026-11-20 09:00:10] [INFO] step Missions -> ok
+[2026-11-20 09:00:10] [INFO] step Moves -> ok
+[2026-11-20 09:00:10] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 09:00:10] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 09:00:10] [ERROR] Collection sync failed with status 429
+[2026-11-20 09:00:10] [INFO] step Collection -> FAILED
+[2026-11-20 09:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 09:00:10] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 09:00:10] [INFO] step Moves -> ok
+[2026-11-20 09:00:10] [ERROR] Sync finished for Taylormade with errors: 7 ok, 2 failed (Progression, Collection).
+[2026-11-20 09:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 10:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 10:00:07] [INFO] step Character -> ok
+[2026-11-20 10:00:07] [INFO] inventory: fullSync=false changes=3
+[2026-11-20 10:00:08] [INFO] inventory: POST status=200
+[2026-11-20 10:00:08] [INFO] step Inventory -> ok
+[2026-11-20 10:00:09] [INFO] step Porter -> ok
+[2026-11-20 10:00:09] [INFO] step Character -> ok
+[2026-11-20 10:00:09] [INFO] inventory: fullSync=false changes=4
+[2026-11-20 10:00:09] [INFO] step Progression -> ok
+[2026-11-20 10:00:09] [INFO] step Currencies -> ok
+[2026-11-20 10:00:09] [INFO] step Missions -> ok
+[2026-11-20 10:00:09] [INFO] inventory: POST status=200
+[2026-11-20 10:00:09] [INFO] step Inventory -> ok
+[2026-11-20 10:00:09] [INFO] step Collection -> ok
+[2026-11-20 10:00:09] [INFO] step Bazaar -> ok
+[2026-11-20 10:00:09] [INFO] step Porter -> ok
+[2026-11-20 10:00:10] [INFO] step Progression -> ok
+[2026-11-20 10:00:10] [INFO] step Currencies -> ok
+[2026-11-20 10:00:10] [INFO] step Missions -> ok
+[2026-11-20 10:00:10] [INFO] step Moves -> ok
+[2026-11-20 10:00:10] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 10:00:10] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 10:00:10] [INFO] step Collection -> ok
+[2026-11-20 10:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 10:00:10] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 10:00:10] [INFO] step Moves -> ok
+[2026-11-20 10:00:10] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 10:00:10] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 10:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 11:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 11:00:06] [INFO] step Character -> ok
+[2026-11-20 11:00:06] [INFO] step Character -> ok
+[2026-11-20 11:00:06] [INFO] inventory: fullSync=false changes=1
+[2026-11-20 11:00:06] [INFO] inventory: fullSync=false changes=4
+[2026-11-20 11:00:07] [INFO] inventory: POST status=200
+[2026-11-20 11:00:07] [INFO] step Inventory -> ok
+[2026-11-20 11:00:07] [INFO] inventory: POST status=200
+[2026-11-20 11:00:07] [INFO] step Inventory -> ok
+[2026-11-20 11:00:07] [INFO] step Porter -> ok
+[2026-11-20 11:00:07] [INFO] step Porter -> ok
+[2026-11-20 11:00:07] [INFO] step Progression -> ok
+[2026-11-20 11:00:07] [INFO] step Progression -> ok
+[2026-11-20 11:00:07] [INFO] step Currencies -> ok
+[2026-11-20 11:00:07] [INFO] step Missions -> ok
+[2026-11-20 11:00:07] [INFO] step Currencies -> ok
+[2026-11-20 11:00:07] [INFO] step Missions -> ok
+[2026-11-20 11:00:07] [INFO] step Collection -> ok
+[2026-11-20 11:00:07] [INFO] step Bazaar -> ok
+[2026-11-20 11:00:07] [INFO] step Collection -> ok
+[2026-11-20 11:00:07] [INFO] step Bazaar -> ok
+[2026-11-20 11:00:08] [INFO] step Moves -> ok
+[2026-11-20 11:00:08] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 11:00:08] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 11:00:08] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 11:00:08] [INFO] step Moves -> ok
+[2026-11-20 11:00:08] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 11:00:08] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 11:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 12:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 12:00:07] [INFO] step Character -> ok
+[2026-11-20 12:00:07] [INFO] inventory: fullSync=false changes=5
+[2026-11-20 12:00:08] [INFO] inventory: POST status=200
+[2026-11-20 12:00:08] [INFO] step Inventory -> ok
+[2026-11-20 12:00:08] [INFO] step Porter -> ok
+[2026-11-20 12:00:09] [INFO] step Progression -> ok
+[2026-11-20 12:00:09] [INFO] step Currencies -> ok
+[2026-11-20 12:00:09] [INFO] step Missions -> ok
+[2026-11-20 12:00:09] [INFO] step Character -> ok
+[2026-11-20 12:00:09] [INFO] inventory: fullSync=false changes=3
+[2026-11-20 12:00:09] [INFO] step Collection -> ok
+[2026-11-20 12:00:09] [INFO] step Bazaar -> ok
+[2026-11-20 12:00:09] [INFO] inventory: POST status=200
+[2026-11-20 12:00:09] [INFO] step Inventory -> ok
+[2026-11-20 12:00:09] [INFO] step Moves -> ok
+[2026-11-20 12:00:09] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 12:00:09] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 12:00:09] [INFO] step Porter -> ok
+[2026-11-20 12:00:10] [INFO] step Progression -> ok
+[2026-11-20 12:00:10] [INFO] step Currencies -> ok
+[2026-11-20 12:00:10] [INFO] step Missions -> ok
+[2026-11-20 12:00:10] [INFO] step Collection -> ok
+[2026-11-20 12:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 12:00:10] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 12:00:10] [INFO] step Moves -> ok
+[2026-11-20 12:00:10] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 12:00:10] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 12:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 13:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 13:00:07] [INFO] step Character -> ok
+[2026-11-20 13:00:07] [INFO] inventory: fullSync=false changes=8
+[2026-11-20 13:00:09] [INFO] inventory: POST status=200
+[2026-11-20 13:00:09] [INFO] step Inventory -> ok
+[2026-11-20 13:00:09] [INFO] step Character -> ok
+[2026-11-20 13:00:09] [INFO] inventory: fullSync=false changes=52
+[2026-11-20 13:00:09] [INFO] step Porter -> ok
+[2026-11-20 13:00:09] [INFO] inventory: POST status=200
+[2026-11-20 13:00:09] [INFO] step Inventory -> ok
+[2026-11-20 13:00:09] [INFO] step Progression -> ok
+[2026-11-20 13:00:09] [INFO] step Currencies -> ok
+[2026-11-20 13:00:09] [INFO] step Porter -> ok
+[2026-11-20 13:00:09] [INFO] step Missions -> ok
+[2026-11-20 13:00:10] [INFO] step Progression -> ok
+[2026-11-20 13:00:10] [INFO] step Currencies -> ok
+[2026-11-20 13:00:10] [INFO] step Collection -> ok
+[2026-11-20 13:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 13:00:10] [INFO] step Missions -> ok
+[2026-11-20 13:00:10] [INFO] step Moves -> ok
+[2026-11-20 13:00:10] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 13:00:10] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 13:00:10] [INFO] step Collection -> ok
+[2026-11-20 13:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 13:00:10] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 13:00:10] [INFO] step Moves -> ok
+[2026-11-20 13:00:10] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 13:00:10] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 13:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 14:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 14:00:08] [INFO] step Character -> ok
+[2026-11-20 14:00:08] [INFO] inventory: fullSync=false changes=3
+[2026-11-20 14:00:09] [INFO] step Character -> ok
+[2026-11-20 14:00:09] [INFO] inventory: fullSync=false changes=2
+[2026-11-20 14:00:09] [INFO] inventory: POST status=200
+[2026-11-20 14:00:09] [INFO] step Inventory -> ok
+[2026-11-20 14:00:09] [INFO] step Porter -> ok
+[2026-11-20 14:00:09] [INFO] inventory: POST status=200
+[2026-11-20 14:00:09] [INFO] step Inventory -> ok
+[2026-11-20 14:00:09] [INFO] step Progression -> ok
+[2026-11-20 14:00:09] [INFO] step Currencies -> ok
+[2026-11-20 14:00:09] [INFO] step Missions -> ok
+[2026-11-20 14:00:09] [INFO] step Porter -> ok
+[2026-11-20 14:00:10] [INFO] step Collection -> ok
+[2026-11-20 14:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 14:00:10] [INFO] step Progression -> ok
+[2026-11-20 14:00:10] [INFO] step Currencies -> ok
+[2026-11-20 14:00:10] [INFO] step Moves -> ok
+[2026-11-20 14:00:10] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 14:00:10] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 14:00:10] [INFO] step Missions -> ok
+[2026-11-20 14:00:10] [INFO] step Collection -> ok
+[2026-11-20 14:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 14:00:10] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 14:00:10] [INFO] step Moves -> ok
+[2026-11-20 14:00:10] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 14:00:10] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 14:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 15:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 15:00:09] [INFO] step Character -> ok
+[2026-11-20 15:00:09] [INFO] inventory: fullSync=false changes=2
+[2026-11-20 15:00:09] [INFO] step Character -> ok
+[2026-11-20 15:00:09] [INFO] inventory: fullSync=false changes=12
+[2026-11-20 15:00:09] [INFO] inventory: POST status=200
+[2026-11-20 15:00:09] [INFO] step Inventory -> ok
+[2026-11-20 15:00:09] [INFO] inventory: POST status=200
+[2026-11-20 15:00:09] [INFO] step Inventory -> ok
+[2026-11-20 15:00:09] [INFO] step Porter -> ok
+[2026-11-20 15:00:09] [INFO] step Porter -> ok
+[2026-11-20 15:00:09] [INFO] step Progression -> ok
+[2026-11-20 15:00:09] [INFO] step Currencies -> ok
+[2026-11-20 15:00:09] [INFO] step Missions -> ok
+[2026-11-20 15:00:09] [INFO] step Progression -> ok
+[2026-11-20 15:00:09] [INFO] step Currencies -> ok
+[2026-11-20 15:00:10] [INFO] step Collection -> ok
+[2026-11-20 15:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 15:00:10] [INFO] step Missions -> ok
+[2026-11-20 15:00:10] [INFO] step Moves -> ok
+[2026-11-20 15:00:10] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 15:00:10] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 15:00:10] [INFO] step Collection -> ok
+[2026-11-20 15:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 15:00:10] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 15:00:10] [INFO] step Moves -> ok
+[2026-11-20 15:00:10] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 15:00:10] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 15:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 16:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 16:00:06] [INFO] step Character -> ok
+[2026-11-20 16:00:06] [INFO] inventory: fullSync=false changes=4
+[2026-11-20 16:00:07] [INFO] inventory: POST status=200
+[2026-11-20 16:00:07] [INFO] step Inventory -> ok
+[2026-11-20 16:00:07] [INFO] step Character -> ok
+[2026-11-20 16:00:07] [INFO] inventory: fullSync=false changes=23
+[2026-11-20 16:00:07] [INFO] step Porter -> ok
+[2026-11-20 16:00:07] [INFO] inventory: POST status=200
+[2026-11-20 16:00:07] [INFO] step Inventory -> ok
+[2026-11-20 16:00:07] [INFO] step Progression -> ok
+[2026-11-20 16:00:07] [INFO] step Currencies -> ok
+[2026-11-20 16:00:07] [INFO] step Missions -> ok
+[2026-11-20 16:00:07] [INFO] step Porter -> ok
+[2026-11-20 16:00:07] [INFO] step Collection -> ok
+[2026-11-20 16:00:07] [INFO] step Bazaar -> ok
+[2026-11-20 16:00:07] [INFO] step Progression -> ok
+[2026-11-20 16:00:07] [INFO] step Currencies -> ok
+[2026-11-20 16:00:07] [INFO] step Missions -> ok
+[2026-11-20 16:00:07] [INFO] step Moves -> ok
+[2026-11-20 16:00:07] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 16:00:07] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 16:00:07] [INFO] step Collection -> ok
+[2026-11-20 16:00:07] [INFO] step Bazaar -> ok
+[2026-11-20 16:00:08] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 16:00:08] [INFO] step Moves -> ok
+[2026-11-20 16:00:08] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 16:00:08] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 16:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 17:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 17:00:07] [INFO] step Character -> ok
+[2026-11-20 17:00:07] [INFO] inventory: fullSync=false changes=5
+[2026-11-20 17:00:08] [INFO] inventory: POST status=200
+[2026-11-20 17:00:08] [INFO] step Inventory -> ok
+[2026-11-20 17:00:09] [INFO] step Character -> ok
+[2026-11-20 17:00:09] [INFO] inventory: fullSync=false changes=18
+[2026-11-20 17:00:09] [INFO] step Porter -> ok
+[2026-11-20 17:00:09] [INFO] step Progression -> ok
+[2026-11-20 17:00:09] [INFO] step Currencies -> ok
+[2026-11-20 17:00:09] [INFO] inventory: POST status=200
+[2026-11-20 17:00:09] [INFO] step Inventory -> ok
+[2026-11-20 17:00:09] [INFO] step Missions -> ok
+[2026-11-20 17:00:09] [INFO] step Porter -> ok
+[2026-11-20 17:00:09] [INFO] step Collection -> ok
+[2026-11-20 17:00:09] [INFO] step Bazaar -> ok
+[2026-11-20 17:00:09] [INFO] step Progression -> ok
+[2026-11-20 17:00:09] [INFO] step Currencies -> ok
+[2026-11-20 17:00:09] [INFO] step Moves -> ok
+[2026-11-20 17:00:09] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 17:00:09] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 17:00:10] [INFO] step Missions -> ok
+[2026-11-20 17:00:10] [INFO] step Collection -> ok
+[2026-11-20 17:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 17:00:10] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 17:00:10] [INFO] step Moves -> ok
+[2026-11-20 17:00:10] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 17:00:10] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 17:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 18:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 18:00:07] [INFO] step Character -> ok
+[2026-11-20 18:00:07] [INFO] inventory: fullSync=false changes=44
+[2026-11-20 18:00:09] [INFO] inventory: POST status=200
+[2026-11-20 18:00:09] [INFO] step Inventory -> ok
+[2026-11-20 18:00:09] [INFO] step Porter -> ok
+[2026-11-20 18:00:09] [INFO] step Character -> ok
+[2026-11-20 18:00:09] [INFO] inventory: fullSync=false changes=150
+[2026-11-20 18:00:09] [INFO] step Progression -> ok
+[2026-11-20 18:00:10] [INFO] step Currencies -> ok
+[2026-11-20 18:00:10] [INFO] inventory: POST status=200
+[2026-11-20 18:00:10] [INFO] step Inventory -> ok
+[2026-11-20 18:00:10] [INFO] step Missions -> ok
+[2026-11-20 18:00:10] [INFO] step Porter -> ok
+[2026-11-20 18:00:10] [INFO] step Collection -> ok
+[2026-11-20 18:00:10] [INFO] step Bazaar -> ok
+[2026-11-20 18:00:10] [INFO] step Progression -> ok
+[2026-11-20 18:00:10] [INFO] step Currencies -> ok
+[2026-11-20 18:00:10] [INFO] step Moves -> ok
+[2026-11-20 18:00:10] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 18:00:10] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 18:00:11] [INFO] step Missions -> ok
+[2026-11-20 18:00:11] [INFO] step Collection -> ok
+[2026-11-20 18:00:11] [INFO] step Bazaar -> ok
+[2026-11-20 18:00:11] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 18:00:11] [INFO] step Moves -> ok
+[2026-11-20 18:00:11] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 18:00:11] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 18:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 19:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 19:00:06] [INFO] step Character -> ok
+[2026-11-20 19:00:06] [INFO] inventory: fullSync=false changes=2
+[2026-11-20 19:00:07] [INFO] inventory: POST status=200
+[2026-11-20 19:00:07] [INFO] step Inventory -> ok
+[2026-11-20 19:00:07] [INFO] step Porter -> ok
+[2026-11-20 19:00:07] [INFO] step Character -> ok
+[2026-11-20 19:00:07] [INFO] inventory: fullSync=false changes=4
+[2026-11-20 19:00:07] [INFO] step Progression -> ok
+[2026-11-20 19:00:07] [INFO] step Currencies -> ok
+[2026-11-20 19:00:07] [INFO] step Missions -> ok
+[2026-11-20 19:00:07] [INFO] step Collection -> ok
+[2026-11-20 19:00:07] [INFO] step Bazaar -> ok
+[2026-11-20 19:00:08] [INFO] inventory: POST status=200
+[2026-11-20 19:00:08] [INFO] step Inventory -> ok
+[2026-11-20 19:00:08] [INFO] step Moves -> ok
+[2026-11-20 19:00:08] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 19:00:08] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-20 19:00:08] [INFO] step Porter -> ok
+[2026-11-20 19:00:08] [INFO] step Progression -> ok
+[2026-11-20 19:00:08] [INFO] step Currencies -> ok
+[2026-11-20 19:00:08] [INFO] step Missions -> ok
+[2026-11-20 19:00:08] [ERROR] Collection sync failed with status 429
+[2026-11-20 19:00:08] [INFO] step Collection -> FAILED
+[2026-11-20 19:00:08] [INFO] step Bazaar -> ok
+[2026-11-20 19:00:08] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 19:00:08] [INFO] step Moves -> ok
+[2026-11-20 19:00:08] [ERROR] Sync finished for Taylormade with errors: 8 ok, 1 failed (Collection).
+[2026-11-20 19:59:59] [INFO] sync chain start (trigger=auto)
+[2026-11-20 20:00:05] [INFO] sync chain start (trigger=auto)
+[2026-11-20 20:00:06] [INFO] step Character -> ok
+[2026-11-20 20:00:06] [INFO] step Character -> ok
+[2026-11-20 20:00:06] [INFO] inventory: fullSync=false changes=3
+[2026-11-20 20:00:06] [INFO] inventory: fullSync=false changes=4
+[2026-11-20 20:00:06] [INFO] inventory: POST status=200
+[2026-11-20 20:00:06] [INFO] step Inventory -> ok
+[2026-11-20 20:00:06] [INFO] inventory: POST status=200
+[2026-11-20 20:00:06] [INFO] step Inventory -> ok
+[2026-11-20 20:00:06] [INFO] step Porter -> ok
+[2026-11-20 20:00:06] [INFO] step Porter -> ok
+[2026-11-20 20:00:06] [INFO] step Progression -> ok
+[2026-11-20 20:00:06] [INFO] step Currencies -> ok
+[2026-11-20 20:00:06] [INFO] step Missions -> ok
+[2026-11-20 20:00:07] [INFO] step Collection -> ok
+[2026-11-20 20:00:07] [INFO] step Bazaar -> ok
+[2026-11-20 20:00:07] [INFO] step Progression -> ok
+[2026-11-20 20:00:07] [INFO] step Currencies -> ok
+[2026-11-20 20:00:07] [INFO] step Missions -> ok
+[2026-11-20 20:00:07] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-20 20:00:07] [INFO] step Moves -> ok
+[2026-11-20 20:00:07] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-20 20:00:07] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-20 20:00:07] [INFO] step Collection -> ok
+[2026-11-20 20:00:07] [INFO] step Bazaar -> ok
+[2026-11-20 20:00:07] [INFO] step Moves -> ok
+[2026-11-20 20:00:07] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-20 20:00:07] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-23 17:26:51] [INFO] --- session start | vanalytics 1.0.91 | url=https://vanalytics.soverance.com ---
+[2026-11-23 17:26:51] [INFO] character: Socoxak
+[2026-11-23 17:26:51] [INFO] Loaded. Auto-sync active (every 60 min).
+[2026-11-23 17:26:51] [ERROR] Addon out of date: you have 1.0.91, server is 1.0.94. Run //va update to update now.
+[2026-11-23 17:26:53] [INFO] --- session start | vanalytics 1.0.91 | url=https://vanalytics.soverance.com ---
+[2026-11-23 17:26:53] [INFO] character: Taylormade
+[2026-11-23 17:26:53] [INFO] Loaded. Auto-sync active (every 60 min).
+[2026-11-23 17:26:54] [ERROR] Addon out of date: you have 1.0.91, server is 1.0.94. Run //va update to update now.
+[2026-11-23 17:27:08] [INFO] Checking for updates...
+[2026-11-23 17:27:11] [INFO] Checking for updates...
+[2026-11-23 17:27:14] [SUCCESS] Updated to 1.0.94. Reloading...
+[2026-11-23 17:27:14] [INFO] --- session start | vanalytics 1.0.94 | url=https://vanalytics.soverance.com ---
+[2026-11-23 17:27:14] [INFO] character: Taylormade
+[2026-11-23 17:27:14] [INFO] Loaded. Auto-sync active (every 60 min).
+[2026-11-23 17:27:17] [SUCCESS] Updated to 1.0.94. Reloading...
+[2026-11-23 17:27:17] [INFO] --- session start | vanalytics 1.0.94 | url=https://vanalytics.soverance.com ---
+[2026-11-23 17:27:17] [INFO] character: Socoxak
+[2026-11-23 17:27:17] [INFO] Loaded. Auto-sync active (every 60 min).
+[2026-11-23 18:27:14] [INFO] sync chain start (trigger=auto)
+[2026-11-23 18:27:14] [INFO] step Character -> ok
+[2026-11-23 18:27:14] [INFO] inventory: fullSync=true changes=828
+[2026-11-23 18:27:15] [INFO] inventory: POST status=200
+[2026-11-23 18:27:15] [INFO] step Inventory -> ok
+[2026-11-23 18:27:15] [INFO] step Porter -> ok
+[2026-11-23 18:27:16] [INFO] step Progression -> ok
+[2026-11-23 18:27:16] [INFO] step Currencies -> ok
+[2026-11-23 18:27:16] [INFO] step Missions -> ok
+[2026-11-23 18:27:17] [INFO] step Collection -> ok
+[2026-11-23 18:27:17] [INFO] step Bazaar -> ok
+[2026-11-23 18:27:17] [INFO] sync chain start (trigger=auto)
+[2026-11-23 18:27:17] [INFO] 2 pending inventory move(s). Type //va moves execute to run them.
+[2026-11-23 18:27:17] [INFO] step Moves -> ok
+[2026-11-23 18:27:17] [INFO] sync summary: Taylormade, all 9 steps ok
+[2026-11-23 18:27:17] [SUCCESS] Sync complete for Taylormade. all 9 steps ok.
+[2026-11-23 18:27:17] [INFO] step Character -> ok
+[2026-11-23 18:27:17] [INFO] inventory: fullSync=true changes=630
+[2026-11-23 18:27:18] [INFO] inventory: POST status=200
+[2026-11-23 18:27:18] [INFO] step Inventory -> ok
+[2026-11-23 18:27:18] [INFO] step Porter -> ok
+[2026-11-23 18:27:18] [INFO] step Progression -> ok
+[2026-11-23 18:27:19] [INFO] step Currencies -> ok
+[2026-11-23 18:27:19] [INFO] step Missions -> ok
+[2026-11-23 18:27:19] [INFO] step Collection -> ok
+[2026-11-23 18:27:19] [INFO] step Bazaar -> ok
+[2026-11-23 18:27:19] [INFO] step Moves -> ok
+[2026-11-23 18:27:19] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-23 18:27:19] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.
+[2026-11-23 19:00:07] [INFO] Logged in as Taylormade. Auto-sync active (every 60 min).
+[2026-11-23 19:27:17] [INFO] sync chain start (trigger=auto)
+[2026-11-23 19:27:17] [INFO] step Character -> ok
+[2026-11-23 19:27:17] [INFO] inventory: fullSync=false changes=6
+[2026-11-23 19:27:18] [INFO] inventory: POST status=200
+[2026-11-23 19:27:18] [INFO] step Inventory -> ok
+[2026-11-23 19:27:18] [INFO] step Porter -> ok
+[2026-11-23 19:27:18] [INFO] step Progression -> ok
+[2026-11-23 19:27:18] [INFO] step Currencies -> ok
+[2026-11-23 19:27:19] [INFO] step Missions -> ok
+[2026-11-23 19:27:19] [INFO] step Collection -> ok
+[2026-11-23 19:27:19] [INFO] step Bazaar -> ok
+[2026-11-23 19:27:19] [INFO] step Moves -> ok
+[2026-11-23 19:27:19] [INFO] sync summary: Socoxak, all 9 steps ok
+[2026-11-23 19:27:19] [SUCCESS] Sync complete for Socoxak. all 9 steps ok.

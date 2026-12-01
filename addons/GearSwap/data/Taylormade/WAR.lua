@@ -5,28 +5,44 @@ include("common")
 -- Do not delete this line.
 sets = {}
 sets.default = {
-	main = "Home. Labrys",
-	sub = "Pole Grip",
-	-- main = "Sapara of Trials",
-	-- sub = "Homestead Blade",
-	range = "Mamoolbane",
-	head = "Ruwa Armet",
+	main = "Naegling",
+	sub = "Blurred Shield +1",
+	range = none, -- "Mamoolbane",
+	ammo = "Ravager's Orb",
+	head = "Flam. Zucchetto +2",
 	body = "Ruwa Breastplate",
-	hands = "Ruwa Gauntlets",
-	legs = "Ruwa Hose",
-	feet = "Ruwa Leggings",
-	neck = "Sanctity Necklace",
-	waist = "Gerdr Belt",
-	left_ear = "Brutal Earring",
-	right_ear = "Alabaster Earring",
-	left_ring = "Shneddick Ring",
-	right_ring = "Jaeger Ring",
-	back = { name = "Mauler's Mantle", augments = { "DEX+4", "STR+1", "Accuracy+1" } },
+	hands = "Sulev. Gauntlets +2",
+	legs = "Sulev. Cuisses +2",
+	feet = "Flam. Gambieras +2",
+	neck = "Warrior's Beads",
+	waist = "Ioskeha Belt +1",
+	left_ear = "Mache Earring +1",
+	right_ear = "Brutal Earring",
+	left_ring = "Murky Ring",
+	right_ring = "Chirich Ring",
+	back = { name = "Cichol's Mantle", augments = { "DEX+20", "Accuracy+20 Attack+20", "Accuracy+10", '"Dbl.Atk."+10' } },
+}
+
+sets.WS = {}
+
+-- Weapon skill damage +10%
+sets.WS["Savage Blade"] = {
+	body = "Ruwa Breastplate",
+	-- legs = "Ruwa Hose", Physical damage limit +4%
+	feet = "Sulev. Leggings +2",
+	right_ear = "Thrud Earring",
+	back = { name = "Cichol's Mantle", augments = { "STR+20", "Accuracy+20 Attack+20", "STR+10", "Weapon skill damage +10%" } },
 }
 
 sets.idle = set_combine(sets.default, {
 	left_ring = "Shneddick Ring",
 })
+
+function precast(spell)
+	if spell.type == "WeaponSkill" and sets.WS[spell.english] then
+		equip(sets.WS[spell.english])
+	end
+end
 
 function get_sets()
 	taylormade_common.setup()
@@ -43,6 +59,8 @@ function get_sets()
 	windower.send_command("bind !1 war_buffs")
 	windower.send_command('bind !2 input /ja "Meditate" <me>')
 	windower.send_command("bind !3 fell_cleave")
+
+	windower.send_command("bind f9 input //jc sub nin; input //wait 1; input //jc brd;input //wait 1; input //lua r trust;")
 end
 
 function file_unload()

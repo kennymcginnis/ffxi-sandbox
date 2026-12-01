@@ -109,6 +109,18 @@ function Puller:target_change(target_index)
     self:check_gambits(nil, nil, true)
 end
 
+-- Wait for a healer refresh before pulling, but still respond to combat or aggro.
+function Puller:is_gambit_satisfied(gambit, param, resolved_targets)
+    local main_job = player.trust and player.trust.main_job
+    local truster = main_job and main_job:role_with_type('truster')
+    local current_player = windower.ffxi.get_player()
+    if truster and truster:is_refresh_pending() and current_player and not current_player.in_combat
+            and (not self.mob_filter or self.mob_filter:get_aggroed_mobs():empty()) then
+        return false, nil
+    end
+    return Gambiter.is_gambit_satisfied(self, gambit, param, resolved_targets)
+end
+
 function Puller:check_target(target_id_blacklist)
     if state.AutoPullMode.value == 'Off' then
         return

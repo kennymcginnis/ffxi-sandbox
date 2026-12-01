@@ -5,6 +5,11 @@
 ### Command
 - `//mh` OR `//warp`
 - `//mh all` OR `//warp all` will warp all characters.
+  Linked MyHome instances have one second to offer Warp II for the initiating
+  character. If no eligible caster is available, each character uses its own
+  warp spell or item. A caster can also initiate the command to warp its
+  `<p1>` party member before warping itself. Reload MyHome on every instance
+  after updating it.
 
 
 - Priorities are:

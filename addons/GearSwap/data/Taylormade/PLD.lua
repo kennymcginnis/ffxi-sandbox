@@ -5,8 +5,7 @@ include("common")
 -- Do not delete this line.
 sets = {}
 sets.default = {
-	main = "Home. Claymore",
-	sub = "Pole Grip",
+	main = "Naegling",
 	range = "Lightning Bow +1",
 	ammo = "Stone Arrow",
 	head = "Ruwa Armet",
@@ -16,10 +15,10 @@ sets.default = {
 	feet = "Ruwa Leggings",
 	neck = "Sanctity necklace",
 	waist = "Gerdr Belt",
-	left_ear = "Brutal Earring",
+	left_ear = "Thrud Earring",
 	right_ear = "Alabaster Earring",
 	left_ring = "Shneddick Ring",
-	right_ring = "Jaeger Ring",
+	right_ring = "Etana Ring",
 	back = "Bushido Cape",
 }
 

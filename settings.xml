@@ -5,45 +5,29 @@
   </launcher>
   <autoload>
     <addon>battlemod</addon>
+    <addon>Bridge</addon>
+    <addon>cancel</addon>
     <addon>ConsoleBG</addon>
-    <addon>Debuffed</addon>
     <addon>DistancePlus</addon>
-    <addon>enternity</addon>
-    <addon>equipviewer</addon>
-    <addon>FastCS</addon>
+    <addon>DressUp</addon>
+    <addon>EasyNuke</addon>
     <addon>findAll</addon>
     <addon>GearSwap</addon>
-    <addon>timestamp</addon>
-    <addon>TParty</addon>
-    <addon>cancel</addon>
-    <addon>DressUp</addon>
-    <addon>ohShi</addon>
-    <addon>Omen</addon>
-    <addon>organizer</addon>
-    <addon>scoreboard</addon>
     <addon>giltracker</addon>
     <addon>itemizer</addon>
-    <addon>shortcuts</addon>
-    <addon>SpellBook</addon>
-    <addon>Tickle</addon>
-    <addon>Trusts</addon>
-    <addon>xivbar</addon>
-    <addon>EasyNuke</addon>
-    <addon>enemybar</addon>
-    <addon>gametime</addon>
-    <addon>highlight</addon>
-    <addon>invtracker</addon>
     <addon>JobChange</addon>
-    <addon>pointwatch</addon>
-    <addon>Pouches</addon>
-    <addon>roe</addon>
-    <addon>rolltracker</addon>
-    <addon>SATACast</addon>
-    <addon>update</addon>
-    <addon>widescan</addon>
-    <addon>azureSets</addon>
-    <addon>answeringmachine</addon>
     <addon>MyHome</addon>
+    <addon>OhNoYouDont</addon>
+    <addon>PassWithoutATrace</addon>
+    <addon>pointwatch</addon>
+    <addon>superwarp</addon>
+    <addon>timestamp</addon>
+    <addon>TParty</addon>
+    <addon>trust</addon>
+    <addon>Trusts</addon>
+    <addon>update</addon>
+    <addon>Debuffed</addon>
+    <addon>enternity</addon>
     <plugin>Config</plugin>
     <plugin>FFXIDB</plugin>
     <plugin>Timers</plugin>
@@ -66,5 +50,7 @@
     <width>1920</width>
     <height>1080</height>
     <uiscale>1</uiscale>
+    <enablefastlogin>true</enablefastlogin>
+    <preventbackgroundthrottling>true</preventbackgroundthrottling>
   </profile>
 </settings>

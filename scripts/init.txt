@@ -6,10 +6,18 @@ console_displayactivity 1
 console_fadedelay 3500
 console_screendir screenshots
 
-bind f12 showfps
+bind f11 input //trust mount dismount all
+bind f12 input //trust mount all
 bind sysrq screenshot jpg hide
 bind ^v paste
 
 exec "aliases.txt"
+
+lua load Bridge
+lua load chronicle
+lua load OhNoYouDont
+lua load PassWithoutATrace
+lua load superwarp
+lua load trust
 
 du blinkingall on

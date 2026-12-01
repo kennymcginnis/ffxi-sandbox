@@ -4,7 +4,7 @@
 
 _addon.name = 'Vanalytics'
 _addon.author = 'Soverance'
-_addon.version = '1.0.91'
+_addon.version = '1.0.94'
 _addon.commands = {'vanalytics', 'va'}
 
 local config = require('config')

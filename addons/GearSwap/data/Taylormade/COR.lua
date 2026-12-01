@@ -5,21 +5,20 @@ include("common")
 -- Do not delete this line.
 sets = {}
 sets.default = {
-	main = "Kaja Knife",
-	sub = "Arasy knife",
+	main = "Naegling",
 	range = "Homestead Gun",
 	ammo = "Bronze Bullet",
-	head = "Mummu Bonnet",
-	body = "SV Separates +1",
-	hands = "SV Gauntlets +1",
+	head = "Nzame Visor",
+	body = "Nzame Jerkin",
+	hands = "Nzame Bracers",
 	legs = "SV Loincloth +1",
-	feet = "SV Gaiters +1",
-	neck = "Sanctity necklace",
+	feet = "Nzame Socks",
+	neck = "Sanctity Necklace",
 	waist = "Gerdr Belt",
 	left_ear = "Brutal Earring",
 	right_ear = "Suppanomimi",
-	left_ring = "Meghanada Ring",
-	right_ring = "Mummu Ring",
+	left_ring = "Shneddick Ring",
+	right_ring = "Meghanada Ring",
 	back = "Nexus Cape",
 }
 

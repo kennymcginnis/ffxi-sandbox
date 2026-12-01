@@ -5,16 +5,18 @@ include("common")
 -- Do not delete this line.
 sets = {}
 sets.default = {
-	main = "Thief's Knife",
+	main = "Naegling",
+	-- main = "Kaja Sword",
+	-- main = "Thief's Knife",
 	sub = "Kaja Knife",
 	-- main = "Kaja Knife",
 	-- sub = "Homestead Dagger",
 	range = "Chakram",
-	head = "Mummu Bonnet",
+	head = "Olorun Mask",
 	body = "Olorun Harness",
 	hands = "Olorun Gloves",
-	legs = "SV Loincloth +1",
-	feet = "Olorun boots",
+	legs = "Olorun Brais",
+	feet = "Olorun Boots",
 	neck = "Sanctity necklace",
 	waist = "Gerdr Belt",
 	left_ear = "Brutal Earring",

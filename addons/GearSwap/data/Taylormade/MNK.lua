@@ -7,17 +7,17 @@ sets = {}
 sets.default = {
 	main = "Homestead Cesti",
 	range = "Mamoolbane",
-	head = "Mummu Bonnet",
+	head = "Olorun Mask",
 	body = "Olorun Harness",
-	hands = "SV Gauntlets +1",
-	legs = "SV Loincloth +1",
-	feet = "SV Gaiters +1",
+	hands = "Olorun Gloves",
+	legs = "Olorun Brais",
+	feet = "Olorun Boots",
 	neck = "Sanctity necklace",
 	waist = "Gerdr Belt",
 	left_ear = "Hollow Earring",
 	right_ear = "Brutal Earring",
-	left_ring = "Rajas Ring",
-	right_ring = "Jaeger Ring",
+	left_ring = "Mummu ring",
+	right_ring = "Etana Ring",
 	back = "Bushido Cape",
 }
 

@@ -5,19 +5,20 @@ include("common")
 -- Do not delete this line.
 sets = {}
 sets.default = {
-	main = "Home. Claymore",
-	sub = "Pole Grip",
-	head = "Meghanada Visor",
+	main = "Naegling",
+	-- main = "Home. Claymore",
+	-- sub = "Pole Grip",
+	head = "Olorun Mask",
 	body = "Olorun Harness",
-	hands = "SV Gauntlets +1",
-	legs = "SV Loincloth +1",
-	feet = "SV Gaiters +1",
+	hands = "Olorun Gloves",
+	legs = "Olorun Brais",
+	feet = "Olorun Boots",
 	neck = "Sanctity necklace",
 	waist = "Gerdr Belt",
 	left_ear = "Brutal Earring",
 	right_ear = "Alabaster Earring",
-	left_ring = "Rajas Ring",
-	right_ring = "Jaeger Ring",
+	left_ring = "Meghanada ring",
+	right_ring = "Etana Ring",
 	back = { name = "Evasionist's Cape", augments = { "Enmity+1", '"Embolden"+12', '"Dbl.Atk."+3' } },
 }
 

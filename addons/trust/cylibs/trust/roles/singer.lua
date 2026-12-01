@@ -158,35 +158,44 @@ function Singer:set_song_settings(song_settings)
         end
     end
 
-    gambit_settings.Nitro = L{
-        Gambit.new(GambitTarget.TargetType.Self, L{
-            GambitCondition.new(ModeCondition.new('AutoClarionCallMode', 'Auto'), GambitTarget.TargetType.Self),
-            GambitCondition.new(ModeCondition.new('AutoNitroMode', 'Auto'), GambitTarget.TargetType.Self),
-            GambitCondition.new(NumSongsCondition.new(self.job.max_num_songs + 1, Condition.Operator.LessThan, true), GambitTarget.TargetType.Self),
-        }, Sequence.new(L{
+    local function nitro_gambit(use_clarion, use_soul_voice)
+        local abilities = L{
             Script.new(function()
                 self.song_tracker:set_all_expiring_soon()
             end),
-            JobAbility.new("Clarion Call"),
-            Wait.new(1),
-            JobAbility.new("Nightingale"),
-            Wait.new(1),
-            JobAbility.new("Troubadour")
-        }), GambitTarget.TargetType.Self),
-        Gambit.new(GambitTarget.TargetType.Self, L{
+        }
+        if use_soul_voice then
+            abilities:append(JobAbility.new("Soul Voice"))
+            abilities:append(Wait.new(1))
+        end
+        if use_clarion then
+            abilities:append(JobAbility.new("Clarion Call"))
+            abilities:append(Wait.new(1))
+        end
+        abilities:append(JobAbility.new("Nightingale"))
+        abilities:append(Wait.new(1))
+        abilities:append(JobAbility.new("Troubadour"))
+
+        local conditions = L{
             GambitCondition.new(ModeCondition.new('AutoNitroMode', 'Auto'), GambitTarget.TargetType.Self),
-            GambitCondition.new(ConditionalCondition.new(L{
+        }
+        if use_clarion then
+            conditions:append(GambitCondition.new(ModeCondition.new('AutoClarionCallMode', 'Auto'), GambitTarget.TargetType.Self))
+            conditions:append(GambitCondition.new(NumSongsCondition.new(self.job.max_num_songs + 1, Condition.Operator.LessThan, true), GambitTarget.TargetType.Self))
+        else
+            conditions:append(GambitCondition.new(ConditionalCondition.new(L{
                 NumSongsCondition.new(0, Condition.Operator.Equals),
                 NumExpiringSongsCondition.new(1, Condition.Operator.GreaterThanOrEqualTo),
-            }, Condition.LogicalOperator.Or), GambitTarget.TargetType.Self),
-        }, Sequence.new(L{
-            Script.new(function()
-                self.song_tracker:set_all_expiring_soon()
-            end),
-            JobAbility.new("Nightingale"),
-            Wait.new(1),
-            JobAbility.new("Troubadour")
-        }), GambitTarget.TargetType.Self),
+            }, Condition.LogicalOperator.Or), GambitTarget.TargetType.Self))
+        end
+        return Gambit.new(GambitTarget.TargetType.Self, conditions, Sequence.new(abilities), GambitTarget.TargetType.Self)
+    end
+
+    gambit_settings.Nitro = L{
+        nitro_gambit(true, true),
+        nitro_gambit(true, false),
+        nitro_gambit(false, true),
+        nitro_gambit(false, false),
         Gambit.new(GambitTarget.TargetType.Self, L{
             GambitCondition.new(CooldownCondition.new('resing_songs', 100), GambitTarget.TargetType.Self), -- is this necessary? probably
             GambitCondition.new(ConditionalCondition.new(L{

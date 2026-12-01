@@ -37,11 +37,23 @@
         </dump_bags>
         <ignore>
             <Inventory>
+                <item>Caliber Ring</item>
+                <item>Empress Band</item>
+                <item>Facility Ring</item>
                 <item>Warp Ring</item>
+                <item>Instant Warp</item>
                 <item>Dim. Ring (Dem)</item>
                 <item>Trizek Ring</item>
                 <item>Echad Ring</item>
-                <item>Echad Ring</item>
+                <item>Grape Daifuku</item>
+                <item>Shihei</item>
+                <item>Shinobi-Tabi</item>
+                <item>Sanjaku-Tenugui</item>
+                <item>Toolbag (Shihe)</item>
+                <item>Toolbag (Shino)</item>
+                <item>Toolbag (Sanja)</item>
+                <item>Prism Powder</item>
+                <item>Silent Oil</item>
             </Inventory>
         </ignore>
         <item_delay>0</item_delay>
