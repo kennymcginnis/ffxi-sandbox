@@ -72,6 +72,8 @@ Trustを日本語に翻訳したい場合は、Config > Languageの下で言語�
 ### Commands
 See [Windower Commands](https://github.com/cyritegamestudios/trust/wiki/Commands), [Shortcuts](https://github.com/cyritegamestudios/trust/wiki/Shortcuts)
 
+Skillchain settings may specify `PreferredOpeners = { ["Great Katana"] = "Tachi: Ageha" }` inside `Skillchain`. This selects an opener for that equipped weapon skill; the first gambit's conditions still control when it may be used. An unavailable or blacklisted opener is reported instead of silently substituting another.
+
 With AutoTrusts enabled, Sylvie (UC) and Kupipi are refreshed below 10% MP between fights when they are in the configured alter ego list. Automatic pulling waits up to 30 seconds for a refresh; a failed refresh reports an error. If the summon is on cooldown, the alter ego cannot return until it is ready.
 
 ## User Guide

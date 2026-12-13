@@ -28,6 +28,8 @@
     <addon>update</addon>
     <addon>Debuffed</addon>
     <addon>enternity</addon>
+    <addon>Dimmer</addon>
+    <addon>bluguide</addon>
     <plugin>Config</plugin>
     <plugin>FFXIDB</plugin>
     <plugin>Timers</plugin>
@@ -36,15 +38,6 @@
     <plugin>Sandbox</plugin>
   </autoload>
   <profile name="">
-    <consolekey>Insert</consolekey>
-    <windowmode>Window</windowmode>
-    <width>1920</width>
-    <height>1080</height>
-    <uiscale>1</uiscale>
-    <enablefastlogin>true</enablefastlogin>
-    <preventbackgroundthrottling>true</preventbackgroundthrottling>
-  </profile>
-  <profile name="Socoxak">
     <consolekey>Insert</consolekey>
     <windowmode>Window</windowmode>
     <width>1920</width>

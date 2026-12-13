@@ -1,0 +1,17 @@
+sets.default = {
+	main = "Norifusa +1",
+	sub = "Pole Grip",
+	ammo = "Jukukik Feather",
+	head = "Flam. Zucchetto +2",
+	body = "Sakonji Domaru +1",
+	hands = "Wakido Kote +2",
+	legs = "Hiza. Hizayoroi +2",
+	feet = "Flam. Gambieras +2",
+	neck = "Samurai's Nodowa",
+	waist = "Swift Belt",
+	left_ear = "Brutal Earring",
+	right_ear = "Tati Earring",
+	left_ring = "Flamma Ring",
+	right_ring = "Chirich Ring",
+	back = { name = "Smertrios's Mantle", augments = { "DEX+20", "Accuracy+20 Attack+20", "Accuracy+10", '"Store TP"+10' } },
+}

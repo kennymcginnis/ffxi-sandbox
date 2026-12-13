@@ -20,4 +20,4 @@ lua load PassWithoutATrace
 lua load superwarp
 lua load trust
 
-du blinkingall on
+du blinkingall on 

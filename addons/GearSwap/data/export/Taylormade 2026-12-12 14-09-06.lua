@@ -1,0 +1,17 @@
+sets.default = {
+	main = "Naegling",
+	sub = "Blurred Shield +1",
+	ammo = "Ravager's Orb",
+	head = "Sakpata's Helm",
+	body = "Sakpata's Plate",
+	hands = "Sakpata's Gauntlets",
+	legs = "Sakpata's Cuisses",
+	feet = "Sakpata's Leggings",
+	neck = "Warrior's Beads",
+	waist = "Ioskeha Belt +1",
+	left_ear = "Mache Earring +1",
+	right_ear = "Brutal Earring",
+	left_ring = "Shneddick Ring",
+	right_ring = "Chirich Ring",
+	back = { name = "Cichol's Mantle", augments = { "DEX+20", "Accuracy+20 Attack+20", "Accuracy+10", '"Dbl.Atk."+10' } },
+}

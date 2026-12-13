@@ -37,7 +37,7 @@ sets.resting = set_combine(sets.default, {
 })
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	windower.send_command("bind !` input /ma 'Dia II'")
 	windower.send_command("bind !1 input /ma 'Bio II'")

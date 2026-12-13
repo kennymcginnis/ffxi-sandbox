@@ -1,0 +1,16 @@
+sets.default = {
+	main = "Naegling",
+	sub = "Ammurapi Shield",
+	range = "Mamoolbane",
+	head = "Jhakri Coronal +2",
+	body = "Jhakri Robe +2",
+	hands = "Jhakri Cuffs +2",
+	legs = "Jhakri Slops +2",
+	feet = "Jhakri Pigaches +2",
+	neck = "Stone Gorget",
+	waist = "Swift Belt",
+	left_ear = "Brutal Earring",
+	right_ear = "Loquac. Earring",
+	left_ring = "Shneddick Ring",
+	back = { name = "Ghostfyre Cape", augments = { "Enfb.mag. skill +3", "Enha.mag. skill +8", "Mag. Acc.+7", "Enh. Mag. eff. dur. +15" } },
+}

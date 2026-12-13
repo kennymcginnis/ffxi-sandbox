@@ -8,9 +8,10 @@ local SequenceAction = setmetatable({}, {__index = Action })
 SequenceAction.__index = SequenceAction
 SequenceAction.__type = "SequenceAction"
 
-function SequenceAction.new(actions, identifier, allows_partial_failure)
+function SequenceAction.new(actions, identifier, allows_partial_failure, validate_each_step)
 	local self = setmetatable(Action.new(0, 0, 0), SequenceAction)
 	self.allows_partial_failure = allows_partial_failure
+	self.validate_each_step = validate_each_step
   	self.queue = Q{}
 	self.max_duration = 0
 	self.num_failed_actions = 0
@@ -53,7 +54,7 @@ function SequenceAction:can_perform()
 	if not Action.can_perform(self) then
 		return
 	end
-	if not self.allows_partial_failure then
+	if not self.allows_partial_failure and not self.validate_each_step then
 		for action in self.queue:it() do
 			if not action:can_perform() then
 				return false
@@ -78,6 +79,10 @@ function SequenceAction:perform()
 				end
 				self.current_action = nil
 				a:destroy()
+				if not success and self.validate_each_step then
+					self:complete(false)
+					return
+				end
 				self:perform()
 			end)
 			next_action:set_start_time(os.time())

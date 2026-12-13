@@ -210,7 +210,7 @@ function aftercast(spell)
     end
 end
 
-function status_change(new,old)
+function status_change(new,old)4
     if T{'Idle','Resting'}:contains(new) then
         equip(sets.Idle)
     elseif new == 'Engaged' then

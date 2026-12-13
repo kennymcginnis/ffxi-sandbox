@@ -57,6 +57,12 @@
         <timers>true</timers>
         <whitelist />
     </global>
+    <kickstart>
+        <pos>
+            <x>1570</x>
+            <y>114</y>
+        </pos>
+    </kickstart>
     <socoxak>
         <pos>
             <x>1584</x>

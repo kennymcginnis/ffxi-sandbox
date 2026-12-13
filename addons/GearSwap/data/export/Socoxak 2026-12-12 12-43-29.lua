@@ -1,0 +1,17 @@
+sets.default = {
+	main = "Sakpata's Sword",
+	sub = "Ammurapi Shield",
+	range = "Mamoolbane",
+	head = "Egbesu Beret",
+	body = "Egbesu Frock",
+	hands = "Egbesu Mitts",
+	legs = "Egbesu Slops",
+	feet = "Egbesu Clogs",
+	neck = "Stone Gorget",
+	waist = "Demonry Sash",
+	left_ear = "Ethereal Earring",
+	right_ear = "Loquac. Earring",
+	left_ring = "Shneddick Ring",
+	right_ring = "Stikini Ring +1",
+	back = { name = "Ghostfyre Cape", augments = { "Enfb.mag. skill +3", "Enha.mag. skill +8", "Mag. Acc.+7", "Enh. Mag. eff. dur. +15" } },
+}

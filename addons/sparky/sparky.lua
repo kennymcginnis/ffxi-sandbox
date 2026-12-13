@@ -3,7 +3,6 @@ require 'lists'
 require 'strings'
 res = require 'resources'
 
-
 _addon.name = 'Sparky'
 _addon.version = '1'
 _addon.author = 'Byrth'
@@ -45,24 +44,24 @@ option_strings = {
 }
 
 purge_items = S{
-	5945, --Prize Powder
-    3297, --Flame Geode
-    3298, --Snow Geode
-    3299, --Breeze Geode
-    3300, --Soil Geode
-    3301, --Thunder Geode
-    3302, --Aqua Geode
-    3303, --Light Geode
-    3304, --Shadow Geode
+	5945, -- Prize Powder
+    3297, -- Flame Geode
+    3298, -- Snow Geode
+    3299, -- Breeze Geode
+    3300, -- Soil Geode
+    3301, -- Thunder Geode
+    3302, -- Aqua Geode
+    3303, -- Light Geode
+    3304, -- Shadow Geode
 
-    3520, --Ifritite
-    3521, --Shivite
-    3522, --Garudite
-    3523, --Titanite
-    3524, --Ramuite
-    3525, --Leviatite
-    3526, --Carbite
-    3527, --Fenrite
+    -- 3520, --Ifritite
+    -- 3521, --Shivite
+    -- 3522, --Garudite
+    -- 3523, --Titanite
+    -- 3524, --Ramuite
+    -- 3525, --Leviatite
+    -- 3526, --Carbite
+    -- 3527, --Fenrite
 
     12385, --Acheron shield
     16485, --Yataghan
@@ -154,40 +153,37 @@ purge_items = S{
     6268, -- Komanezumi
     5937, -- Bubble Breeze
 
-
-    4096, -- Fire crystal
-    4097, -- Ice Crystal
-    4098, -- Wind crystal
-    4099, -- Earth crystal
-    4100, -- Lightning Crystal
-    4101, -- Water Crystal
-    4102, -- Light Crystal
-    4103, -- Dark Crystal
+    -- 4096, -- Fire crystal
+    -- 4097, -- Ice Crystal
+    -- 4098, -- Wind crystal
+    -- 4099, -- Earth crystal
+    -- 4100, -- Lightning Crystal
+    -- 4101, -- Water Crystal
+    -- 4102, -- Light Crystal
+    -- 4103, -- Dark Crystal
     17088, -- Ash Staff
     16465, -- Bronze Knife
     17034, -- Bronze Mace
-    16565,--Spatha
-    19224,--Musketoon
+    16565, -- Spatha
+    19224, -- Musketoon
 
     4370, -- Honey
     3941, -- Chapuli Wing
     3932, -- Chapuli Horn
     2150, -- Colibri Feather
     925, -- Giant Stinger
-    --4358, --hare meat
-    856, --rabbit hide
-    926,  --lizard tail
-    852,  --lizard skin
+    -- 4358, -- hare meat
+    856, -- rabbit hide
+    926, -- lizard tail
+    852, -- lizard skin
     4362, -- lizard egg
---        853,  --raptor skin
---        3930, --twitherym wing
+    -- 853,  --raptor skin
+    -- 3930, --twitherym wing
     3936, -- Acuex Poison
     2506, -- Ladybug wing
     5566, -- Date
     5908, -- Butterpear
     2417, -- Aht Urghan Brass
-
-
 
     2784, -- Fire Fewell
     2785, -- Ice Fewell
@@ -198,16 +194,16 @@ purge_items = S{
     2790, -- Light Fewell
     2791, -- Dark Fewell
 
---        750, --Silver Beastcoin
+    -- 750, --Silver Beastcoin
     3541, -- Seasoning Stone
     922, -- Bat Wing
     891, -- Bat Fang
 
     858, -- Wolf Hide
-    1691,--Giant Scale
+    1691, -- Giant Scale
     868, -- Pugil Scales
 
---        955, -- Golem Shard
+    -- 955, -- Golem Shard
     1689, -- Recollection of Guilt
     1687, -- Recollection of Fear
     1688, -- Recollection of Pain
@@ -236,7 +232,7 @@ purge_items = S{
     4363, -- Faerie Apple
     5966, --Ulbuconut
     620, -- Tarutaru Rice
---        690, -- Elm Log
+    -- 690, -- Elm Log
     693, -- Walnut Log
     691, -- Maple Log
     727, -- Dogwood Log
@@ -250,7 +246,7 @@ purge_items = S{
     1650, -- Kopparnickle Ore
     900, -- Fish Bones
     882, -- Sheep Tooth
---        644, -- Mythril Ore
+    -- 644, -- Mythril Ore
     1984, -- Snapping Mole
     4468, -- Pamamas
     5964, -- Felicifruit
@@ -265,12 +261,12 @@ purge_items = S{
     2305, -- Auric Sand
     5235, -- Napa
     5650, -- Nopales
---        1236, -- Cactus Stems
---        17396, -- Little Worm
+    -- 1236, -- Cactus Stems
+    -- 17396, -- Little Worm
     4899, -- Earth Spirit Pact
     3934, -- Matamata Shell
     639, -- Chestnut
---        736, -- Silver Ore
+    -- 736, -- Silver Ore
     1845, -- Red Moko Grass
     1983, -- Mushroom Locust
     834, -- Saruta Cotton
@@ -279,12 +275,12 @@ purge_items = S{
     4365, -- Rolanberry
     880, -- Bone Chip
     948, -- Carnation
---        643, -- Iron Ore
+    -- 643, -- Iron Ore
     775, -- Black Rock
     4445, -- Yagudo Cherry
     1228, -- Darksteel Nugget
     17296, -- Pebble
---        640, -- Copper Ore
+    -- 640, -- Copper Ore
     2960, -- Water Lily
     3942, -- Locust Elutriator
 
@@ -383,7 +379,7 @@ purge_items = S{
     6145, -- Dwarf Remora
     5954, -- Barnacle
     5469, -- Brass Loach
-    --4480, -- Gugru Tuna
+    -- 4480, -- Gugru Tuna
     3965, -- Adoulinian Kelp
     4427, -- Gold Carp
     5963, -- Senroh Sardine
@@ -411,7 +407,7 @@ purge_items = S{
     5569, -- Puk Egg
     2148, -- Puk Wing
     2229, -- Chimera Blood
-    }
+}
 
 sparks_npcs = L{'Eternal Flame','Rolandienne','Isakoth','Fhelm Jobeizat'}
 

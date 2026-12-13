@@ -2,6 +2,7 @@
 Allows you to monitor your XP/CP gains and keep track of the Dynamis time limit.
 
 Abbreviation: //pw
+Enter //pw by itself to see basic command usage.
 
 Text Box Commands:  
 * show - Shows the text box.

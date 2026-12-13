@@ -39,7 +39,7 @@ sets.learning = set_combine(sets.default, {
 })
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	-- Stance Switches
 	windower.send_command('bind !l input /ja "Light Arts" <me>') -- Alt + L (Switch to Light Arts)

@@ -1,0 +1,16 @@
+sets.default = {
+	main = "Naegling",
+	sub = "Ammurapi Shield",
+	range = "Mamoolbane",
+	head = "Aya. Zucchetto +2",
+	body = "Ayanmo Corazza +2",
+	hands = "Aya. Manopolas +2",
+	legs = "Aya. Cosciales +2",
+	feet = "Aya. Gambieras +2",
+	neck = "Stone Gorget",
+	waist = "Swift Belt",
+	left_ear = "Brutal Earring",
+	right_ear = "Loquac. Earring",
+	left_ring = "Shneddick Ring",
+	back = { name = "Ghostfyre Cape", augments = { "Enfb.mag. skill +3", "Enha.mag. skill +8", "Mag. Acc.+7", "Enh. Mag. eff. dur. +15" } },
+}

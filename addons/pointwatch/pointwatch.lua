@@ -193,7 +193,12 @@ end)
 
 windower.register_event('addon command',function(...)
     local commands = {...}
-    local first_cmd = table.remove(commands,1):lower()
+    local first_cmd = table.remove(commands,1)
+    if not first_cmd then
+        print('Pointwatch: use //pw show, hide, pos <x> <y>, reload, unload, or reset. See ReadMe.txt for more commands.')
+        return
+    end
+    first_cmd = first_cmd:lower()
     if approved_commands[first_cmd] and #commands >= approved_commands[first_cmd].n then
         local tab = {}
         for i,v in ipairs(commands) do
@@ -204,7 +209,7 @@ windower.register_event('addon command',function(...)
             end
         end
         texts[first_cmd](box,unpack(tab))
-        settings.text_box_settings = box.settings()
+        settings.text_box_settings = box:settings()
         config.save(settings)
     elseif first_cmd == 'reload' then
         windower.send_command('lua r pointwatch')

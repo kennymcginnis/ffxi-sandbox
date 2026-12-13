@@ -1,0 +1,8 @@
+[00:22:47] Taylormade | START: 1 step(s) [Agoge Mask +1 #26625->Agoge Mask +2 #23063] timing=smart
+[00:22:47] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=??? near=true zone=243
+[00:22:47] Taylormade | TICK step 1/1 phase=prep status=gathering items | npc=??? near=true zone=243
+[00:22:49] Taylormade | TRADE step 1/1 @ ???: Agoge Mask +1 #26625 x1, Headshard: WAR #9544 x2, S. Faulpie Leather #9253 x1, Gabbrath Horn #3977 x1 | have(out=0,input=1)
+[00:22:49] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=??? near=true zone=243
+[00:22:57] Taylormade | CONFIRM step 1: menu=0xBBC opt=0
+[00:22:57] Taylormade | TICK step 1/1 phase=wait status=trading | npc=??? near=true zone=243 ready_in=3278s
+[00:22:57] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=??? near=true zone=243 ready_in=3278s

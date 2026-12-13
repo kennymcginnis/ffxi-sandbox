@@ -1,4 +1,4 @@
-<?xml version="1.1" ?>
+<?xml version="1.1"?>
 <settings>
     <global>
         <setmode>PreserveTraits</setmode>
@@ -19,6 +19,71 @@
                 <slot12>cocoon</slot12>
                 <slot13>geist wall</slot13>
             </aoe>
+            <apex>
+                <slot01>erratic flutter</slot01>
+                <slot02>nat. meditation</slot02>
+                <slot03>delta thrust</slot03>
+                <slot04>barbed crescent</slot04>
+                <slot05>molting plumage</slot05>
+                <slot06>animating wail</slot06>
+                <slot07>quad. continuum</slot07>
+                <slot08>thrashing assault</slot08>
+                <slot09>heavy strike</slot09>
+                <slot10>empty thrash</slot10>
+                <slot11>sudden lunge</slot11>
+                <slot12>fantod</slot12>
+                <slot13>tail slap</slot13>
+                <slot14>vanity dive</slot14>
+                <slot15>goblin rush</slot15>
+                <slot16>sinker drill</slot16>
+                <slot17>occultation</slot17>
+                <slot18>cocoon</slot18>
+                <slot19>magic fruit</slot19>
+            </apex>
+            <locus>
+                <slot01>erratic flutter</slot01>
+                <slot02>nat. meditation</slot02>
+                <slot06>delta thrust</slot06>
+                <slot03>thrashing assault</slot03>
+                <slot04>heavy strike</slot04>
+                <slot05>empty thrash</slot05>
+                <slot07>barbed crescent</slot07>
+                <slot08>molting plumage</slot08>
+                <slot09>sudden lunge</slot09>
+                <slot10>fantod</slot10>
+                <slot11>diffusion ray</slot11>
+                <slot12>vanity dive</slot12>
+                <slot13>goblin rush</slot13>
+                <slot14>sinker drill</slot14>
+                <slot15>occultation</slot15>
+                <slot16>cocoon</slot16>
+                <slot17>magic fruit</slot17>
+                <slot18>battery charge</slot18>
+                <slot19>blank gaze</slot19>
+                <slot20>restoral</slot20>
+            </locus>
+            <locus>
+                <slot01>erratic flutter</slot01>
+                <slot02>nat. meditation</slot02>
+                <slot03>thrashing assault</slot03>
+                <slot04>heavy strike</slot04>
+                <slot05>empty thrash</slot05>
+                <slot06>delta thrust</slot06>
+                <slot07>barbed crescent</slot07>
+                <slot08>molting plumage</slot08>
+                <slot09>sudden lunge</slot09>
+                <slot10>fantod</slot10>
+                <slot11>diffusion ray</slot11>
+                <slot12>vanity dive</slot12>
+                <slot13>goblin rush</slot13>
+                <slot14>sinker drill</slot14>
+                <slot15>occultation</slot15>
+                <slot16>cocoon</slot16>
+                <slot17>magic fruit</slot17>
+                <slot18>battery charge</slot18>
+                <slot19>blank gaze</slot19>
+                <slot20>restoral</slot20>
+            </locus>
             <apexdd>
                 <slot01>nat. meditation</slot01>
                 <slot02>heavy strike</slot02>

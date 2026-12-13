@@ -1,0 +1,40 @@
+[12:53:30] Socoxak | START: 1 step(s) [Saotome Kote #15113->Sakonji Kote #26998] timing=smart
+[12:53:30] Socoxak | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[12:53:30] Socoxak | TICK step 1/1 phase=prep status=gathering items | npc=Monisette near=true zone=246
+[12:53:31] Socoxak | TRADE step 1/1 @ Monisette: Saotome Kote #15113 x1, Rem's Tale Ch.3 #4066 x10, 100 Byne Bill #1456 x2, Relic Iron #1466 x1, Beetle Blood #1110 x1 | have(out=0,input=1)
+[12:53:31] Socoxak | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[12:53:32] Socoxak | CONFIRM step 1: menu=0x184 opt=0
+[12:53:32] Socoxak | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3169s
+[12:53:32] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3169s
+[13:46:21] Socoxak | TICK step 1/2 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=52 ready_in=0s
+[13:51:24] Socoxak | COLLECT step 1/2 @ Monisette: talking (3472s since trade, expect ready_menu=0x182)
+[13:51:24] Socoxak | TICK step 1/2 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[13:51:24] Socoxak | COLLECT-RESP step 1: menu=0x189 NOT-ready (expected 0x182)
+[13:51:24] Socoxak | TICK step 1/2 phase=wait status=not ready yet | npc=Monisette near=true zone=246 ready_in=60s
+[13:51:24] Socoxak | TICK step 1/2 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=60s
+[13:51:38] Socoxak | START: 1 step(s) [Myochin Kabuto #13868->Wakido Kabuto #27674] timing=smart
+[13:51:38] Socoxak | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[13:51:38] Socoxak | TRADE step 1/1 @ Monisette: Myochin Kabuto #13868 x1, Rem's Tale Ch.1 #4064 x10, Tama-Hagane #657 x1, Phoenix Feather #844 x1 | have(out=0,input=1)
+[13:51:38] Socoxak | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[13:51:39] Socoxak | CONFIRM step 1: menu=0x184 opt=0
+[13:51:39] Socoxak | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3138s
+[13:51:39] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3138s
+[14:43:34] Socoxak | START: 1 step(s) [Sakonji Kote #26998->Sakonji Kote +1 #26999] timing=smart
+[14:43:34] Socoxak | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[14:43:34] Socoxak | TRADE step 1/1 @ Monisette: Sakonji Kote #26998 x1, Rem's Tale Ch.8 #4071 x8, Pil's Tuille #3490 x1, Bztavian Stinger #3980 x1 | have(out=0,input=1)
+[14:43:34] Socoxak | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[14:43:35] Socoxak | CONFIRM step 1: menu=0x184 opt=0
+[14:43:35] Socoxak | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3478s
+[14:43:35] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3478s
+[15:41:33] Socoxak | TICK step 1/1 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=217 ready_in=0s
+[16:03:43] Socoxak | COLLECT step 1/1 @ Monisette: talking (4808s since trade, expect ready_menu=0x182)
+[16:03:43] Socoxak | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[16:03:44] Socoxak | COLLECT-RESP step 1: menu=0x189 NOT-ready (expected 0x182)
+[16:03:44] Socoxak | TICK step 1/1 phase=wait status=not ready yet | npc=Monisette near=true zone=246 ready_in=60s
+[16:03:44] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=60s
+[16:04:44] Socoxak | TICK step 1/1 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=104 ready_in=0s
+[17:02:30] Socoxak | COLLECT step 1/1 @ Monisette: talking (8335s since trade, expect ready_menu=0x182)
+[17:02:30] Socoxak | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[17:02:30] Socoxak | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[17:02:30] Socoxak | COLLECT step 1: output #26999 already in inventory -> already collected, advancing
+[17:02:30] Socoxak | DONE: queue complete (1 step(s))

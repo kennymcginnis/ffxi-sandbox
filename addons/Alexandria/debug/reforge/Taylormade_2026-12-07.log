@@ -1,0 +1,27 @@
+[19:32:20] Taylormade | START: 1 step(s) [Warrior's Lorica #15087->Agoge Lorica #26800] timing=smart
+[19:32:20] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[19:32:20] Taylormade | TICK step 1/1 phase=prep status=gathering items | npc=Monisette near=true zone=246
+[19:32:20] Taylormade | TRADE step 1/1 @ Monisette: Warrior's Lorica #15087 x1, Rem's Tale Ch.2 #4065 x10, 100 Byne Bill #1456 x2, Wootz Ore #1469 x1, Malboro Fiber #837 x1 | have(out=0,input=1)
+[19:32:20] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[19:32:21] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[19:32:21] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3434s
+[19:32:21] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3434s
+[20:29:35] Taylormade | TICK step 1/1 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=249 ready_in=0s
+[20:30:57] Taylormade | COLLECT step 1/1 @ Monisette: talking (3516s since trade, expect ready_menu=0x182)
+[20:30:57] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[20:30:58] Taylormade | COLLECT-RESP step 1: menu=0x189 NOT-ready (expected 0x182)
+[20:30:58] Taylormade | TICK step 1/1 phase=wait status=not ready yet | npc=Monisette near=true zone=246 ready_in=60s
+[20:30:58] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=60s
+[20:31:58] Taylormade | COLLECT step 1/1 @ Monisette: talking (3577s since trade, expect ready_menu=0x182)
+[20:31:58] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[20:31:58] Taylormade | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[20:31:58] Taylormade | COLLECT step 1: output #26800 already in inventory -> already collected, advancing
+[20:31:58] Taylormade | DONE: queue complete (1 step(s))
+[20:32:02] Taylormade | START: 1 step(s) [Agoge Lorica #26800->Agoge Lorica +1 #26801] timing=smart
+[20:32:02] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[20:32:02] Taylormade | TRADE step 1/1 @ Monisette: Agoge Lorica #26800 x1, Rem's Tale Ch.7 #4070 x8, Voidwrought Plate #3447 x1, Yggdreant Bole #4014 x1 | have(out=0,input=1)
+[20:32:02] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[20:32:03] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[20:32:03] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3308s
+[20:32:03] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3308s
+[21:27:11] Taylormade | TICK step 1/1 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=190 ready_in=0s

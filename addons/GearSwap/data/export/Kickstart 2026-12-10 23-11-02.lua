@@ -1,0 +1,18 @@
+sets.default = {
+	main = "Kaja Sword",
+	sub = { name = "Lanun Knife", augments = { "Path: C" } },
+	range = "Compensator",
+	ammo = "Bronze Bullet",
+	head = "Mummu Bonnet +1",
+	body = "Meg. Cuirie +1",
+	hands = "Mummu Wrists +1",
+	legs = "Meg. Chausses +1",
+	feet = "Meg. Jam. +1",
+	neck = "Commodore Charm",
+	waist = "Cetl Belt",
+	left_ear = "Alabaster Earring",
+	right_ear = "Enervating Earring",
+	left_ring = "Regal Ring",
+	right_ring = "Meghanada Ring",
+	back = "Camulus's Mantle",
+}

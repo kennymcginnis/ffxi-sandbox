@@ -287,6 +287,8 @@ end
 -- @treturn Action Action to cast the spell
 function Spell:to_action(target_index, player, job_abilities)
     local actions = L{}
+    local requested_job_abilities = job_abilities or self:get_job_abilities()
+    local requires_accession = self:requires_all_job_abilities() and requested_job_abilities:contains('Accession')
 
     if player:is_moving() then
         actions:append(BlockAction.new(function()
@@ -295,7 +297,7 @@ function Spell:to_action(target_index, player, job_abilities)
         actions:append(WaitAction.new(0, 0, 0, 0.5))
     end
 
-    local job_abilities = (job_abilities or self:get_job_abilities()):map(function(job_ability_name)
+    local job_abilities = requested_job_abilities:map(function(job_ability_name)
         local job_ability = JobAbility.new(job_ability_name)
         local status = job_ability:get_status()
         if status then
@@ -303,6 +305,9 @@ function Spell:to_action(target_index, player, job_abilities)
         end
         return job_ability
     end):filter(function(job_ability)
+        if requires_accession and job_ability:get_job_ability_name() == 'Accession' then
+            return not buff_util.is_buff_active(buff_util.buff_id('Accession'))
+        end
         return Condition.check_conditions(job_ability:get_conditions(), player:get_mob().index)
     end)
     if not self:requires_all_job_abilities() and job_abilities:length() > 0 then
@@ -310,7 +315,7 @@ function Spell:to_action(target_index, player, job_abilities)
     end
 
     for job_ability in job_abilities:it() do
-        if job_ability.type == 'Scholar' then
+        if job_ability:get_job_ability().type == 'Scholar' then
             actions:append(StrategemAction.new(job_ability:get_job_ability_name()))
             actions:append(WaitAction.new(0, 0, 0, 1))
         else
@@ -323,10 +328,14 @@ function Spell:to_action(target_index, player, job_abilities)
         target_index = windower.ffxi.get_mob_by_target(self:get_target()).index
     end
 
-    actions:append(SpellAction.new(0, 0, 0, self:get_spell().id, target_index, player))
+    local spell_conditions = L{}
+    if requires_accession then
+        spell_conditions:append(HasBuffCondition.new('Accession', player:get_mob().index))
+    end
+    actions:append(SpellAction.new(0, 0, 0, self:get_spell().id, target_index, player, spell_conditions))
     actions:append(WaitAction.new(0, 0, 0, 2))
 
-    return SequenceAction.new(actions, 'spell_'..self:get_spell().en)
+    return SequenceAction.new(actions, 'spell_'..self:get_spell().en, nil, requires_accession)
 end
 
 -------

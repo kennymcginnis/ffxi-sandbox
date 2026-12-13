@@ -36,7 +36,7 @@ sets.idle = set_combine(sets.default, {
 })
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	-- Registering your custom aliases
 	windower.send_command(

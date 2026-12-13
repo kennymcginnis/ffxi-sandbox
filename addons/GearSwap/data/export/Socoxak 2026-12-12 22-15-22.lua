@@ -1,0 +1,16 @@
+sets.default = {
+	main = "Solstice",
+	sub = "Ammurapi Shield",
+	range = "Nepote Bell",
+	head = "Jhakri Coronal +1",
+	body = "Jhakri Robe +1",
+	hands = "Jhakri Cuffs +2",
+	legs = "Jhakri Slops +1",
+	feet = "Jhakri Pigaches +2",
+	neck = "Rep. Silver Medal",
+	waist = "Swift Belt",
+	left_ear = "Alabaster Earring",
+	right_ear = "Loquac. Earring",
+	left_ring = "Shneddick Ring",
+	back = "Aptitude Mantle +1",
+}

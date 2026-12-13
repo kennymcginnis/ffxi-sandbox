@@ -28,60 +28,68 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ]]
 
-require('sets')
-res = require('resources')
+require("sets")
+res = require("resources")
 
-_addon.name    = 'BLUAlert'
-_addon.author  = 'Kainsin'
-_addon.version = '1.0.0.0'
+_addon.name = "BLUAlert"
+_addon.author = "Kainsin"
+_addon.version = "1.0.0.0"
 
 -- Some BLU spells have a different name then the monster abilities they come from.
 blu_different_names = {
-    ["Everyone's Grudge"]     = "Evryone. Grudge",
-    ["Nature's Meditation"]   = "Nat. Meditation",
-    ["Orcish Counterstance"]  = "O. Counterstance",
-    ["Tempestuous Upheaval"]  = "Tem. Upheaval",
-    ["Atramentous Libations"] = "Atra. Libations",
-    ["Winds of Promyvion"]    = "Winds of Promy.",
-    ["Quadratic Continuum"]   = "Quad. Continuum",
+	["Everyone's Grudge"] = "Evryone. Grudge",
+	["Nature's Meditation"] = "Nat. Meditation",
+	["Orcish Counterstance"] = "O. Counterstance",
+	["Tempestuous Upheaval"] = "Tem. Upheaval",
+	["Atramentous Libations"] = "Atra. Libations",
+	["Winds of Promyvion"] = "Winds of Promy.",
+	["Quadratic Continuum"] = "Quad. Continuum",
 }
 
 -- Traverse through all of the BLU spells looking for the one with the given name.
-blu_spells = res.spells:type('BlueMagic')
+blu_spells = res.spells:type("BlueMagic")
 function find_blu_spell(monster_ability_name)
-    for i,v in pairs(blu_spells) do
-        if (v.en == monster_ability_name) then
-            return v.id
-        end
-    end
+	for i, v in pairs(blu_spells) do
+		if v.en == monster_ability_name then
+			return v.id
+		end
+	end
 end
 
 -- Since the action packet gives monster abilities by ID, we'll want to create a
 -- Monster Ability -> BLU Spell mapping to quickly find out which monster ability
 -- corresponds to which spell.
 spell_id_map = {}
-for i,v in pairs(res.monster_abilities) do
-    monster_ability_name = blu_different_names[v.en] or v.en
-    spell_id_map[i] = find_blu_spell(monster_ability_name)
+for i, v in pairs(res.monster_abilities) do
+	monster_ability_name = blu_different_names[v.en] or v.en
+	spell_id_map[i] = find_blu_spell(monster_ability_name)
+end
+
+-- Humanoid-type mobs use weapon skill IDs (below 256) for some BLU spells,
+-- e.g. Barbed Crescent, which have no monster ability entry.
+for i, v in pairs(res.weapon_skills) do
+	if not spell_id_map[i] and not res.monster_abilities[i] then
+		spell_id_map[i] = find_blu_spell(blu_different_names[v.en] or v.en)
+	end
 end
 
 function get_action_id(targets)
-    for i,v in pairs(targets) do
-        for i2,v2 in pairs(v['actions']) do
-            if (v2['param']) then
-                return v2['param']
-            end
-        end
-    end
+	for i, v in pairs(targets) do
+		for i2, v2 in pairs(v["actions"]) do
+			if v2["param"] then
+				return v2["param"]
+			end
+		end
+	end
 end
 
-windower.register_event('action', function(action)
-    -- Category 7 is the readies message for abilities.
-    if (action['category'] == 7) then
-        action_id = get_action_id(action['targets'])
-        spell_id = spell_id_map[action_id]
-        if (spell_id) and not windower.ffxi.get_spells()[spell_id] then
-            windower.chat.input("/p " .. res.spells[spell_id].en .. " just used! <call10>")
-        end
-    end
+windower.register_event("action", function(action)
+	-- Category 7 is the readies message for abilities.
+	if action["category"] == 7 then
+		action_id = get_action_id(action["targets"])
+		spell_id = spell_id_map[action_id]
+		if spell_id and not windower.ffxi.get_spells()[spell_id] then
+			windower.chat.input("/p " .. res.spells[spell_id].en .. " just used! <call10>")
+		end
+	end
 end)

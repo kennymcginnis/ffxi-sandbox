@@ -29,7 +29,7 @@ sets.idle = set_combine(sets.default, {
 })
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	windower.send_command("bind ^` input /ra <stnpc>")
 	windower.send_command("bind !` input /ja Jump <stnpc>")

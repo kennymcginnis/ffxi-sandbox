@@ -34,7 +34,7 @@ sets.rolling = set_combine(sets.default, {
 local lucky_roll_pending = false
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	-- Wrap the inner text containing apostrophes in brackets [ ]
 	-- This tells the FFXI game engine to read the string exactly as written.
@@ -53,12 +53,12 @@ end
 function self_command(command)
 	if command == "lucky_roll" then
 		lucky_roll_pending = true
-		taylormade_common.debug("COR debug: lucky_roll state enabled.")
+		gearswap_common.debug("COR debug: lucky_roll state enabled.")
 	elseif command == "clear_lucky_roll" then
 		lucky_roll_pending = false
-		taylormade_common.debug("COR debug: lucky_roll state cleared.")
+		gearswap_common.debug("COR debug: lucky_roll state cleared.")
 	elseif command == "auto_double_up" then
-		taylormade_common.debug("COR debug: auto Double Up queued.")
+		gearswap_common.debug("COR debug: auto Double Up queued.")
 		windower.send_command('wait 1;input /ja "Double Up" <me>')
 	end
 end
@@ -67,7 +67,7 @@ function precast(spell)
 	if spell.english == "Double Up" or spell.english == "Double-Up" then
 		if lucky_roll_pending then
 			lucky_roll_pending = false
-			taylormade_common.debug("COR debug: blocking first Double Up after lucky roll; repeat to confirm.")
+			gearswap_common.debug("COR debug: blocking first Double Up after lucky roll; repeat to confirm.")
 			cancel_spell()
 			return
 		end
@@ -75,15 +75,15 @@ function precast(spell)
 	end
 
 	if spell.type == "CorsairRoll" then
-		taylormade_common.debug("COR debug: " .. spell.english .. " precast; equipping rolling set.")
+		gearswap_common.debug("COR debug: " .. spell.english .. " precast; equipping rolling set.")
 		equip(sets.rolling)
 	end
 end
 
 function job_aftercast(spell)
-	taylormade_common.debug("COR debug: job_aftercast received type=" .. tostring(spell.type) .. "; action=" .. tostring(spell.english))
+	gearswap_common.debug("COR debug: job_aftercast received type=" .. tostring(spell.type) .. "; action=" .. tostring(spell.english))
 	if spell.type == "CorsairRoll" then
-		taylormade_common.debug("COR debug: " .. spell.english .. " aftercast; restoring engaged/default set.")
+		gearswap_common.debug("COR debug: " .. spell.english .. " aftercast; restoring engaged/default set.")
 		equip(sets.engaged or sets.default)
 	end
 end

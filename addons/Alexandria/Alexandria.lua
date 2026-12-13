@@ -1,6 +1,6 @@
 _addon.name = 'Alexandria'
 _addon.author = 'Noirblanc'
-_addon.version = '0.0.35'
+_addon.version = '0.0.36'
 _addon.commands = {'alexandria', 'alex', 'ax'}
 
 local socket = require('socket')
@@ -103,6 +103,7 @@ shop_sell_list = {}
 shop_autosell = false
 sell_anywhere = false
 shop_session = false
+shop_npc_id = nil
 auto_pending = false   -- an inventory change's auto-actions (sell/sort/drop) were deferred because the world wasn't ready; run them once it settles
 loaded_since = 0    -- os.clock() when the client first became fully in-world (0 while loading); buffer counts from HERE
 AUTO_SETTLE = 15    -- seconds fully-in-world before ANY auto packet action fires, so nothing injects during/just after a load
@@ -166,6 +167,7 @@ npc_watch = {}
 experimental_features = false
 nomad_near = false
 last_open_zone = 0
+MOG_GARDEN_ZONE = 280   -- reports mog_house=true but has no AH / delivery counter, so no mog-house service relay applies here
 fixed_near = {}
 fixed_near_key = ''
 fixed_near_dirty = false
@@ -233,6 +235,8 @@ local icon_dir = windower.addon_path .. 'data/assets'
 local icon_prefix = icon_dir .. '/icon_'
 local icon_queue = {}
 local icon_drain_t = 0
+icons_dirty = false
+icon_ready_t = 0
 icon_bulk = false
 icon_bulk_total = 0
 icon_bulk_t = 0
@@ -290,6 +294,20 @@ local function enqueue_fast(fn) move_queue[#move_queue + 1] = fn end
 ORG_MOVE_DELAY = 0.25
 org_move_queue = {}
 org_move_t = 0
+org_stack_pending = {}  -- dest bag -> a stack_items reclaim is already queued; avoids double-stacking
+-- One Organize click should finish the job. A pass can only move what fits in storage right now;
+-- stacking what it just stored frees more slots, so the addon re-plans after each pass settles and
+-- repeats until a pass moves nothing (fully organized) or the safety cap is hit.
+org_autoloop_left = 0
+org_want_replan = false
+org_replan_at = 0
+-- The whole auto-loop reports to the desktop as ONE organize: active stays true across passes (so the
+-- completion report pops only when the chain truly ends), move indices and totals accumulate, and each
+-- pass after the first appends to the plan instead of replacing it.
+org_chaining = false
+org_index_base = 0
+org_chain_total = 0
+org_chain_done = 0
 function enqueue_org(fn) org_move_queue[#org_move_queue + 1] = fn end
 
 drop_q = {}
@@ -454,7 +472,7 @@ local function build_self(kind)
         '"assets":"' .. esc(icon_dir) .. '"',
         '"apath":"' .. esc(windower.addon_path) .. '"',
         '"av":"' .. esc(_addon.version) .. '"',
-        '"atah":' .. ((ah_at_ah(zone_id) or (info and info.mog_house and ah_at_ah(last_open_zone))) and 'true' or 'false'),
+        '"atah":' .. ((ah_at_ah(zone_id) or (info and info.mog_house and zone_id ~= MOG_GARDEN_ZONE and ah_at_ah(last_open_zone))) and 'true' or 'false'),
         '"in_town":' .. (TOWN_ZONES[zone_id] and 'true' or 'false'),
         '"server":"' .. esc(server_name) .. '"',
         '"gil":' .. tostring(gil),
@@ -697,6 +715,42 @@ function slip_cache_save()
     if f then f:write(enc); f:close() end
 end
 
+slip_rev_map = nil
+function slip_id_for_item(id)
+    if not slips_ok then return nil end
+    if not slip_rev_map then
+        slip_rev_map = {}
+        for _, slip_id in ipairs(slips_lib.storages) do
+            local lst = slips_lib.items[slip_id]
+            if lst then for _, iid in ipairs(lst) do if slip_rev_map[iid] == nil then slip_rev_map[iid] = slip_id end end end
+        end
+    end
+    return slip_rev_map[id]
+end
+
+function slip_signature()
+    if not slips_ok then return 0 end
+    if not slip_rev_map then slip_id_for_item(0) end
+    local h = 5381
+    for bag_id in pairs(res.bags) do
+        local items = windower.ffxi.get_items(bag_id)
+        if type(items) == 'table' then
+            for s = 1, (items.max or 0) do
+                local it = items[s]
+                if it and it.id and it.id ~= 0 and (slip_rev_map[it.id] or slips_lib.items[it.id]) then
+                    local c = it.count or 0
+                    h = (h * 131 + bag_id * 97 + s * 7 + it.id + c) % 2147483647
+                    local ext = it.extdata
+                    if ext and c <= 1 then
+                        for i = 1, #ext do h = (h * 131 + ext:byte(i)) % 2147483647 end
+                    end
+                end
+            end
+        end
+    end
+    return h
+end
+
 local function build_slips()
     if not slips_ok then return '{"t":"slips","slips":[]}\n' end
     slip_cache_load()
@@ -711,7 +765,7 @@ local function build_slips()
                 local it = items[s]
                 if it and it.id and it.id ~= 0 then
                     if slips_lib.items[it.id] then slip_bag[it.id] = bag.id end
-                    local sid = slips_lib.get_slip_id_by_item_id(it.id)
+                    local sid = slip_id_for_item(it.id)
                     -- Only offer gear that is actually free to store: skip equipped (5) / bazaared (25) pieces,
                     -- which the game refuses to move anyway. Without this the count and Store-for-job list
                     -- include the gear you are wearing.
@@ -875,7 +929,7 @@ local function po_find_porter_items(bag)
     local filter = next(po_store) and po_store or nil
     for _, item in ipairs(windower.ffxi.get_items(bag)) do
         if item.id ~= 0 and item.status == 0 then
-            local slip_id = slips_lib.get_slip_id_by_item_id(item.id)
+            local slip_id = slip_id_for_item(item.id)
             if slip_id and not slips_lib.player_has_item(item.id) and
                 (not filter or filter[item.id]) and not po_retrieve[item.id] and
                 (slip_id ~= slips_lib.storages[13] and item.extdata:byte(1) ~= 2 or item.extdata:byte(2) % 0x80 >= 0x40 and item.extdata:byte(12) >= 0x80) then
@@ -1064,7 +1118,7 @@ function po_run_store(ids)
     for _, id in ipairs(ids) do
         local n = tonumber(id)
         need[n] = true
-        local sid = slips_lib.get_slip_id_by_item_id(n)
+        local sid = slip_id_for_item(n)
         if sid then need[sid] = true end
     end
     po_start_progress('store', ids)
@@ -1082,7 +1136,7 @@ function po_run_retrieve(ids)
     if po_busy() then alex_chat(207, '[Alexandria] Porter busy, try again in a moment', 'error') return end
     local need = {}
     for _, id in ipairs(ids) do
-        local sid = slips_lib.get_slip_id_by_item_id(tonumber(id))
+        local sid = slip_id_for_item(tonumber(id))
         if sid then need[sid] = true end
     end
     po_start_progress('retrieve', ids)
@@ -1894,14 +1948,14 @@ end
 function ah_usable()
     if ah_at_ah() then return true end
     local info = windower.ffxi.get_info()
-    if info and info.mog_house and ah_at_ah(last_open_zone) then return true end
+    if info and info.mog_house and info.zone ~= MOG_GARDEN_ZONE and ah_at_ah(last_open_zone) then return true end
     return false
 end
 
 function dbox_allowed()
     if ah_at_ah() then return true end
     local info = windower.ffxi.get_info()
-    if info and info.mog_house then return true end
+    if info and info.mog_house and info.zone ~= MOG_GARDEN_ZONE then return true end
     local z = info and info.zone
     return z ~= nil and NOMAD_ZONES[z] == true
 end
@@ -2882,7 +2936,8 @@ function store_capture_commit(c, no_commit)
     local item_names = {}
     for _, iid in ipairs(item_ids) do item_names[#item_names + 1] = (res.items[iid] and res.items[iid].en) or ('item ' .. iid) end
     local saved, added = false, 0
-    if not no_commit and eid and eidx and #item_ids > 0 then
+    local cipher_npc = eid and CIPHER_NPC_IDS[eid] and true or false
+    if not no_commit and not cipher_npc and eid and eidx and #item_ids > 0 then
         local d = store_discovered[npcname]
         if type(d) ~= 'table' then d = { items = {} }; store_discovered[npcname] = d end
         d.zone, d.id, d.index = c.zone, eid, eidx
@@ -2904,7 +2959,7 @@ function store_capture_commit(c, no_commit)
             queue_send('{"t":"storelearn","npc":"' .. esc(npcname) .. '","zone":' .. c.zone .. ',"id":' .. eid .. ',"index":' .. eidx .. ',"items":[' .. table.concat(iparts, ',') .. ']' .. (d.batch and (',"batch":' .. d.batch) or '') .. '}\n')
         end
     end
-    return { npcname = npcname, eid = eid, eidx = eidx, item_names = item_names, primary = item_names[1] or 'no-item', saved = saved, added = added }
+    return { npcname = npcname, eid = eid, eidx = eidx, item_names = item_names, primary = item_names[1] or 'no-item', saved = saved, added = added, cipher = cipher_npc }
 end
 
 -- Write every user-discovered (non-builtin) storage NPC to one clean, shareable file.
@@ -3362,7 +3417,7 @@ function build_storezone()
         emit(cat.npc, ids)
     end
     for name, d in pairs(store_discovered) do
-        if type(d) == 'table' and type(d.items) == 'table' then emit(name, d.items) end
+        if type(d) == 'table' and type(d.items) == 'table' and not (d.id and CIPHER_NPC_IDS[d.id]) then emit(name, d.items) end
     end
     -- Trust cipher NPC: only when standing at a known cipher NPC (live) and holding >=1 cipher. Keyed by
     -- the live mob name, so no NPC name has to be known ahead of time. kind=cipher tells the UI to show a
@@ -3865,6 +3920,13 @@ end
 
 -- force: an explicit user flush (//ax sellall) that must sell even with Auto-Sell In Towns off and no shop open.
 -- The caller has already confirmed the player is in a town or at a shop, so it's safe to bypass shop_do_sell's gate.
+function shop_npc_near()
+    if not shop_npc_id then return true end
+    local mob = windower.ffxi.get_mob_by_id(shop_npc_id)
+    if not (mob and mob.distance) then return false end
+    return math.sqrt(mob.distance) <= 7
+end
+
 function shop_autosell_run(force)
     if not packets_ok then return end
     -- Stand down while the player is hands-on the sell menu. FFXI's 0x085 confirm carries no
@@ -3905,7 +3967,10 @@ function shop_handle_incoming(data)
         i = i + 1
     end
     if next(found) == nil then return end
-    if offset == 0 then shop.items = {}; shop_opened_t = os.clock(); shop_session = true; shop_sold = {} end
+    if offset == 0 then
+        shop.items = {}; shop_opened_t = os.clock(); shop_session = true; shop_sold = {}
+        shop_npc_id = (npc_last_select and (os.clock() - npc_last_select.t) < 5 and npc_last_select.target) or nil
+    end
     for idx, it in pairs(found) do shop.items[idx] = it end
     shop_dirty = true
     if npc_last_select and (os.clock() - npc_last_select.t) < 5 then
@@ -3995,6 +4060,7 @@ function npc_scan(now)
         npc_near = nil
         npc_near_dirty = true
     end
+    if shop_session and not shop_npc_near() then shop_session = false; shop.items = {}; shop_dirty = true end
     if pvbest then
         if not pvendor_near or pvendor_near.id ~= pvbest.id then
             pvendor_near = { name = pvbest.name, id = pvbest.id, index = pvbest.index }
@@ -5217,14 +5283,14 @@ local ORG_PORTABLE_ORDER = { 5, 6, 7 }
 local ORG_DEEP_ORDER = { 1, 9, 2, 4 }
 
 local function build_orgstatus()
-    return '{"t":"orgstatus","active":' .. (org_active and 'true' or 'false') ..
-        ',"total":' .. org_total .. ',"done":' .. org_done .. '}\n'
+    return '{"t":"orgstatus","active":' .. ((org_active or org_chaining) and 'true' or 'false') ..
+        ',"total":' .. org_chain_total .. ',"done":' .. org_chain_done .. '}\n'
 end
 
 local function build_orgplan(plan, tname, overflow)
     local parts = {}
     for _, st in ipairs(plan) do
-        parts[#parts + 1] = '{"i":' .. st.i .. ',"id":' .. st.id .. ',"n":"' .. esc(st.n) ..
+        parts[#parts + 1] = '{"i":' .. (st.i + org_index_base) .. ',"id":' .. st.id .. ',"n":"' .. esc(st.n) ..
             '","c":' .. st.c .. ',"from":"' .. esc(st.from) .. '","to":"' .. esc(st.to) .. '"}'
     end
     local ov = {}
@@ -5236,13 +5302,14 @@ local function build_orgplan(plan, tname, overflow)
             end
         end
     end
-    return '{"t":"' .. (tname or 'orgplan') .. '","steps":[' .. table.concat(parts, ',') .. '],"overflow":[' .. table.concat(ov, ',') .. ']}\n'
+    return '{"t":"' .. (tname or 'orgplan') .. '","steps":[' .. table.concat(parts, ',') .. '],"overflow":[' .. table.concat(ov, ',') .. '],"reset":' .. (org_index_base == 0 and 'true' or 'false') .. '}\n'
 end
 
 local function org_step_done(i, ok)
     org_done = org_done + 1
+    org_chain_done = org_chain_done + 1
     if ok then org_moved = org_moved + 1 end
-    queue_send('{"t":"orgstep","i":' .. i .. ',"ok":' .. (ok and 'true' or 'false') .. '}\n')
+    queue_send('{"t":"orgstep","i":' .. (i + org_index_base) .. ',"ok":' .. (ok and 'true' or 'false') .. '}\n')
 end
 
 -- Append a block of lines to debug/organize.log (only while org_debug is on). Used
@@ -5292,10 +5359,28 @@ local function enqueue_org_move(step_i, id, from_bag, to_bag, remaining, snap, u
     end
     for mi, mv in ipairs(moves) do
         local fb, tb, slot, count, last = from_bag, to_bag, mv.slot, mv.count, (mi == #moves)
-        enqueue_org(function()
+        -- The planner routes merge-aware (an incoming stack counts only the slots left after it
+        -- merges into a partial already there), but move_item lands in a RAW empty slot and the
+        -- merge only happens when stack_items runs. So a destination can run out of raw slots mid
+        -- plan even though the post-merge math fits. Before a move that would hit a full bag, stack
+        -- that bag on the paced lane to reclaim the merged slots, then retry the move next tick.
+        local tries = 0
+        local function run()
+            local info = windower.ffxi.get_bag_info(tb)
+            local free = (info and info.enabled) and ((info.max or 80) - (info.count or 0)) or 1
+            if free <= 0 and tries < 2 then
+                tries = tries + 1
+                if not org_stack_pending[tb] then
+                    org_stack_pending[tb] = true
+                    enqueue_org(function() org_stack_pending[tb] = nil; windower.ffxi.stack_items(tb) end)
+                end
+                enqueue_org(run)
+                return
+            end
             windower.ffxi.move_item(fb, tb, slot, count)
             if last then org_step_done(step_i, true) end
-        end)
+        end
+        enqueue_org(run)
     end
 end
 
@@ -5360,6 +5445,7 @@ local function do_organize(rules, preview)
     -- Snapshot every stackable item's total per bag (the consolidation map).
     local by_bag = {}
     local inv_have = {}
+    local slots_used = {}   -- storable bag -> item id -> how many SLOTS its partial stacks occupy now
     for _, bid in ipairs(ORGANIZE_SCAN) do
         local items = windower.ffxi.get_items(bid)
         if type(items) == 'table' and items.enabled then
@@ -5373,10 +5459,28 @@ local function do_organize(rules, preview)
                         by_bag[it.id] = by_bag[it.id] or {}
                         by_bag[it.id][bid] = (by_bag[it.id][bid] or 0) + (it.count or 1)
                         if bid == 0 then inv_have[it.id] = (inv_have[it.id] or 0) + (it.count or 1) end
+                        if is_storable_set[bid] and (item.stack or 1) > 1 then
+                            slots_used[bid] = slots_used[bid] or {}
+                            slots_used[bid][it.id] = (slots_used[bid][it.id] or 0) + 1
+                        end
                     end
                 end
             end
         end
+    end
+
+    -- Credit each storable bag the slots that merging its own existing partial stacks will free, so a
+    -- bag that is "full" of partials is still a usable destination. The executor stacks the bag on
+    -- demand before a move lands, realizing exactly these slots; without this, items routed nowhere
+    -- and only moved on a later run.
+    for bid, idmap in pairs(slots_used) do
+        local reclaim = 0
+        for iid, used in pairs(idmap) do
+            local stack = (res.items[iid] and res.items[iid].stack) or 1
+            local total = (by_bag[iid] and by_bag[iid][bid]) or 0
+            reclaim = reclaim + used - math.ceil(total / stack)
+        end
+        if reclaim > 0 then bag_free[bid] = (bag_free[bid] or 0) + reclaim end
     end
 
     -- Projected per-bag item counts, so destination slot math is merge-aware:
@@ -5785,11 +5889,13 @@ local function do_organize(rules, preview)
     -- real moves. Uses a distinct feed so the desktop shows it in the Organize
     -- preview instead of driving the live-progress UI.
     if preview then
+        org_index_base = 0
         queue_send(build_orgplan(plan, 'orgpreview', org_overflow))
         return
     end
 
     local snap, used_slot = {}, {}
+    org_stack_pending = {}
     for _, st in ipairs(plan) do
         enqueue_org_move(st.i, st.id, st._from, st._to, st.c, snap, used_slot)
     end
@@ -5803,6 +5909,8 @@ local function do_organize(rules, preview)
 
     if #plan > 0 then
         org_active = true
+        org_index_base = org_chain_total
+        org_chain_total = org_chain_total + #plan
         org_total = #plan
         org_done = 0
         org_moved = 0
@@ -5818,7 +5926,14 @@ local function do_organize(rules, preview)
         queue_send(build_orgstatus())
         alex_chat(207, '[Alexandria] auto-organize: ' .. #plan .. ' move(s) planned...', 'progress')
     else
-        alex_chat(207, '[Alexandria] auto-organize: nothing to consolidate', 'progress')
+        -- A pass with no moves ends the chain: release the chaining hold so the desktop sees idle and
+        -- pops the one completion report (built from every pass's accumulated moves).
+        org_chaining = false
+        org_want_replan = false
+        org_replan_at = 0
+        org_autoloop_left = 0
+        queue_send(build_orgstatus())
+        if org_chain_total == 0 then alex_chat(207, '[Alexandria] auto-organize: nothing to consolidate', 'progress') end
     end
 end
 
@@ -6068,6 +6183,13 @@ local function dispatch(line)
             alex_chat(207, '[Alexandria] organize already running', 'error')
         else
             org_cache_rules(msg)
+            org_autoloop_left = 5
+            org_want_replan = false
+            org_replan_at = 0
+            org_chaining = false
+            org_index_base = 0
+            org_chain_total = 0
+            org_chain_done = 0
             do_organize(msg)
         end
     elseif msg.cmd == 'organizepreview' then
@@ -6496,6 +6618,7 @@ local function finish_connect(s)
     inv_dirty_at = os.clock() - INV_DEBOUNCE
     pool_dirty = true
     pool_dirty_at = os.clock() - INV_DEBOUNCE
+    slips_inv_sig = nil
     slips_dirty = true
     slips_dirty_at = os.clock() - 1.0
     ki_dirty = true
@@ -7183,7 +7306,7 @@ do
         if not (aug and aug.results and any_match(aug.results)) then return reject_npc() end
         packets.inject(packets.new('outgoing', 0x05B, {
             ['Target'] = aug.npc_id, ['Option Index'] = aug.accept_option, ['Target Index'] = aug.npc_index,
-            ['Automated Message'] = false, ['Zone'] = aug.zone, ['Menu ID'] = aug.menu,
+            ['Automated Message'] = false, ['Zone'] = aug.zone, ['Menu ID'] = aug.menu, ['_unknown1'] = aug.reject_unknown,
         }))
     end
 
@@ -7339,7 +7462,7 @@ do
         pcall(function()
             packets.inject(packets.new('outgoing', 0x05B, {
                 ['Target'] = aug.npc_id, ['Option Index'] = aug.accept_option, ['Target Index'] = aug.npc_index,
-                ['Automated Message'] = false, ['Zone'] = aug.zone, ['Menu ID'] = aug.menu,
+                ['Automated Message'] = false, ['Zone'] = aug.zone, ['Menu ID'] = aug.menu, ['_unknown1'] = aug.reject_unknown,
             }))
         end)
         alex_chat(207, '[Alexandria] kept roll: ' .. results_text(aug.results or {}), 'progress')
@@ -9634,7 +9757,7 @@ function rem_incoming(id, data)
     return true
 end
 
-windower.register_event('incoming chunk', function(id, data, modified, injected)
+function incoming_chunk_impl(id, data, modified, injected)
     if capture then capture_record('in', id, data) end
     if po_state ~= 0 and packets_ok then
         local ok, r = xpcall(function() return po_incoming(id, data) end, debug.traceback)
@@ -9778,6 +9901,10 @@ windower.register_event('incoming chunk', function(id, data, modified, injected)
         shop_handle_incoming(data)
         npc_driving = nil
         if resupply_run then resupply_incoming(0x03C) end
+    elseif id == 0x03E then
+        -- Shop-window open. While a vendor run is driving the shop headlessly, suppress the
+        -- window so the client stays "no window open" and the next category menu is not rejected.
+        if resupply_run or pvendor_run or curio_scan or cbuy or cfarm then return true end
     elseif id == 0x03F then
         if resupply_run then resupply_incoming(0x03F) end
     elseif id == 0x052 then
@@ -9792,6 +9919,14 @@ windower.register_event('incoming chunk', function(id, data, modified, injected)
         if trade_debug then trade_log(('IN  0x%03X k=%s who=%s ctr=%s'):format(id, tostring(data:byte(9)), tostring(rd_u32(data, 5)), tostring(rd_u16(data, 9))) .. '  ' .. dbox_hex(data)) end
         trade_on_incoming(id, data, injected)
     end
+end
+
+windower.register_event('incoming chunk', function(id, data, modified, injected)
+    if not prof_on then return incoming_chunk_impl(id, data, modified, injected) end
+    local t0 = os.clock()
+    local r = incoming_chunk_impl(id, data, modified, injected)
+    prof_mark('pkt_in', t0)
+    return r
 end)
 
 windower.register_event('outgoing chunk', function(id, original, modified, injected)
@@ -10009,7 +10144,14 @@ function alex_prerender()
                 break
             end
             icon_queue[id] = nil
-            coroutine.schedule(function() pcall(icon_extractor.item_by_id, id, icon_prefix .. id .. '.bmp') end, 0)
+            coroutine.schedule(function() if prof_on then local i0 = os.clock(); pcall(icon_extractor.item_by_id, id, icon_prefix .. id .. '.bmp'); prof_mark('icon_dat', i0) else pcall(icon_extractor.item_by_id, id, icon_prefix .. id .. '.bmp') end icons_dirty = true end, 0)
+        end
+        if icons_dirty and not icon_bulk then
+            if next(icon_queue) == nil or (now - icon_ready_t) >= 2 then
+                icon_ready_t = now
+                icons_dirty = false
+                queue_send('{"t":"iconsready"}\n')
+            end
         end
         if icon_bulk and (now - icon_bulk_t) >= 1 then
             icon_bulk_t = now
@@ -10278,7 +10420,14 @@ function alex_prerender()
             org_active = false
             if org_verify and not org_verify.done_at then org_verify.done_at = now; org_verify.moved = org_moved; org_verify.total = org_total end
             local skipped = org_total - org_moved
-            if skipped > 0 then
+            -- Chain another pass if this one actually moved something and budget remains: stacking what we
+            -- just stored can free slots that let the next pass place what did not fit. Gated on the move
+            -- lane draining + a settle so the re-plan reads the post-stack inventory, not mid-flight state.
+            org_want_replan = (org_moved > 0 and org_autoloop_left > 0 and org_last_rules ~= nil)
+            org_chaining = org_want_replan
+            if org_want_replan then
+                alex_chat(207, '[Alexandria] organized ' .. org_moved .. ', checking for more...', 'progress')
+            elseif skipped > 0 then
                 alex_chat(207, '[Alexandria] auto-organize complete: ' .. org_moved .. ' moved, ' .. skipped .. ' skipped (bag full?)', 'progress')
             else
                 alex_chat(207, '[Alexandria] auto-organize complete: ' .. org_moved .. ' moved', 'progress')
@@ -10293,6 +10442,22 @@ function alex_prerender()
                 org_stream_t = now
                 queue_send(build_orgstatus())
             end
+        end
+    end
+
+    -- Auto re-plan driver: once the run's moves + end-of-run stacks have fully drained, wait a short
+    -- settle (so the inventory cache reflects the merged state) then run Organize again. Repeats until a
+    -- pass moves nothing or the budget runs out, so one click fully organizes instead of needing manual
+    -- re-runs.
+    if org_want_replan and not org_active and #org_move_queue == 0 then
+        org_want_replan = false
+        org_replan_at = now + 1.5
+    end
+    if org_replan_at > 0 and now >= org_replan_at and not org_active and #org_move_queue == 0 then
+        org_replan_at = 0
+        if org_autoloop_left > 0 and org_last_rules then
+            org_autoloop_left = org_autoloop_left - 1
+            do_organize(org_last_rules)
         end
     end
 
@@ -10350,6 +10515,7 @@ function alex_prerender()
             if next(autosort_bags) then autosort_check() end
             if auto_drop then scan_drops() end
             if clean_set then if now < clean_until then scan_drops(clean_set) else clean_set = nil end end
+            if shop_session and not shop_npc_near() then shop_session = false; shop.items = {}; shop_dirty = true end
             if (sell_anywhere and in_town()) or (shop_session and shop_autosell) then shop_autosell_run() end
             if cfarm then cfarm_sell(cfarm.item) end
         else
@@ -10373,8 +10539,14 @@ function alex_prerender()
 
     if slips_dirty and (now - slips_dirty_at >= 1.0 or now - slips_first_dirty >= 2.5) then
         slips_dirty = false
-        local ok, out = xpcall(build_slips, debug.traceback)
-        if ok then queue_send(out) else pull_log('BUILD_SLIPS CRASH:\n' .. tostring(out)) end
+        local ssig = slip_signature()
+        if ssig ~= slips_inv_sig then
+            slips_inv_sig = ssig
+            local sst = os.clock()
+            local ok, out = xpcall(build_slips, debug.traceback)
+            if prof_on then prof_mark('build_slips', sst) end
+            if ok then queue_send(out) else pull_log('BUILD_SLIPS CRASH:\n' .. tostring(out)) end
+        end
     end
 
     if po_consolidate_state then
@@ -10886,7 +11058,9 @@ windower.register_event('addon command', function(...)
             else
                 local c = capture; capture = nil
                 local r = store_capture_commit(c)
-                if not r.saved then
+                if r.cipher then
+                    alex_chat(207, ('[Alexandria] %s is a Trust cipher NPC, handled automatically. Hold your ciphers in inventory and use Turn In All in Store Materials.'):format(r.npcname), 'action')
+                elseif not r.saved then
                     alex_chat(207, '[Alexandria] No completed trade caught; try //ax learn again', 'error')
                 else
                     local _, path = store_share_write()

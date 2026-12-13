@@ -67,6 +67,8 @@ function Puller:on_add()
             windower.send_command('input /autotarget off')
             self:get_party():set_assist_target(self:get_party():get_player())
         else
+            self.early_pull = nil
+            self.early_pull_pending = nil
             self:get_party():set_party_target_index(self:get_party():get_assist_target():get_target_index())
         end
     end
@@ -80,8 +82,15 @@ function Puller:on_add()
         if self:get_target() and self:get_target():get_id() == mob_id then
             logger.notice(self.__class, 'mob_ko', mob_name, self:get_target():get_mob().hpp, status)
             CooldownCondition.set_timestamp('last_mob_ko', os.time())
+            local early_target = self:get_early_pull_target(mob_id, L{ mob_id })
+            self.early_pull = nil
+            self.early_pull_pending = nil
             self:set_pull_target(nil) -- this is necessary otherwise get_target() returns valid until next loop
-            self:check_target(L{ mob_id })
+            if early_target then
+                self:set_pull_target(early_target)
+            else
+                self:check_target(L{ mob_id })
+            end
         end
     end), WindowerEvents.MobKO)
 
@@ -101,6 +110,7 @@ function Puller:tic(_, _)
 
     self:return_to_camp()
     self:check_target()
+    self:check_early_pull()
 end
 
 function Puller:target_change(target_index)
@@ -134,7 +144,11 @@ function Puller:check_target(target_id_blacklist)
             logger.notice(self.__class, 'check_target', 'clear', previous_target.name, previous_target.hpp, previous_target.index, previous_target.status, previous_target.claim_id or 'unclaimed')
         end
 
-        next_target = self:get_next_target(target_id_blacklist)
+        local previous_id = next_target and next_target:get_id()
+        local early_target = previous_id and self:get_early_pull_target(previous_id, target_id_blacklist)
+        self.early_pull = nil
+        self.early_pull_pending = nil
+        next_target = early_target or self:get_next_target(target_id_blacklist)
         if next_target then
             self:set_pull_target(next_target)
             logger.notice(self.__class, 'check_target', 'set_pull_target', next_target:get_name(), next_target:get_mob().index)
@@ -146,6 +160,87 @@ function Puller:check_target(target_id_blacklist)
             end
             self:return_to_camp()
             return
+        end
+    end
+end
+
+function Puller:get_early_pull_target(source_id, blacklist)
+    local early_pull = self.early_pull or self.early_pull_pending
+    local target = early_pull and early_pull.source_id == source_id
+            and self:get_party():get_target(early_pull.target_id)
+    local mob = target and target:get_mob()
+    if mob and self:is_valid_target(mob, blacklist)
+            and PartyClaimedCondition.new(true):is_satisfied(mob.index) then
+        return target
+    end
+    return nil
+end
+
+function Puller:check_early_pull()
+    local threshold = self.pull_settings.EarlyPullHPPercent
+    local current = self:get_pull_target()
+    local mob = current and current:get_mob()
+    if type(threshold) ~= 'number' or threshold <= 0 or threshold > 100
+            or state.AutoPullMode.value == 'Off' or state.PullActionMode.value ~= 'Auto'
+            or not mob or not mob.hpp or mob.hpp <= 0 or mob.hpp > threshold
+            or not PartyClaimedCondition.new(true):is_satisfied(mob.index)
+            or self.early_pull and self.early_pull.source_id == mob.id
+            or self.action_queue:has_action(self:get_action_identifier()) then
+        return
+    end
+
+    for candidate in self:get_all_targets():it() do
+        if candidate.id ~= mob.id and (candidate.claim_id == nil or candidate.claim_id == 0)
+                and self:is_valid_target(candidate) then
+            local tracker = self:get_party():get_target_tracker()
+            tracker:add_mob(candidate.id)
+            local target = self:get_party():get_target(candidate.id)
+            if target then
+                for gambit in self.pull_abilities.Auto:it() do
+                    if gambit:isEnabled() then
+                        local function is_satisfied()
+                            local current_target = self:get_pull_target()
+                            local current_mob = current_target and current_target:get_mob()
+                            if state.AutoPullMode.value == 'Off' or not current_mob
+                                    or self.pull_settings.EarlyPullHPPercent ~= threshold
+                                    or current_mob.id ~= mob.id or not current_mob.hpp or current_mob.hpp <= 0
+                                    or current_mob.hpp > threshold
+                                    or not PartyClaimedCondition.new(true):is_satisfied(current_mob.index) then
+                                return false
+                            end
+                            local targets = self:get_gambit_targets(L{
+                                GambitTarget.TargetType.Self, GambitTarget.TargetType.Ally,
+                                GambitTarget.TargetType.CurrentTarget,
+                            })
+                            targets[GambitTarget.TargetType.Enemy] = L{ target }
+                            return self:is_gambit_satisfied(gambit, nil, targets)
+                        end
+                        if is_satisfied() then
+                            local action = gambit:getAbility():to_action(candidate.index, self:get_player())
+                            local can_perform = action.can_perform
+                            action.can_perform = function(a)
+                                return is_satisfied() and can_perform(a)
+                            end
+                            action.validate = is_satisfied
+                            action.priority = self:get_priority()
+                            action.identifier = self:get_action_identifier()
+                            local pending = { source_id = mob.id, target_id = candidate.id }
+                            self.early_pull_pending = pending
+                            action:on_action_complete():addAction(function(_, success)
+                                if self.early_pull_pending == pending then
+                                    self.early_pull_pending = nil
+                                end
+                                local current_target = self:get_pull_target()
+                                if success and current_target and current_target:get_id() == mob.id then
+                                    self.early_pull = pending
+                                end
+                            end)
+                            self.action_queue:push_action(action, true)
+                            return
+                        end
+                    end
+                end
+            end
         end
     end
 end

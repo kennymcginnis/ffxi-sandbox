@@ -133,6 +133,7 @@ function set_spells(spellset, setmode)
     end
 
     log('Starting to set '..spellset..'.')
+    skippedSpells = {}
     if setmode:lower() == 'clearfirst' then
         remove_all_spells()
         set_spells_from_spellset:schedule(settings.setspeed, spellset, 'add')
@@ -144,17 +145,31 @@ function set_spells(spellset, setmode)
 end
 
 function is_spellset_equipped(spellset)
-    return S(spellset):map(string.lower) == S(update_current_spellset())
+    local current = update_current_spellset()
+    for slot, name in pairs(spellset) do
+        if current[slot] ~= name:lower() then
+            return false
+        end
+    end
+    for slot, name in pairs(current) do
+        if spellset[slot] == nil then
+            return false
+        end
+    end
+    return true
 end
+
+-- Spells that failed to set during the current run; skipped so their slots stay empty.
+skippedSpells = {}
 
 function set_spells_from_spellset(spellset, setPhase)
     local setToSet = settings.spellsets[spellset]:map(string.lower)
     update_current_spellset()
 
     if setPhase == 'remove' then
-        -- Remove Phase
+        -- Remove spells that are not in the set or sit in a different slot than the set specifies
         for k, v in pairs(currentSpellSet) do
-            if not setToSet:contains(v:lower()) then
+            if setToSet[k] ~= v:lower() then
                 local slotToRemove = tonumber(k:sub(5, k:len()))
 
                 windower.ffxi.remove_blue_magic_spell(slotToRemove)
@@ -163,30 +178,23 @@ function set_spells_from_spellset(spellset, setPhase)
             end
         end
     end
-    -- Did not find spell to remove. Start set phase
-    -- Find empty slot:
-    local slotToSetTo
-    for i = 1, 20 do
-        local slotName = 'slot%02u':format(i)
-        if currentSpellSet[slotName] == nil then
-            slotToSetTo = i
-            break
-        end
-    end
 
-    if slotToSetTo ~= nil then
-        -- We found an empty slot. Find a spell to set.
-        for k, v in pairs(setToSet) do
-            if not currentSpellSet:contains(v:lower()) then
-                local spellID = find_spell_id_by_name(v)
-                if spellID ~= nil then
-                    local verified = verify_and_set_spell(spellID, tonumber(slotToSetTo))
-                    if verified then
-                        set_spells_from_spellset:schedule(settings.setspeed, spellset, 'add')
-                    end
-                    return
-                end
+    -- Set each spell into the slot the set specifies, leaving slots of unavailable spells empty
+    local slotNames = {}
+    for k in pairs(setToSet) do
+        slotNames[#slotNames + 1] = k
+    end
+    table.sort(slotNames)
+
+    for _, k in ipairs(slotNames) do
+        local v = setToSet[k]
+        if currentSpellSet[k] == nil and not skippedSpells[v] then
+            local spellID = find_spell_id_by_name(v)
+            if spellID ~= nil and verify_and_set_spell(spellID, tonumber(k:sub(5, k:len()))) then
+                set_spells_from_spellset:schedule(settings.setspeed, spellset, 'add')
+                return
             end
+            skippedSpells[v] = true
         end
     end
 
@@ -279,6 +287,10 @@ function verify_and_set_spell(id, slot)
     end
     if bluJobLevel and spell.levels and spell.levels[BLU_JOB_ID] and spell.levels[BLU_JOB_ID] > bluJobLevel then
         error('Blue Mage Level too low to set spell')
+        return false
+    end
+    if not windower.ffxi.get_spells()[id] then
+        error('Spell not learned: '..spell.name)
         return false
     end
     if not have_enough_points_to_add_spell(id) then

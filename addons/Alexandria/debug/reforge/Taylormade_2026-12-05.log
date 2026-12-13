@@ -1,0 +1,64 @@
+[01:44:48] Taylormade | START: 1 step(s) [Pumm. Mufflers #27943->Pumm. Mufflers +1 #27964] timing=smart
+[01:44:48] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[01:44:48] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.8 | npc=Monisette near=true zone=246
+[01:44:49] Taylormade | TRADE step 1/1 @ Monisette: Pumm. Mufflers #27943 x1, Rem's Tale Ch.8 #4071 x8, Behem. Leather #862 x1, Beryllium Ingot #8724 x1 | have(out=0,input=1)
+[01:44:49] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[01:44:50] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[01:44:50] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=1821s
+[01:44:50] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=1821s
+[09:31:07] Taylormade | COLLECT step 1/1 @ Monisette: talking (27977s since trade, expect ready_menu=0x182)
+[09:31:07] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[09:31:08] Taylormade | COLLECT-RESP step 1: menu=0x182 READY (expected 0x182)
+[09:31:08] Taylormade | TICK step 1/1 phase=collected status=collecting | npc=Monisette near=true zone=246
+[09:31:08] Taylormade | OK step 1/1 (ok): Pumm. Mufflers +1 #27964 +1; input -1; mats: Rem's Tale Ch.8 #4071 -8, Behem. Leather #862 -1, Beryllium Ingot #8724 -1
+[09:31:08] Taylormade | DONE: queue complete (1 step(s))
+[18:23:19] Taylormade | START: 2 step(s) [Rvg. Mufflers +1 #11204->Boii Mufflers #27052, Rvg. Cuisses +1 #11224->Boii Cuisses #27237] timing=smart
+[18:23:19] Taylormade | TICK step 1/2 phase=prep status=preparing | npc=Monisette near=true zone=246
+[18:23:19] Taylormade | TRADE step 1/2 @ Monisette: Rvg. Mufflers +1 #11204 x1, Rem's Tale Ch.3 #4066 x10, Helm of Briareus #2929 x1, Beetle Blood #1110 x1 | have(out=0,input=1)
+[18:23:19] Taylormade | TICK step 1/2 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[18:23:19] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[18:23:19] Taylormade | TICK step 1/2 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=664s
+[18:23:19] Taylormade | TICK step 1/2 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=664s
+[18:34:23] Taylormade | COLLECT step 1/2 @ Monisette: talking (664s since trade, expect ready_menu=0x182)
+[18:34:23] Taylormade | TICK step 1/2 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[18:34:23] Taylormade | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[18:34:23] Taylormade | COLLECT step 1: output #27052 already in inventory -> already collected, advancing
+[18:34:23] Taylormade | TICK step 2/2 phase=prep status=preparing | npc=Monisette near=true zone=246
+[18:34:23] Taylormade | TRADE step 2/2 @ Monisette: Rvg. Cuisses +1 #11224 x1, Rem's Tale Ch.4 #4067 x10, Helm of Briareus #2929 x1, Damascene Cloth #836 x1 | have(out=0,input=1)
+[18:34:23] Taylormade | TICK step 2/2 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[18:34:24] Taylormade | CONFIRM step 2: menu=0x184 opt=0
+[18:34:24] Taylormade | TICK step 2/2 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3455s
+[18:34:24] Taylormade | TICK step 2/2 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3455s
+[19:31:59] Taylormade | TICK step 2/2 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=236 ready_in=0s
+[19:32:18] Taylormade | COLLECT step 2/2 @ Monisette: talking (3474s since trade, expect ready_menu=0x182)
+[19:32:18] Taylormade | TICK step 2/2 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[19:32:19] Taylormade | COLLECT-RESP step 2: menu=0x182 READY (expected 0x182)
+[19:32:19] Taylormade | TICK step 2/2 phase=collected status=collecting | npc=Monisette near=true zone=246
+[19:32:19] Taylormade | OK step 2/2 (ok): Boii Cuisses #27237 +1; input -1; mats: Rem's Tale Ch.4 #4067 -10, Helm of Briareus #2929 -1, Damascene Cloth #836 -1
+[19:32:19] Taylormade | DONE: queue complete (2 step(s))
+[19:35:13] Taylormade | START: 1 step(s) [Boii Cuisses #27237->Boii Cuisses +1 #27238] timing=smart
+[19:35:13] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[19:35:13] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.9 | npc=Monisette near=true zone=246
+[19:35:14] Taylormade | TRADE step 1/1 @ Monisette: Boii Cuisses #27237 x1, Rem's Tale Ch.9 #4072 x8, Etched Memory #9009 x20, Tartarian Chain #9064 x1 | have(out=0,input=1)
+[19:35:14] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[19:35:15] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[19:35:15] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3260s
+[19:35:15] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3260s
+[20:29:35] Taylormade | COLLECT step 1/1 @ Monisette: talking (3260s since trade, expect ready_menu=0x182)
+[20:29:35] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[20:29:35] Taylormade | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[20:29:35] Taylormade | COLLECT step 1: output #27238 already in inventory -> already collected, advancing
+[20:29:35] Taylormade | DONE: queue complete (1 step(s))
+[20:30:59] Taylormade | START: 1 step(s) [Boii Mufflers #27052->Boii Mufflers +1 #27053] timing=smart
+[20:30:59] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[20:30:59] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.8 | npc=Monisette near=true zone=246
+[20:31:00] Taylormade | TRADE step 1/1 @ Monisette: Boii Mufflers #27052 x1, Rem's Tale Ch.8 #4071 x8, Etched Memory #9009 x15, Macuil Horn #9005 x1 | have(out=0,input=1)
+[20:31:00] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[20:31:01] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[20:31:01] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3370s
+[20:31:01] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3370s
+[21:27:11] Taylormade | COLLECT step 1/1 @ Monisette: talking (3370s since trade, expect ready_menu=0x182)
+[21:27:11] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[21:27:11] Taylormade | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[21:27:11] Taylormade | COLLECT step 1: output #27053 already in inventory -> already collected, advancing
+[21:27:11] Taylormade | DONE: queue complete (1 step(s))

@@ -1,0 +1,17 @@
+sets.default = {
+    main="Sakpata's Sword",
+    sub="Weather. Shield +1",
+    ammo="Charitoni Sling",
+    head="Sakpata's Helm",
+    body="Sakpata's Plate",
+    hands="Sakpata's Gauntlets",
+    legs="Sakpata's Cuisses",
+    feet="Sakpata's Leggings",
+    neck="Knight's Beads",
+    waist="Sroda Belt",
+    left_ear="Alabaster Earring",
+    right_ear="Cryptic Earring",
+    left_ring="Stikini Ring +1",
+    right_ring="Murky Ring",
+    back="Rudianos's Mantle",
+}

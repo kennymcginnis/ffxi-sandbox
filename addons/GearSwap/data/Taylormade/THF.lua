@@ -36,7 +36,7 @@ sets.precast.WS = set_combine(sets.default, {
 })
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	-- Registering your custom aliases
 	windower.send_command('alias thf_buffs input /ja "Haste Samba" <me>; wait 2; input /ja "Conspirator" <me>;')

@@ -17,15 +17,15 @@
         <ZoomDefault>-10</ZoomDefault>
     </global>
     <Taylormade>
-        <X>1521</X>
-        <Y>774</Y>
+        <X>1538</X>
+        <Y>800</Y>
     </Taylormade>
-    <Counterpunch>
-        <X>1624</X>
-        <Y>712</Y>
-    </Counterpunch>
     <Socoxak>
         <X>1527</X>
         <Y>799</Y>
     </Socoxak>
+    <Kickstart>
+        <X>1526</X>
+        <Y>798</Y>
+    </Kickstart>
 </settings>

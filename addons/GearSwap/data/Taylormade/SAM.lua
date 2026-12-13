@@ -28,7 +28,7 @@ sets.idle = set_combine(sets.default, {
 })
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	-- Registering your custom aliases
 	windower.send_command('alias sam_buffs input /ja "Berserk" <me>; wait 1; input /ja "Hasso" <me>;')

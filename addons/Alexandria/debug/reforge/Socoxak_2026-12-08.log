@@ -1,0 +1,44 @@
+[17:10:34] Socoxak | START: 1 step(s) [Saotome Domaru #15098->Sakonji Domaru #26822] timing=smart
+[17:10:34] Socoxak | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[17:10:34] Socoxak | TICK step 1/1 phase=prep status=gathering items | npc=Monisette near=true zone=246
+[17:10:34] Socoxak | TRADE step 1/1 @ Monisette: Saotome Domaru #15098 x1, Rem's Tale Ch.2 #4065 x10, 100 Byne Bill #1456 x2, Relic Iron #1466 x1, Malboro Fiber #837 x1 | have(out=0,input=1)
+[17:10:34] Socoxak | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[17:10:35] Socoxak | CONFIRM step 1: menu=0x191 opt=0
+[17:10:35] Socoxak | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=1570s
+[17:10:35] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=1570s
+[17:36:45] Socoxak | COLLECT step 1/1 @ Monisette: talking (1570s since trade, expect ready_menu=0x182)
+[17:36:45] Socoxak | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[17:36:45] Socoxak | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[17:36:45] Socoxak | TICK step 1/1 phase=wait status=not ready yet | npc=Monisette near=true zone=246 ready_in=60s
+[17:36:45] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=60s
+[17:37:45] Socoxak | COLLECT step 1/1 @ Monisette: talking (1630s since trade, expect ready_menu=0x182)
+[17:37:45] Socoxak | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[17:37:45] Socoxak | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[17:37:45] Socoxak | TICK step 1/1 phase=wait status=not ready yet | npc=Monisette near=true zone=246 ready_in=60s
+[17:37:46] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=59s
+[18:49:52] Socoxak | START: 1 step(s) [Sakonji Domaru #26822->Sakonji Domaru +1 #26823] timing=smart
+[18:49:52] Socoxak | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[18:49:52] Socoxak | TICK step 1/1 phase=prep status=gathering items | npc=Monisette near=true zone=246
+[18:49:52] Socoxak | TRADE step 1/1 @ Monisette: Sakonji Domaru #26822 x1, Rem's Tale Ch.7 #4070 x8, Pil's Tuille #3490 x1, Yggdreant Bole #4014 x1 | have(out=0,input=1)
+[18:49:52] Socoxak | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[18:49:53] Socoxak | CONFIRM step 1: menu=0x184 opt=0
+[18:49:53] Socoxak | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=2524s
+[18:49:53] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=2524s
+[19:31:57] Socoxak | TICK step 1/1 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=246 ready_in=0s
+[19:34:10] Socoxak | COLLECT step 1/1 @ Monisette: talking (2657s since trade, expect ready_menu=0x182)
+[19:34:10] Socoxak | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[19:34:11] Socoxak | COLLECT-RESP step 1: menu=0x189 NOT-ready (expected 0x182)
+[19:34:11] Socoxak | TICK step 1/1 phase=wait status=not ready yet | npc=Monisette near=true zone=246 ready_in=60s
+[19:34:11] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=60s
+[19:35:11] Socoxak | COLLECT step 1/1 @ Monisette: talking (2718s since trade, expect ready_menu=0x182)
+[19:35:11] Socoxak | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[19:35:11] Socoxak | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[19:35:11] Socoxak | COLLECT step 1: output #26823 already in inventory -> already collected, advancing
+[19:35:11] Socoxak | DONE: queue complete (1 step(s))
+[19:41:29] Socoxak | START: 1 step(s) [Sakonji Domaru +1 #26823->Sakonji Domaru +2 #23141] timing=smart
+[19:41:29] Socoxak | TICK step 1/1 phase=prep status=preparing | npc=??? near=true zone=243
+[19:41:29] Socoxak | TRADE step 1/1 @ ???: Sakonji Domaru +1 #26823 x1, Torsoshard: SAM #9599 x2, Niobium Ore #9247 x1, Yggdreant Bole #4014 x1 | have(out=0,input=1)
+[19:41:29] Socoxak | TICK step 1/1 phase=await_trade status=trading | npc=??? near=true zone=243
+[19:41:36] Socoxak | CONFIRM step 1: menu=0xBBF opt=0
+[19:41:36] Socoxak | TICK step 1/1 phase=wait status=trading | npc=??? near=true zone=243 ready_in=2877s
+[19:41:36] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=??? near=true zone=243 ready_in=2877s

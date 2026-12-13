@@ -41,7 +41,7 @@ sets.learning = set_combine(sets.default, {
 })
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	windower.send_command('bind !` input /ma "Fire II" <stnpc>') -- Alt + 3
 	windower.send_command('bind !1 input /ma "Aero II" <t>') -- Alt + 3

@@ -1,15 +1,23 @@
-package.preload.resources = function() return {} end
+package.preload.resources = function()
+	return {}
+end
 
 local event, sent, equipped = nil, {}, {}
-local current_player = {status = 1}
-local target = {valid_target = true, spawn_type = 16, hpp = 11}
+local current_player = { status = 1 }
+local target = { valid_target = true, spawn_type = 16, hpp = 11 }
 local in_action = false
 local now = 0
-os.clock = function() return now end
+os.clock = function()
+	return now
+end
 windower = {
 	ffxi = {
-		get_player = function() return current_player end,
-		get_mob_by_target = function() return target end,
+		get_player = function()
+			return current_player
+		end,
+		get_mob_by_target = function()
+			return target
+		end,
 	},
 	raw_register_event = function(name, callback)
 		assert(name == "prerender" and not event)
@@ -18,23 +26,37 @@ windower = {
 	end,
 	send_command = function() end,
 }
-send_command = function(command) sent[#sent + 1] = command end
-equip = function(set) equipped[#equipped + 1] = set end
-midaction = function() return in_action end
-player = {status = "Engaged"}
-world = {in_mog_house = false}
-sets = {default = {back = "Normal Cape"}}
+send_command = function(command)
+	sent[#sent + 1] = command
+end
+equip = function(set)
+	equipped[#equipped + 1] = set
+end
+midaction = function()
+	return in_action
+end
+player = { status = "Engaged" }
+world = { in_mog_house = false }
+sets = { default = { back = "Normal Cape" } }
 
 dofile("addons\\GearSwap\\data\\common\\common.lua")
-taylormade_common.setup()
+gearswap_common.setup()
 assert(not event and not sets.cp_cape)
 
 local calls = {}
-aftercast = function() calls[#calls + 1] = "aftercast"; equip(sets.default) end
-status_change = function() calls[#calls + 1] = "status"; equip(sets.default) end
-self_command = function(command) calls[#calls + 1] = command end
-taylormade_common.enable_cp_cape()
-taylormade_common.enable_cp_cape()
+aftercast = function()
+	calls[#calls + 1] = "aftercast"
+	equip(sets.default)
+end
+status_change = function()
+	calls[#calls + 1] = "status"
+	equip(sets.default)
+end
+self_command = function(command)
+	calls[#calls + 1] = command
+end
+gearswap_common.enable_cp_cape()
+gearswap_common.enable_cp_cape()
 assert(event and sets.cp_cape.back.name == "Mecisto. Mantle")
 
 now = 1

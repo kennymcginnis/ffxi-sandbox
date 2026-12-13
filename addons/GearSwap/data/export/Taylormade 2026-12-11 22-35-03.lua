@@ -1,0 +1,17 @@
+sets.default = {
+	main = "Naegling",
+	sub = "Kaja Knife",
+	range = "Blurred Harp +1",
+	head = "Nyame Helm",
+	body = "Nyame Mail",
+	hands = "Nyame Gauntlets",
+	legs = "Nyame Flanchard",
+	feet = "Nyame Sollerets",
+	neck = "Sanctity Necklace",
+	waist = "Gerdr Belt",
+	left_ear = "Suppanomimi",
+	right_ear = "Brutal Earring",
+	left_ring = "Shneddick Ring",
+	right_ring = "Rajas Ring",
+	back = "Alabaster Mantle",
+}

@@ -603,25 +603,21 @@ function ff_log_action_event(action_log, skillchain_log, run_start_time, act, op
         if opts.hover_stacks ~= nil then entry.hoverStacks = opts.hover_stacks end
         if opts.hover_dbg ~= nil then entry.hoverDbg = opts.hover_dbg end
         if atype == 'ws' and party_jobs[pname] then
+            -- The weaponskill has already consumed TP by the time this finish
+            -- packet lands, so the instantaneous reads (get_player vitals,
+            -- get_party mob.tp) report the post-spend remainder. The packet-driven
+            -- last_party_tp still holds the pre-spend value (its reset packet
+            -- arrives after this one), so take the HIGHEST candidate.
             local tp_val = nil
+            local function consider(v) if type(v) == 'number' and (tp_val == nil or v > tp_val) then tp_val = v end end
+            if opts.party_tp then consider(opts.party_tp[pname]) end
             local me = windower.ffxi.get_player()
-            if me and me.id == act.actor_id and me.vitals and type(me.vitals.tp) == 'number' then
-                tp_val = me.vitals.tp
-            end
-            if tp_val == nil then
-                local pty = windower.ffxi.get_party()
-                if pty then
-                    for _, m in pairs(pty) do
-                        if type(m) == 'table' and m.mob and m.mob.id == act.actor_id and type(m.mob.tp) == 'number' then
-                            tp_val = m.mob.tp
-                            break
-                        end
-                    end
+            if me and me.id == act.actor_id and me.vitals then consider(me.vitals.tp) end
+            local pty = windower.ffxi.get_party()
+            if pty then
+                for _, m in pairs(pty) do
+                    if type(m) == 'table' and m.mob and m.mob.id == act.actor_id then consider(m.mob.tp); break end
                 end
-            end
-            if tp_val == nil and opts.party_tp then
-                local cached = opts.party_tp[pname]
-                if type(cached) == 'number' then tp_val = cached end
             end
             if type(tp_val) == 'number' then
                 if tp_val < 1000 then tp_val = 1000 end

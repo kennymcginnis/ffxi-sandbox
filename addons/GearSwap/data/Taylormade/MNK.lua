@@ -31,7 +31,7 @@ sets.precast.WS = set_combine(sets.default, {
 })
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	-- Binding your physical hotkeys
 	windower.send_command("bind ^` input /ra <stnpc>")
@@ -57,7 +57,7 @@ function self_command(command)
 		}
 
 		for _, ability in ipairs(buff_cycle) do
-			if not buffactive[ability] and taylormade_common.ability_ready(ability) then
+			if not buffactive[ability] and gearswap_common.ability_ready(ability) then
 				send_command('input /ja "' .. ability .. '" <me>')
 				return
 			end
@@ -70,7 +70,7 @@ function self_command(command)
 			local ws_name = buffactive.Footwork and "Dragon Kick" or "Asuran Fists"
 			local ws_command = 'input /ws "' .. ws_name .. '" <t>'
 
-			if taylormade_common.ability_ready("Boost") then
+			if gearswap_common.ability_ready("Boost") then
 				send_command('input /ja "Boost" <me>; wait 1.2; ' .. ws_command)
 			else
 				send_command(ws_command)

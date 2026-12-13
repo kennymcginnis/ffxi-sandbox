@@ -1,0 +1,126 @@
+[07:26:23] Taylormade | START: 1 step(s) [Fighter's Lorica #12638->Pummeler's Lorica #27807] timing=smart
+[07:26:23] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[07:26:23] Taylormade | TICK step 1/1 phase=prep status=gathering items | npc=Monisette near=true zone=246
+[07:26:23] Taylormade | TRADE step 1/1 @ Monisette: Fighter's Lorica #12638 x1, Rem's Tale Ch.2 #4065 x10, Tiger Leather #855 x1, Malboro Fiber #837 x1 | have(out=0,input=1)
+[07:26:23] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[07:26:24] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[07:26:24] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=2063s
+[07:26:24] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=2063s
+[07:26:52] Taylormade | START: 1 step(s) [Fighter's Cuisses #14214->Pumm. Cuisses #28090] timing=smart
+[07:26:52] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[07:26:52] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.4 | npc=Monisette near=true zone=246
+[07:26:53] Taylormade | TICK step 1/1 phase=prep status=gathering items | npc=Monisette near=true zone=246
+[07:27:12] Taylormade | MISSING Rem's Tale Ch.4 #4067 after 20s (pull=none) | where: NOT in any readable bag | inv free=35
+[07:27:12] Taylormade | FAIL step 1/1: missing item id 4067 (need 10) after 20s
+[07:59:14] Taylormade | START: 1 step(s) [Fighter's Cuisses #14214->Pumm. Cuisses #28090] timing=smart
+[07:59:14] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[07:59:14] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.4 | npc=Monisette near=true zone=246
+[07:59:15] Taylormade | TICK step 1/1 phase=prep status=gathering items | npc=Monisette near=true zone=246
+[07:59:34] Taylormade | MISSING Rem's Tale Ch.4 #4067 after 20s (pull=none) | where: NOT in any readable bag | inv free=46
+[07:59:34] Taylormade | FAIL step 1/1: missing item id 4067 (need 10) after 20s
+[08:00:09] Taylormade | START: 1 step(s) [Fighter's Cuisses #14214->Pumm. Cuisses #28090] timing=smart
+[08:00:09] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[08:00:09] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.4 | npc=Monisette near=true zone=246
+[08:00:10] Taylormade | TRADE step 1/1 @ Monisette: Fighter's Cuisses #14214 x1, Rem's Tale Ch.4 #4067 x10, Tiger Leather #855 x1, Damascene Cloth #836 x1 | have(out=0,input=1)
+[08:00:10] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[08:00:11] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[08:00:11] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3492s
+[08:00:11] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3492s
+[08:58:23] Taylormade | COLLECT step 1/1 @ Monisette: talking (3492s since trade, expect ready_menu=0x182)
+[08:58:23] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[08:58:43] Taylormade | TICK step 1/1 phase=wait status=collecting | npc=Monisette near=true zone=246 ready_in=-20s
+[08:58:43] Taylormade | COLLECT step 1/1 @ Monisette: talking (3512s since trade, expect ready_menu=0x182)
+[08:58:43] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[08:58:44] Taylormade | COLLECT-RESP step 1: menu=0x182 READY (expected 0x182)
+[08:58:44] Taylormade | TICK step 1/1 phase=collected status=collecting | npc=Monisette near=true zone=246
+[08:58:45] Taylormade | OK step 1/1 (ok): Pumm. Cuisses #28090 +1; input -1; mats: Rem's Tale Ch.4 #4067 -10, Tiger Leather #855 -1, Damascene Cloth #836 -1
+[08:58:45] Taylormade | DONE: queue complete (1 step(s))
+[09:00:53] Taylormade | START: 1 step(s) [Fighter's Calligae #14089->Pumm. Calligae #28223] timing=smart
+[09:00:53] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[09:00:53] Taylormade | TICK step 1/1 phase=prep status=gathering items | npc=Monisette near=true zone=246
+[09:00:53] Taylormade | TRADE step 1/1 @ Monisette: Fighter's Calligae #14089 x1, Rem's Tale Ch.5 #4068 x10, Tiger Leather #855 x1, Oxblood #1311 x1 | have(out=0,input=1)
+[09:00:53] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[09:00:54] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[09:00:54] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3305s
+[09:00:54] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3305s
+[09:55:59] Taylormade | TICK step 1/1 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=190 ready_in=0s
+[12:41:15] Taylormade | COLLECT step 1/1 @ Monisette: talking (13221s since trade, expect ready_menu=0x182)
+[12:41:15] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[12:41:16] Taylormade | COLLECT-RESP step 1: menu=0x182 READY (expected 0x182)
+[12:41:16] Taylormade | TICK step 1/1 phase=collected status=collecting | npc=Monisette near=true zone=246
+[12:41:17] Taylormade | OK step 1/1 (ok): Pumm. Calligae #28223 +1; input -1; mats: Rem's Tale Ch.5 #4068 -10, Tiger Leather #855 -1, Oxblood #1311 -1
+[12:41:17] Taylormade | DONE: queue complete (1 step(s))
+[12:48:09] Taylormade | START: 1 step(s) [Pumm. Cuisses #28090->Pumm. Cuisses +1 #28111] timing=smart
+[12:48:09] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[12:48:09] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.9 | npc=Monisette near=true zone=246
+[12:48:10] Taylormade | TRADE step 1/1 @ Monisette: Pumm. Cuisses #28090 x1, Rem's Tale Ch.9 #4072 x8, Behem. Leather #862 x1, Exalted Lumber #8726 x1 | have(out=0,input=1)
+[12:48:10] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[12:48:11] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[12:48:11] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3492s
+[12:48:11] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3492s
+[13:46:23] Taylormade | COLLECT step 1/1 @ Monisette: talking (3492s since trade, expect ready_menu=0x182)
+[13:46:23] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[13:46:24] Taylormade | COLLECT-RESP step 1: menu=0x182 READY (expected 0x182)
+[13:46:24] Taylormade | TICK step 1/1 phase=collected status=collecting | npc=Monisette near=true zone=246
+[13:46:24] Taylormade | OK step 1/1 (ok): Pumm. Cuisses +1 #28111 +1; input -1; mats: Rem's Tale Ch.9 #4072 -8, Behem. Leather #862 --5, Exalted Lumber #8726 -1
+[13:46:24] Taylormade | DONE: queue complete (1 step(s))
+[13:49:30] Taylormade | START: 1 step(s) [Pummeler's Lorica #27807->Pumm. Lorica +1 #27828] timing=smart
+[13:49:30] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[13:49:30] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.7 | npc=Monisette near=true zone=246
+[13:49:31] Taylormade | TRADE step 1/1 @ Monisette: Pummeler's Lorica #27807 x1, Rem's Tale Ch.7 #4070 x8, Behem. Leather #862 x1, Hepatizon Ingot #8722 x1 | have(out=0,input=1)
+[13:49:31] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[13:49:32] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[13:49:32] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3267s
+[13:49:32] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3267s
+[14:43:59] Taylormade | TICK step 1/1 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=246 ready_in=0s
+[14:45:44] Taylormade | COLLECT step 1/1 @ Monisette: talking (3372s since trade, expect ready_menu=0x182)
+[14:45:44] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[14:45:45] Taylormade | COLLECT-RESP step 1: menu=0x182 READY (expected 0x182)
+[14:45:45] Taylormade | TICK step 1/1 phase=collected status=collecting | npc=Monisette near=true zone=246
+[14:45:45] Taylormade | OK step 1/1 (ok): Pumm. Lorica +1 #27828 +1; input -1; mats: Rem's Tale Ch.7 #4070 -8, Behem. Leather #862 -1, Hepatizon Ingot #8722 -1
+[14:45:45] Taylormade | DONE: queue complete (1 step(s))
+[14:45:56] Taylormade | START: 1 step(s) [Fighter's Mufflers #13961->Pumm. Mufflers #27943] timing=smart
+[14:45:56] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[14:45:56] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.3 | npc=Monisette near=true zone=246
+[14:45:57] Taylormade | TRADE step 1/1 @ Monisette: Fighter's Mufflers #13961 x1, Rem's Tale Ch.3 #4066 x10, Tiger Leather #855 x1, Beetle Blood #1110 x1 | have(out=0,input=1)
+[14:45:57] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[14:45:58] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[14:45:58] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3337s
+[14:45:58] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3337s
+[15:41:24] Taylormade | START: 1 step(s) [Pumm. Calligae #28223->Pumm. Calligae +1 #28244] timing=smart
+[15:41:24] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[15:41:24] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.10 | npc=Monisette near=true zone=246
+[15:41:25] Taylormade | TRADE step 1/1 @ Monisette: Pumm. Calligae #28223 x1, Rem's Tale Ch.10 #4073 x8, Behem. Leather #862 x1, Sif's Macrame #8728 x1 | have(out=0,input=1)
+[15:41:25] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[15:41:26] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[15:41:26] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3465s
+[15:41:26] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3465s
+[16:39:11] Taylormade | TICK step 1/1 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=52 ready_in=0s
+[20:56:32] Taylormade | COLLECT step 1/1 @ Monisette: talking (18906s since trade, expect ready_menu=0x182)
+[20:56:32] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[20:56:33] Taylormade | COLLECT-RESP step 1: menu=0x182 READY (expected 0x182)
+[20:56:33] Taylormade | TICK step 1/1 phase=collected status=collecting | npc=Monisette near=true zone=246
+[20:56:33] Taylormade | OK step 1/1 (ok): Pumm. Calligae +1 #28244 +1; input -1; mats: Rem's Tale Ch.10 #4073 -8, Behem. Leather #862 -1, Sif's Macrame #8728 -1
+[20:56:33] Taylormade | DONE: queue complete (1 step(s))
+[21:06:44] Taylormade | START: 2 step(s) [Pumm. Cuisses +1 #28111->Pumm. Cuisses +2 #23241, Pumm. Calligae +1 #28244->Pumm. Calligae +2 #23308] timing=smart
+[21:06:44] Taylormade | TICK step 1/2 phase=prep status=preparing | npc=Coelestrox near=true zone=291
+[21:06:44] Taylormade | TRADE step 1/2 @ Coelestrox: Pumm. Cuisses +1 #28111 x1, P. WAR Card #9281 x4, S. Faulpie Leather #9253 x1, Warblade's Hide #8988 x1 | have(out=0,input=1)
+[21:06:44] Taylormade | TICK step 1/2 phase=await_trade status=trading | npc=Coelestrox near=true zone=291
+[21:06:45] Taylormade | CONFIRM step 1: menu=0x01C opt=1
+[21:06:45] Taylormade | TICK step 1/2 phase=wait status=trading | npc=Coelestrox near=true zone=291 ready_in=1226s
+[21:06:45] Taylormade | TICK step 1/2 phase=wait status=waiting | npc=Coelestrox near=true zone=291 ready_in=1226s
+[21:07:43] Taylormade | START: 1 step(s) [Pumm. Calligae +1 #28244->Pumm. Calligae +2 #23308] timing=smart
+[21:07:43] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Coelestrox near=true zone=291
+[21:07:43] Taylormade | TRADE step 1/1 @ Coelestrox: Pumm. Calligae +1 #28244 x1, P. WAR Card #9281 x3, S. Faulpie Leather #9253 x1, Abyssdiver Feather #8981 x1 | have(out=0,input=1)
+[21:07:43] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Coelestrox near=true zone=291
+[21:07:44] Taylormade | CONFIRM step 1: menu=0x01C opt=1
+[21:07:44] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Coelestrox near=true zone=291 ready_in=1167s
+[21:07:44] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Coelestrox near=true zone=291 ready_in=1167s
+[21:13:38] Taylormade | START: 1 step(s) [Pumm. Lorica +1 #27828->Pumm. Lorica +2 #23107] timing=smart
+[21:13:38] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Coelestrox near=true zone=291
+[21:13:38] Taylormade | TRADE step 1/1 @ Coelestrox: Pumm. Lorica +1 #27828 x1, P. WAR Card #9281 x5, S. Faulpie Leather #9253 x1, Joyous's Moss #8986 x1 | have(out=0,input=1)
+[21:13:38] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Coelestrox near=true zone=291
+[21:13:39] Taylormade | CONFIRM step 1: menu=0x01C opt=1
+[21:13:39] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Coelestrox near=true zone=291 ready_in=812s
+[21:13:39] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Coelestrox near=true zone=291 ready_in=812s
+[21:27:11] Taylormade | TICK step 1/1 phase=wait status=ready -- return to Coelestrox | npc=Coelestrox near=false zone=236 ready_in=0s

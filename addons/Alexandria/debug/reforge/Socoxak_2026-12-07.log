@@ -1,0 +1,22 @@
+[16:11:28] Socoxak | COLLECT step 1/1 @ Monisette: talking (70701s since trade, expect ready_menu=0x182)
+[16:11:28] Socoxak | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[16:11:29] Socoxak | COLLECT-RESP step 1: menu=0x182 READY (expected 0x182)
+[16:11:29] Socoxak | TICK step 1/1 phase=collected status=collecting | npc=Monisette near=true zone=246
+[16:11:29] Socoxak | OK step 1/1 (ok): Wakido Kote +1 #27975 +1; input -1; mats: Rem's Tale Ch.8 #4071 -8, Damascus Ingot #658 -1, Beryllium Ingot #8724 -1
+[16:11:29] Socoxak | DONE: queue complete (1 step(s))
+[16:25:12] Socoxak | START: 1 step(s) [Wakido Kote +1 #27975->Wakido Kote +2 #23185] timing=smart
+[16:25:12] Socoxak | TICK step 1/1 phase=prep status=preparing | npc=Coelestrox near=true zone=291
+[16:25:12] Socoxak | TICK step 1/1 phase=prep status=gathering items | npc=Coelestrox near=true zone=291
+[16:25:12] Socoxak | TRADE step 1/1 @ Coelestrox: Wakido Kote +1 #27975 x1, P. SAM Card #9292 x3, Niobium Ore #9247 x1, Imperator's Wing #8979 x1 | have(out=0,input=1)
+[16:25:12] Socoxak | TICK step 1/1 phase=await_trade status=trading | npc=Coelestrox near=true zone=291
+[16:25:19] Socoxak | CONFIRM step 1: menu=0x01B opt=1
+[16:25:19] Socoxak | TICK step 1/1 phase=wait status=trading | npc=Coelestrox near=true zone=291 ready_in=830s
+[16:25:19] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Coelestrox near=true zone=291 ready_in=830s
+[16:27:58] Socoxak | START: 1 step(s) [Wakido Kote +1 #27975->Wakido Kote +2 #23185] timing=smart
+[16:27:58] Socoxak | TICK step 1/1 phase=prep status=preparing | npc=Coelestrox near=true zone=291
+[16:27:58] Socoxak | TRADE step 1/1 @ Coelestrox: Wakido Kote +1 #27975 x1, P. SAM Card #9292 x3, Niobium Ore #9247 x1, Imperator's Wing #8979 x1 | have(out=0,input=1)
+[16:27:58] Socoxak | TICK step 1/1 phase=await_trade status=trading | npc=Coelestrox near=true zone=291
+[16:27:59] Socoxak | CONFIRM step 1: menu=0x01C opt=1
+[16:27:59] Socoxak | TICK step 1/1 phase=wait status=trading | npc=Coelestrox near=true zone=291 ready_in=670s
+[16:27:59] Socoxak | TICK step 1/1 phase=wait status=waiting | npc=Coelestrox near=true zone=291 ready_in=670s
+[16:39:09] Socoxak | TICK step 1/1 phase=wait status=ready -- return to Coelestrox | npc=Coelestrox near=false zone=291 ready_in=0s

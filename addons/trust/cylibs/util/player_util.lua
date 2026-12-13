@@ -222,9 +222,13 @@ function player_util.get_current_strategem_count()
 	local stratsRecast = allRecasts[231]
 	if stratsRecast == nil then return 0 end
 
-	local level = windower.ffxi.get_player().main_job_level
-	local jobPoints = job_util.get_job_points('SCH')
-	local maxStrategems = math.floor((windower.ffxi.get_player().main_job_level + 10) / 20)
+	local currentPlayer = windower.ffxi.get_player()
+	local scholarId = res.jobs:with('ens', 'SCH').id
+	local isMainScholar = currentPlayer.main_job_id == scholarId
+	if not isMainScholar and currentPlayer.sub_job_id ~= scholarId then return 0 end
+	local level = isMainScholar and currentPlayer.main_job_level or currentPlayer.sub_job_level
+	local jobPoints = isMainScholar and job_util.get_job_points('SCH') or 0
+	local maxStrategems = math.min(math.floor((level + 10) / 20), 5)
 
 	local rechargeTime = 33
 	if jobPoints < 550 then
@@ -234,19 +238,16 @@ function player_util.get_current_strategem_count()
 		elseif level <= 49 then
 			rechargeTime = 2 * 60
 		elseif level <= 69 then
-			rechargeTime = 2 * 60 + 20
+			rechargeTime = 60 + 20
 		elseif level <= 89 then
 			rechargeTime = 60
-		elseif level <= 99 then
+		else
 			rechargeTime = 48
 		end
 	end
 
-	local fullRechargeTime = rechargeTime*5--4*60
-
-	local currentCharges = math.floor(maxStrategems - maxStrategems * stratsRecast / fullRechargeTime)
-
-	return math.max(currentCharges, 0)
+	local currentCharges = maxStrategems - math.ceil(stratsRecast / rechargeTime)
+	return math.max(math.min(currentCharges, maxStrategems), 0)
 end
 
 function player_util.get_ready_charges()

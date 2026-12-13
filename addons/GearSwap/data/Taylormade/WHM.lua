@@ -27,7 +27,7 @@ sets.idle = set_combine(sets.default, {
 })
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	windower.send_command("bind !` input /ma Dia <stnpc>")
 	windower.send_command('bind !1 input /ma "Aero IV" <t>')

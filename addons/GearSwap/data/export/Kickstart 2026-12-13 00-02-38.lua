@@ -1,0 +1,17 @@
+sets.default = {
+	main = "Iridal Staff",
+	sub = "Clerisy Strap +1",
+	ammo = "Clarus Stone",
+	head = "Nyame Helm",
+	body = "Inyanga Jubbah +2",
+	hands = "Inyan. Dastanas +2",
+	legs = "Nyame Flanchard",
+	feet = "Nyame Sollerets",
+	neck = "Aceso's Choker +1",
+	waist = "Othila Sash",
+	left_ear = "Alabaster Earring",
+	right_ear = "Bloodgem Earring",
+	left_ring = "Murky Ring",
+	right_ring = "Stikini Ring +1",
+	back = "Aptitude Mantle +1",
+}

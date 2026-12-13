@@ -1,0 +1,52 @@
+[17:17:18] Kickstart | START: 1 step(s) [Comm. Tricorne #11468->Lanun Tricorne #26656] timing=smart
+[17:17:18] Kickstart | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[17:17:18] Kickstart | TICK step 1/1 phase=prep status=checking Monisette storage | npc=Monisette near=true zone=246
+[17:17:19] Kickstart | TICK step 1/1 phase=prep status=gathering items | npc=Monisette near=true zone=246
+[17:17:19] Kickstart | TRADE step 1/1 @ Monisette: Comm. Tricorne #11468 x1, Rem's Tale Ch.1 #4064 x10, 100 Byne Bill #1456 x2, Sparkling Stone #1470 x1, Phoenix Feather #844 x1 | have(out=0,input=1)
+[17:17:19] Kickstart | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[17:17:20] Kickstart | CONFIRM step 1: menu=0x191 opt=0
+[17:17:20] Kickstart | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=1140s
+[17:17:20] Kickstart | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=1140s
+[17:36:20] Kickstart | COLLECT step 1/1 @ Monisette: talking (1140s since trade, expect ready_menu=0x182)
+[17:36:20] Kickstart | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[17:36:20] Kickstart | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[17:36:20] Kickstart | TICK step 1/1 phase=wait status=not ready yet | npc=Monisette near=true zone=246 ready_in=60s
+[17:36:20] Kickstart | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=60s
+[17:37:20] Kickstart | COLLECT step 1/1 @ Monisette: talking (1200s since trade, expect ready_menu=0x182)
+[17:37:20] Kickstart | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[17:37:21] Kickstart | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[17:37:21] Kickstart | TICK step 1/1 phase=wait status=not ready yet | npc=Monisette near=true zone=246 ready_in=60s
+[17:37:21] Kickstart | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=60s
+[17:38:21] Kickstart | COLLECT step 1/1 @ Monisette: talking (1261s since trade, expect ready_menu=0x182)
+[17:38:21] Kickstart | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[17:38:21] Kickstart | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[17:38:21] Kickstart | TICK step 1/1 phase=wait status=not ready yet | npc=Monisette near=true zone=246 ready_in=60s
+[17:38:21] Kickstart | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=60s
+[17:39:21] Kickstart | COLLECT step 1/1 @ Monisette: talking (1321s since trade, expect ready_menu=0x182)
+[17:39:21] Kickstart | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[17:39:22] Kickstart | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[17:39:22] Kickstart | TICK step 1/1 phase=wait status=not ready yet | npc=Monisette near=true zone=246 ready_in=60s
+[17:39:22] Kickstart | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=60s
+[17:40:06] Kickstart | START: 1 step(s) [Comm. Tricorne #11468->Lanun Tricorne #26656] timing=smart
+[17:40:06] Kickstart | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[17:40:06] Kickstart | TRADE step 1/1 @ Monisette: Comm. Tricorne #11468 x1, Rem's Tale Ch.1 #4064 x10, 100 Byne Bill #1456 x2, Sparkling Stone #1470 x1, Phoenix Feather #844 x1 | have(out=0,input=1)
+[17:40:06] Kickstart | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[17:40:07] Kickstart | CONFIRM step 1: menu=0x191 opt=0
+[17:40:07] Kickstart | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3229s
+[17:40:07] Kickstart | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3229s
+[17:44:36] Kickstart | START: 1 step(s) [Comm. Tricorne #11468->Lanun Tricorne #26656] timing=smart
+[17:44:36] Kickstart | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[17:44:36] Kickstart | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.1 | npc=Monisette near=true zone=246
+[17:44:37] Kickstart | TRADE step 1/1 @ Monisette: Comm. Tricorne #11468 x1, Rem's Tale Ch.1 #4064 x10, 100 Byne Bill #1456 x2, Sparkling Stone #1470 x1, Phoenix Feather #844 x1 | have(out=0,input=1)
+[17:44:37] Kickstart | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[17:44:38] Kickstart | CONFIRM step 1: menu=0x191 opt=0
+[17:44:38] Kickstart | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=2958s
+[17:44:38] Kickstart | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=2958s
+[17:48:21] Kickstart | START: 1 step(s) [Comm. Tricorne #11468->Lanun Tricorne #26656] timing=smart
+[17:48:21] Kickstart | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[17:48:21] Kickstart | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.1 | npc=Monisette near=true zone=246
+[17:48:22] Kickstart | TRADE step 1/1 @ Monisette: Comm. Tricorne #11468 x1, Rem's Tale Ch.1 #4064 x10, 100 Byne Bill #1456 x2, Sparkling Stone #1470 x1, Phoenix Feather #844 x1 | have(out=0,input=1)
+[17:48:22] Kickstart | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[17:48:23] Kickstart | CONFIRM step 1: menu=0x184 opt=0
+[17:48:23] Kickstart | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=2733s
+[17:48:23] Kickstart | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=2733s

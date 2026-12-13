@@ -1,0 +1,22 @@
+[21:28:23] Taylormade | START: 1 step(s) [Agoge Mask #26624->Agoge Mask +1 #26625] timing=smart
+[21:28:23] Taylormade | TICK step 1/1 phase=prep status=preparing | npc=Monisette near=true zone=246
+[21:28:23] Taylormade | TICK step 1/1 phase=prep status=checking Monisette storage | npc=Monisette near=true zone=246
+[21:28:23] Taylormade | TICK step 1/1 phase=prep status=retrieving Rems Tale Ch.6 | npc=Monisette near=true zone=246
+[21:28:25] Taylormade | TRADE step 1/1 @ Monisette: Agoge Mask #26624 x1, Rem's Tale Ch.6 #4069 x8, Voidwrought Plate #3447 x1, Gabbrath Horn #3977 x1 | have(out=0,input=1)
+[21:28:25] Taylormade | TICK step 1/1 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[21:28:25] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[21:28:25] Taylormade | TICK step 1/1 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3382s
+[21:28:25] Taylormade | TICK step 1/1 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3382s
+[22:24:47] Taylormade | COLLECT step 1/1 @ Monisette: talking (3382s since trade, expect ready_menu=0x182)
+[22:24:47] Taylormade | TICK step 1/1 phase=await_collect status=collecting | npc=Monisette near=true zone=246
+[22:24:47] Taylormade | COLLECT-RESP step 1: menu=0x181 NOT-ready (expected 0x182)
+[22:24:47] Taylormade | COLLECT step 1: output #26625 already in inventory -> already collected, advancing
+[22:24:47] Taylormade | DONE: queue complete (1 step(s))
+[22:25:38] Taylormade | START: 4 step(s) [Agoge Calligae #27328->Agoge Calligae +1 #27329, Fighter's Lorica #12638->Pummeler's Lorica #27807, Fighter's Cuisses #14214->Pumm. Cuisses #28090, Fighter's Calligae #14089->Pumm. Calligae #28223] timing=smart
+[22:25:38] Taylormade | TICK step 1/4 phase=prep status=preparing | npc=Monisette near=true zone=246
+[22:25:38] Taylormade | TRADE step 1/4 @ Monisette: Agoge Calligae #27328 x1, Rem's Tale Ch.10 #4073 x8, Voidwrought Plate #3447 x1, Rockfin Tooth #3979 x1 | have(out=0,input=1)
+[22:25:38] Taylormade | TICK step 1/4 phase=await_trade status=trading | npc=Monisette near=true zone=246
+[22:25:38] Taylormade | CONFIRM step 1: menu=0x184 opt=0
+[22:25:38] Taylormade | TICK step 1/4 phase=wait status=trading | npc=Monisette near=true zone=246 ready_in=3405s
+[22:25:38] Taylormade | TICK step 1/4 phase=wait status=waiting | npc=Monisette near=true zone=246 ready_in=3405s
+[23:22:23] Taylormade | TICK step 1/4 phase=wait status=ready -- return to Monisette | npc=Monisette near=false zone=190 ready_in=0s

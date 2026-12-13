@@ -27,7 +27,7 @@ sets.idle = set_combine(sets.default, {
 })
 
 function get_sets()
-	taylormade_common.setup()
+	gearswap_common.setup()
 
 	-- Binding your physical hotkeys
 	windower.send_command("bind !` input /ra <stnpc>")

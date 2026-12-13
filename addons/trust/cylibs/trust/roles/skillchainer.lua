@@ -304,6 +304,22 @@ function Skillchainer:get_next_ability(current_step)
 end
 
 function Skillchainer:get_starter_ability(num_steps)
+    local preferred_openers = self.current_settings.Skillchain.PreferredOpeners
+    if preferred_openers then
+        for skill in self.active_skills:it() do
+            local ability_name = preferred_openers[skill:get_name()]
+            if ability_name then
+                local ability = skill:get_ability(ability_name)
+                if ability and self.skillchain_builder:has_ability(ability_name) then
+                    return ability
+                end
+                self:get_party():add_to_chat(self:get_party():get_player(),
+                    "Preferred skillchain opener unavailable: "..ability_name,
+                    self.__class..'_preferred_opener', 30)
+                return nil
+            end
+        end
+    end
     if self.skillchain_builder:has_ability(self.gambit_for_step[1]:getAbility():get_name()) then
         return self.gambit_for_step[1]
     end

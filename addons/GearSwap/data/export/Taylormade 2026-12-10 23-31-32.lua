@@ -1,0 +1,17 @@
+sets.default = {
+	main = "Naegling",
+	sub = "Nehushtan",
+	ammo = "Ombre Tathlum +1",
+	head = "Egbesu Beret",
+	body = "Egbesu Frock",
+	hands = "Egbesu Mitts",
+	legs = "Egbesu Slops",
+	feet = "Egbesu Clogs",
+	neck = "Sanctity Necklace",
+	waist = "Gerdr Belt",
+	left_ear = "Suppanomimi",
+	right_ear = "Mache Earring +1",
+	left_ring = "Shneddick Ring",
+	right_ring = "Murky Ring",
+	back = { name = "Mecisto. Mantle", augments = { "Cap. Point+38%", "MP+25", "Mag. Acc.+3", "DEF+3" } },
+}

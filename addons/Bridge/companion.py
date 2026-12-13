@@ -18,6 +18,7 @@ import win32gui
 import win32con
 import win32process
 import win32api
+import pywintypes
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import tkinter as tk
 from ctypes import wintypes
@@ -49,6 +50,12 @@ STANDARD_MODES = {
     "FlankMode": ["Off", "Back", "Left", "Right"]
 }
 
+CHARACTER_LABELS = {
+    "Taylormade": "Tay",
+    "Socoxak": "Soco",
+    "Kickstart": "Kick",
+}
+
 DEFAULT_CONFIG = {
     "PANEL_PORT": 62650,
     "WEB_PORT": 8080,
@@ -65,7 +72,7 @@ DEFAULT_CONFIG = {
     "POL_ACCOUNTS": {"Taylormade": 1, "Socoxak": 2}, # , "Oletole": 3
     "WINDOWER_PATH": r"C:\Program Files (x86)\Windower\Windower.exe",
     "WINDOWER_PROFILES": {"Taylormade": "Taylormade", "Socoxak": "Socoxak"}, # , "Oletole": "Oletole"
-    "MAIN_TV_POS": {"x": -1920, "y": 0, "width": 1920, "height": 1080},
+    "BRIDGE_POS": {"x": 1920, "y": 1080, "width": 1920, "height": 1008},
     "SLOTS": {
         "Taylormade": {"x": 1920, "y": 0, "width": 1920, "height": 1080},
         "Socoxak": {"x": 0, "y": 0, "width": 1920, "height": 1080},
@@ -186,6 +193,7 @@ def load_config():
                 data = json.load(f)
                 for k, v in DEFAULT_CONFIG.items():
                     if k not in data: data[k] = v
+                data["BRIDGE_POS"] = {**DEFAULT_CONFIG["BRIDGE_POS"], **data["BRIDGE_POS"]}
                 return data
         except Exception: pass
     return DEFAULT_CONFIG.copy()
@@ -194,8 +202,10 @@ def save_config(config_data):
     try:
         with open(CONFIG_FILE, "w", encoding="utf-8") as f:
             json.dump(config_data, f, indent=4, ensure_ascii=False)
+        return True
     except Exception as e:
         print(f"[-] Config Save Error: {e}")
+        return False
 
 CONFIG = load_config()
 CHARACTERS = CONFIG.get("CHARACTERS", ["Taylormade", "Socoxak"]) # , "Oletole"
@@ -361,7 +371,6 @@ def launch_lock_screen():
 # WINDOW POSITIONING & LAYOUT (GHOST-PROOF)
 # ==============================================================================
 character_hwnds = {}
-last_known_slots = {}
 
 def find_running_windows():
     global character_hwnds
@@ -428,45 +437,33 @@ def make_window_borderless(hwnd):
             | win32con.SWP_NOACTIVATE | win32con.SWP_FRAMECHANGED,
         )
 
-def apply_layout(active_char_name, gui_hwnd):
-    global last_known_slots
+def apply_layout(gui_hwnd):
     find_running_windows()
-    main_pos = CONFIG.get("MAIN_TV_POS", {"x": 268, "y": -1080, "width": 1920, "height": 1080})
     slots = CONFIG.get("SLOTS", DEFAULT_CONFIG["SLOTS"])
 
     for char in CONFIG.get("CHARACTERS", CHARACTERS):
-        if char.lower() != active_char_name.lower():
-            hwnd = character_hwnds.get(char)
-            if hwnd and win32gui.IsWindow(hwnd):
-                pos = slots.get(char, {"x": 1720, "y": 0, "width": 840, "height": 470})
-                current_state = (hwnd, pos["x"], pos["y"], pos["width"], pos["height"], "IDLE")
+        hwnd = character_hwnds.get(char)
+        if hwnd and win32gui.IsWindow(hwnd):
+            pos = slots.get(char)
+            if not pos:
+                print(f"[-] No window position configured for {char}.")
+                continue
+            try:
                 make_window_borderless(hwnd)
-                if last_known_slots.get(char) != current_state:
-                    try:
-                        win32gui.SetWindowPos(hwnd, win32con.HWND_NOTOPMOST, pos["x"], pos["y"], pos["width"], pos["height"], win32con.SWP_SHOWWINDOW | win32con.SWP_NOACTIVATE | win32con.SWP_NOZORDER | win32con.SWP_NOCOPYBITS)
-                        last_known_slots[char] = current_state
-                    except Exception: pass
+                target = (pos["x"], pos["y"], pos["x"] + pos["width"], pos["y"] + pos["height"])
+                if win32gui.GetWindowRect(hwnd) != target:
+                    win32gui.SetWindowPos(hwnd, win32con.HWND_NOTOPMOST, pos["x"], pos["y"], pos["width"], pos["height"], win32con.SWP_SHOWWINDOW | win32con.SWP_NOACTIVATE | win32con.SWP_NOZORDER | win32con.SWP_NOCOPYBITS)
+            except pywintypes.error as e:
+                print(f"[-] Could not position {char}: {e}")
 
-    vacant_pos = slots.get(active_char_name, {"x": 1720, "y": 0, "width": 840, "height": 470})
+    bridge_pos = CONFIG.get("BRIDGE_POS", DEFAULT_CONFIG["BRIDGE_POS"])
     if gui_hwnd and win32gui.IsWindow(gui_hwnd):
-        gui_state = (gui_hwnd, vacant_pos["x"], vacant_pos["y"], vacant_pos["width"], vacant_pos["height"])
-        if last_known_slots.get("GUI") != gui_state:
-            try:
-                win32gui.SetWindowPos(gui_hwnd, win32con.HWND_NOTOPMOST, vacant_pos["x"], vacant_pos["y"], vacant_pos["width"], vacant_pos["height"], win32con.SWP_SHOWWINDOW | win32con.SWP_NOACTIVATE | win32con.SWP_NOZORDER)
-                last_known_slots["GUI"] = gui_state
-            except Exception: pass
-
-    active_hwnd = character_hwnds.get(active_char_name)
-    if active_hwnd and win32gui.IsWindow(active_hwnd):
-        active_state = (active_hwnd, main_pos["x"], main_pos["y"], main_pos["width"], main_pos["height"], "ACTIVE")
-        make_window_borderless(active_hwnd)
-        if last_known_slots.get(active_char_name) != active_state:
-            try:
-                win32gui.SetWindowPos(active_hwnd, win32con.HWND_TOP, main_pos["x"], main_pos["y"], main_pos["width"], main_pos["height"], win32con.SWP_SHOWWINDOW)
-                force_foreground_window(active_hwnd)
-                last_known_slots[active_char_name] = active_state
-            except Exception:
-                win32gui.ShowWindow(active_hwnd, win32con.SW_RESTORE)
+        try:
+            target = (bridge_pos["x"], bridge_pos["y"], bridge_pos["x"] + bridge_pos["width"], bridge_pos["y"] + bridge_pos["height"])
+            if win32gui.GetWindowRect(gui_hwnd) != target:
+                win32gui.SetWindowPos(gui_hwnd, win32con.HWND_NOTOPMOST, bridge_pos["x"], bridge_pos["y"], bridge_pos["width"], bridge_pos["height"], win32con.SWP_SHOWWINDOW | win32con.SWP_NOACTIVATE | win32con.SWP_NOZORDER)
+        except pywintypes.error as e:
+            print(f"[-] Could not position Bridge: {e}")
 
 # ==============================================================================
 # CALIBRATED POL AUTO-LOGIN ENGINE
@@ -973,15 +970,15 @@ class UnifiedSettingsDialog(QDialog):
         scroll_content = QWidget()
         scroll_grid = QGridLayout(scroll_content)
 
-        tv_frame = QFrame()
-        tv_frame.setStyleSheet("background-color: #1A1A24; border: 1px solid #282838; border-radius: 6px; padding: 4px;")
-        tv_form = QFormLayout(tv_frame)
-        tv_form.addRow(QLabel("=== MAIN TV MONITOR ==="), QLabel(""))
+        bridge_frame = QFrame()
+        bridge_frame.setStyleSheet("background-color: #1A1A24; border: 1px solid #282838; border-radius: 6px; padding: 4px;")
+        bridge_form = QFormLayout(bridge_frame)
+        bridge_form.addRow(QLabel("=== BRIDGE WINDOW ==="), QLabel(""))
         for k in ["x", "y", "width", "height"]:
-            key_name = f"TV_{k}"
-            self.inputs[key_name] = QLineEdit(str(CONFIG.get("MAIN_TV_POS", {}).get(k, 0)))
-            tv_form.addRow(QLabel(f"TV {k.upper()}:"), self.inputs[key_name])
-        scroll_grid.addWidget(tv_frame, 0, 0)
+            key_name = f"BRIDGE_{k}"
+            self.inputs[key_name] = QLineEdit(str(CONFIG.get("BRIDGE_POS", DEFAULT_CONFIG["BRIDGE_POS"])[k]))
+            bridge_form.addRow(QLabel(f"{k.upper()}:"), self.inputs[key_name])
+        scroll_grid.addWidget(bridge_frame, 0, 0)
 
         slots = CONFIG.get("SLOTS", {})
         col_idx, row_idx = 1, 0
@@ -989,7 +986,7 @@ class UnifiedSettingsDialog(QDialog):
             c_frame = QFrame()
             c_frame.setStyleSheet("background-color: #1A1A24; border: 1px solid #282838; border-radius: 6px; padding: 4px;")
             c_form = QFormLayout(c_frame)
-            c_form.addRow(QLabel(f"=== {char.upper()} SLOT ==="), QLabel(""))
+            c_form.addRow(QLabel(f"=== {char.upper()} WINDOW ==="), QLabel(""))
             char_slot_data = slots.get(char, {"x": 1720, "y": 0, "width": 840, "height": 470})
             for k in ["x", "y", "width", "height"]:
                 key_name = f"{char}_{k}"
@@ -1060,11 +1057,11 @@ class UnifiedSettingsDialog(QDialog):
             CONFIG["SE_PASSWORD"] = self.se_pwd_input.text().strip()
             CONFIG["POL_INITIAL_DELAY"] = float(self.pol_delay_input.text().strip() or "12.0")
 
-            CONFIG["MAIN_TV_POS"] = {
-                "x": int(self.inputs["TV_x"].text()),
-                "y": int(self.inputs["TV_y"].text()),
-                "width": int(self.inputs["TV_width"].text()),
-                "height": int(self.inputs["TV_height"].text())
+            CONFIG["BRIDGE_POS"] = {
+                "x": int(self.inputs["BRIDGE_x"].text()),
+                "y": int(self.inputs["BRIDGE_y"].text()),
+                "width": int(self.inputs["BRIDGE_width"].text()),
+                "height": int(self.inputs["BRIDGE_height"].text())
             }
             if "SLOTS" not in CONFIG: CONFIG["SLOTS"] = {}
             for char in CONFIG.get("CHARACTERS", CHARACTERS):
@@ -1081,13 +1078,13 @@ class UnifiedSettingsDialog(QDialog):
             print(f"[-] Config Save Error: {e}")
 
 # ==============================================================================
-# MASTER DASHBOARD GUI (840x470)
+# MASTER DASHBOARD GUI (1104x520)
 # ==============================================================================
 class MasterControlGUI(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("FFXI Tactical Command & Translation Bridge v9.1")
-        self.setFixedSize(840, 470)
+        self.setFixedSize(1104, 520)
         self.setWindowFlags(Qt.Window | Qt.FramelessWindowHint)
 
         self.worker = UnifiedWorker()
@@ -1100,6 +1097,8 @@ class MasterControlGUI(QMainWindow):
         self.trust_toggle_buttons = {}
         self.char_buttons = {}
         self.action_layouts = {}
+        self.character_columns = {}
+        self.swap_buttons = {}
         self.pending_leader = None
 
         self.setup_ui()
@@ -1112,6 +1111,7 @@ class MasterControlGUI(QMainWindow):
         chars = CONFIG.get("CHARACTERS", CHARACTERS)
         display_order = CONFIG.get("CHARACTER_DISPLAY_ORDER", [])
         chars = [c for c in display_order if c in chars] + [c for c in chars if c not in display_order]
+        self.character_order = chars
         central_widget = QWidget(self)
         self.setCentralWidget(central_widget)
         main_layout = QVBoxLayout(central_widget)
@@ -1161,8 +1161,8 @@ class MasterControlGUI(QMainWindow):
         main_layout.addLayout(header)
 
         # Column Dynamic Switchboard
-        cols_layout = QHBoxLayout()
-        cols_layout.setSpacing(6)
+        self.cols_layout = QHBoxLayout()
+        self.cols_layout.setSpacing(6)
 
         for char in chars:
             box = QFrame()
@@ -1176,7 +1176,20 @@ class MasterControlGUI(QMainWindow):
             c_btn.setFont(QFont("Consolas", 10, QFont.Bold))
             c_btn.clicked.connect(lambda checked, c=char: self.select_party_leader(c))
             self.char_buttons[char] = c_btn
-            box_layout.addWidget(c_btn)
+            char_header = QHBoxLayout()
+            char_header.setSpacing(2)
+            char_header.addWidget(c_btn, 1)
+            for other in chars:
+                if other == char:
+                    continue
+                swap_btn = QPushButton(f"↔ {CHARACTER_LABELS.get(other, other)}")
+                swap_btn.setFixedHeight(24)
+                swap_btn.setFont(QFont("Consolas", 8))
+                swap_btn.setToolTip(f"Swap {char} and {other} windows and columns")
+                swap_btn.clicked.connect(lambda checked, c=char, target=other: self.swap_characters(c, target))
+                self.swap_buttons[(char, other)] = swap_btn
+                char_header.addWidget(swap_btn)
+            box_layout.addLayout(char_header)
 
             action_rows = QWidget()
             action_rows_layout = QVBoxLayout(action_rows)
@@ -1214,9 +1227,10 @@ class MasterControlGUI(QMainWindow):
                 box_layout.addWidget(row)
 
             box_layout.addStretch()
-            cols_layout.addWidget(box)
+            self.character_columns[char] = box
+            self.cols_layout.addWidget(box, 1)
 
-        main_layout.addLayout(cols_layout)
+        main_layout.addLayout(self.cols_layout)
 
         # Monospace Live Log
         self.log_box = QTextEdit()
@@ -1229,25 +1243,51 @@ class MasterControlGUI(QMainWindow):
         self.update_character_ui(CONFIG.get("LEADER_NAME", "Taylormade"))
         self.update_lang_btn(CONFIG.get("USER_LANG", "EN"))
 
+    def swap_characters(self, first, second):
+        slots = CONFIG.get("SLOTS", {})
+        if first not in slots or second not in slots:
+            self.log(f"[-] Cannot swap {first} and {second}: both need window coordinates in Settings.")
+            return
+
+        order = self.character_order.copy()
+        first_index, second_index = order.index(first), order.index(second)
+        order[first_index], order[second_index] = order[second_index], order[first_index]
+        swapped_slots = {**slots, first: slots[second], second: slots[first]}
+        updated_config = {**CONFIG, "SLOTS": swapped_slots, "CHARACTER_DISPLAY_ORDER": order}
+        if not save_config(updated_config):
+            self.log(f"[-] Could not save the swap between {first} and {second}; layout unchanged.")
+            return
+
+        CONFIG["SLOTS"] = swapped_slots
+        CONFIG["CHARACTER_DISPLAY_ORDER"] = order
+        self.character_order = order
+        for column in self.character_columns.values():
+            self.cols_layout.removeWidget(column)
+        for char in order:
+            self.cols_layout.addWidget(self.character_columns[char], 1)
+        apply_layout(self.get_hwnd())
+        self.log(f"[Layout] Swapped {first} and {second}.")
+
     def update_character_actions(self, char):
         layout = self.action_layouts[char]
         while layout.count():
             layout.takeAt(0).widget().deleteLater()
 
         leader = CONFIG.get("LEADER_NAME", "Taylormade")
+        leader_label = CHARACTER_LABELS.get(leader, leader)
         if char.lower() != leader.lower():
             commands = [
                 [("Reload Trust", "//lua r trust"), ("Start Trust", "//trust start"),
-                 (f"Assist {leader}", f"//trust assist {leader}"),
-                 (f"Follow {leader}", f"//trust follow {leader}")],
+                 (f"Assist {leader_label}", f"//trust assist {leader}"),
+                 (f"Follow {leader_label}", f"//trust follow {leader}")],
                 [("Reload Gear", "//gs reload"), ("Stop Trust", "//trust stop"),
                  ("Assist Clear", "//trust assist clear"), ("Follow Clear", "//trust follow clear")],
             ]
         else:
             commands = [
-                [("Reload Trust", "//lua r trust"), ("Start Trust", "//trust start"),
+                [("Reload Trust", "//lua r trust"), ("Start All", "//trust startall"),
                  ("Mount All", "//trust mount all"), ("Warp All", "//warp all")],
-                [("Summon Trusts", None), ("Stop Trust", "//trust stop"),
+                [("Summon Trusts", None), ("Stop All", "//trust stopall"),
                  ("Dismount All", "//trust mount dismount all"), ("Sneaky All", "//pwat")],
             ]
         for command_row in commands:
@@ -1299,10 +1339,10 @@ class MasterControlGUI(QMainWindow):
                     self.log(f"[Auto-Boot] '{char}' client detected!")
                     break
 
-            apply_layout(chars[current_active_index], self.get_hwnd())
+            apply_layout(self.get_hwnd())
             time.sleep(5.0)
 
-        apply_layout(chars[current_active_index], self.get_hwnd())
+        apply_layout(self.get_hwnd())
         self.log("[Auto-Boot] All party members processed!")
 
     def toggle_translator_mode(self):
@@ -1380,8 +1420,7 @@ class MasterControlGUI(QMainWindow):
         dialog = UnifiedSettingsDialog(self)
         if dialog.exec():
             self.worker.reload_gemini()
-            chars = CONFIG.get("CHARACTERS", CHARACTERS)
-            apply_layout(chars[current_active_index % len(chars)], self.get_hwnd())
+            apply_layout(self.get_hwnd())
             self.update_lang_btn(CONFIG.get("USER_LANG", "EN"))
             self.log("[Settings] Settings updated!")
 
@@ -1455,8 +1494,22 @@ class MasterControlGUI(QMainWindow):
         hwnds = find_running_windows()
         if char_name not in hwnds:
             self.log(f"[Launcher] '{char_name}' not detected. Launching via POL...")
-            launch_character_process(char_name, auto_type_pwd=True, log_callback=self.log)
-        apply_layout(char_name, self.get_hwnd())
+            if launch_character_process(char_name, auto_type_pwd=True, log_callback=self.log):
+                self.wait_for_character_window(char_name, 120)
+            return
+        force_foreground_window(hwnds[char_name])
+
+    def wait_for_character_window(self, char_name, attempts):
+        hwnds = find_running_windows()
+        if char_name in hwnds:
+            apply_layout(self.get_hwnd())
+            chars = CONFIG.get("CHARACTERS", CHARACTERS)
+            if chars[current_active_index] == char_name:
+                force_foreground_window(hwnds[char_name])
+        elif attempts > 0:
+            QTimer.singleShot(1000, lambda: self.wait_for_character_window(char_name, attempts - 1))
+        else:
+            self.log(f"[-] Timed out waiting for {char_name}'s window.")
 
     def update_character_ui(self, active_char):
         for char, btn in self.char_buttons.items():
@@ -1469,6 +1522,5 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
     gui = MasterControlGUI()
     gui.show()
-    chars = CONFIG.get("CHARACTERS", CHARACTERS)
-    apply_layout(chars[0], gui.get_hwnd())
+    apply_layout(gui.get_hwnd())
     sys.exit(app.exec())

@@ -1,6 +1,7 @@
 <manifest>
   <file>ability_recasts</file>
   <file>action_messages</file>
+  <file>alter_ego_points</file>
   <file>augments</file>
   <file>auto_translates</file>
   <file>bags</file>
@@ -40,5 +41,6 @@
   <file>titles</file>
   <file>weapon_skills</file>
   <file>weather</file>
+  <file>weather_patterns</file>
   <file>zones</file>
 </manifest>

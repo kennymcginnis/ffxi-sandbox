@@ -1,0 +1,16 @@
+sets.default = {
+	main = "Solstice",
+	sub = "Ammurapi Shield",
+	range = "Nepote Bell",
+	head = "Nyame Helm",
+	body = "Nyame Mail",
+	hands = "Nyame Gauntlets",
+	legs = "Nyame Flanchard",
+	feet = "Nyame Sollerets",
+	neck = "Rep. Silver Medal",
+	waist = "Swift Belt",
+	left_ear = "Alabaster Earring",
+	right_ear = "Loquac. Earring",
+	left_ring = "Shneddick Ring",
+	back = "Aptitude Mantle +1",
+}
