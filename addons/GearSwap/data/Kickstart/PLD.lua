@@ -5,43 +5,43 @@ include("common")
 -- Do not delete this line.
 sets = {}
 sets.default = {
-	main = "Sakpata's Sword",
-	sub = "Weather. Shield +1",
-	ammo = "Charitoni Sling",
-	head = "Sakpata's Helm",
-	body = "Sakpata's Plate",
-	hands = "Sakpata's Gauntlets",
-	legs = "Sakpata's Cuisses",
-	feet = "Sakpata's Leggings",
-	neck = "Knight's Beads",
-	waist = "Sroda Belt",
-	left_ear = "Alabaster Earring",
-	right_ear = "Cryptic Earring",
-	left_ring = "Stikini Ring +1", -- Shneddick Ring
-	right_ring = "Sulevia's Ring",
-	back = "Rudianos's Mantle",
+	main = "Sakpata's Sword", -- Damage taken -10%, Fast Cast +10%, Phalanx received +5
+	sub = "Weather. Shield +1", -- Shield skill +106, physical damage taken -10%, magic damage taken -25%
+	ammo = "Charitoni Sling", -- HP +25, VIT +2, enmity +1
+	head = "Sakpata's Helm", -- Damage taken -7%, Fast Cast +8%, Double Attack +5%
+	body = "Sakpata's Plate", -- Damage taken -10%, HP and Double Attack +8%
+	hands = "Sakpata's Gauntlets", -- Damage taken -8%, VIT and Double Attack +6%
+	legs = "Sakpata's Cuisses", -- Damage taken -9%, Phalanx received +5
+	feet = "Sakpata's Leggings", -- Damage taken -6%, magic evasion and Double Attack +4%
+	neck = "Knight's Beads", -- Enmity +5; augment not specified
+	waist = "Sroda Belt", -- Cure potency +35%; increases healing and enhancing MP cost
+	left_ear = "Alabaster Earring", -- HP +100 and damage taken -5%
+	right_ear = "Cryptic Earring", -- HP +40 and enmity +4
+	left_ring = "Stikini Ring +1", -- Refresh +1 and magic skills; alternative: Shneddick Ring
+	right_ring = "Sulevia's Ring", -- Accuracy +6, attack +6 and damage taken -3%
+	back = "Rudianos's Mantle", -- Converts physical damage taken to MP and improves block rate; augments unspecified
 }
 
 sets.defense = set_combine(sets.default, {
-	right_ring = "Murky Ring",
+	right_ring = "Murky Ring", -- Damage taken -10%
 })
 sets.idle = sets.defense
 sets.engaged = set_combine(sets.defense, {
-	left_ring = "Regal Ring",
+	left_ring = "Regal Ring", -- HP +50, STR, DEX, VIT and attack
 })
 
 sets.nyame = {
-	head = "Nyame Helm",
-	body = "Nyame Mail",
-	hands = "Nyame Gauntlets",
-	legs = "Nyame Flanchard",
-	feet = "Nyame Sollerets",
+	head = "Nyame Helm", -- MND, magic accuracy and damage taken -7%
+	body = "Nyame Mail", -- MND, magic accuracy and damage taken -9%
+	hands = "Nyame Gauntlets", -- MND, magic accuracy and damage taken -7%
+	legs = "Nyame Flanchard", -- MND, magic accuracy and damage taken -8%
+	feet = "Nyame Sollerets", -- MND, magic accuracy and damage taken -7%
 }
 
 sets.WS = {}
-sets.WS.default = { right_ear = "Moonshade Earring" }
+sets.WS.default = { right_ear = "Moonshade Earring" } -- TP bonus if augmented; augment not verified
 sets.WS.physical = set_combine(sets.WS.default, {
-	feet = "Sulev. Leggings +2",
+	feet = "Sulev. Leggings +2", -- Weapon skill damage +7% and damage taken -4%
 })
 sets.WS.magic = set_combine(sets.nyame, sets.WS.default)
 for _, name in ipairs({ "Savage Blade", "Circle Blade", "Knights of Round", "Atonement" }) do
@@ -51,17 +51,17 @@ for _, name in ipairs({ "Burning Blade", "Red Lotus Blade", "Shining Blade", "Se
 	sets.WS[name] = sets.WS.magic
 end
 
-sets.enmity = { left_ring = "Odium Ring" }
-sets.JA = { Chivalry = sets.nyame }
+sets.enmity = { left_ring = "Odium Ring" } -- Enmity +4
+sets.JA = { Chivalry = sets.nyame } -- MND for MP restored while retaining damage reduction
 for _, name in ipairs({ "Provoke", "Shield Bash", "Sentinel", "Rampart", "Palisade", "Cover", "Invincible", "Intervene" }) do
 	sets.JA[name] = sets.enmity
 end
 
-sets.precast = { FastCast = { head = "Sakpata's Helm" } }
+sets.precast = { FastCast = { head = "Sakpata's Helm" } } -- Fast Cast +8%
 sets.midcast = {
-	Cure = { waist = "Sroda Belt" },
+	Cure = { waist = "Sroda Belt" }, -- Cure potency +35%
 	Flash = sets.enmity,
-	Phalanx = { legs = "Sakpata's Cuisses" },
+	Phalanx = { legs = "Sakpata's Cuisses" }, -- Phalanx received +5
 	DivineDamage = sets.nyame,
 }
 
