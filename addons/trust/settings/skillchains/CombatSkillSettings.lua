@@ -18,17 +18,7 @@ function CombatSkillSettings.new(combatSkillName, blacklist, defaultWeaponSkillN
 end
 
 function CombatSkillSettings:is_valid(player)
-    local weapons = require('cylibs/res/weapons')
-
-    local weapon_ids = L{ player:get_main_weapon_id(), player:get_ranged_weapon_id() }:compact_map()
-    for weapon_id in weapon_ids:it() do
-        local main_weapon_skill = weapons[weapon_id].skill
-        if self.combatSkillId == main_weapon_skill then
-            return true
-        end
-    end
-    weapons = nil
-    return false
+    return player:get_combat_skill_ids():contains(self.combatSkillId)
 end
 
 function CombatSkillSettings:get_abilities(include_blacklist, include_unknown)

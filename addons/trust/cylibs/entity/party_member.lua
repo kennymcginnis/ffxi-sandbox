@@ -805,10 +805,17 @@ end
 -- Sets the ranged weapon item id.
 -- @tparam number ranged_weapon_id Item id (see res/items.lua)
 function PartyMember:update_combat_skills()
-    local combat_skill_ids = L{ self:get_main_weapon_id(), self:get_ranged_weapon_id() }:filter(function(weapon_id) return weapon_id ~= 0 end):compact_map():map(function(weapon_id)
+    local weapon_ids = L{}
+    if self:get_main_weapon_id() ~= nil then
+        weapon_ids:append(self:get_main_weapon_id())
+    end
+    if self:get_ranged_weapon_id() ~= nil then
+        weapon_ids:append(self:get_ranged_weapon_id())
+    end
+    local combat_skill_ids = weapon_ids:map(function(weapon_id)
         local weapon = Weapon.new(weapon_id)
-        return weapon:get_combat_skill()
-    end)
+        return weapon and weapon:get_combat_skill()
+    end):compact_map()
     if self.combat_skill_ids:equals(combat_skill_ids) then
         return
     end

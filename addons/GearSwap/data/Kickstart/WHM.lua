@@ -17,15 +17,15 @@ sets.idleDT = {
 	waist = "Othila Sash", -- Enmity -2, spell interruption rate down 10%
 	left_ear = "Alabaster Earring", -- Damage taken -5%, HP +100
 	right_ear = "Bloodgem Earring", -- HP +35, MP +15
-	left_ring = "Murky Ring", -- Damage taken -10%
-	right_ring = "Stikini Ring +1", -- Refresh +1, magic skills +8
+	left_ring = "Shneddick Ring", -- Movement speed +18%
+	right_ring = "Murky Ring", -- Damage taken -10%
 	back = "Aptitude Mantle +1", -- Capacity point bonus +30%
 }
 
 sets.idleRefresh = set_combine(sets.idleDT, {
 	head = "Inyanga Tiara +2", -- Third Inyanga piece
 	feet = "Inyan. Crackows +2", -- Fourth Inyanga piece
-	left_ring = "Shneddick Ring", -- Movement speed +18%
+	right_ring = "Stikini Ring +1", -- Refresh +1, magic skills +8
 })
 sets.idle = sets.idleDT
 sets.default = sets.idleDT
@@ -33,6 +33,8 @@ sets.default = sets.idleDT
 sets.engaged = set_combine(sets.idleDT, {
 	body = "Nyame Mail", -- Accuracy +40, damage taken -9%
 	hands = "Nyame Gauntlets", -- Accuracy +40, damage taken -7%
+	left_ring = "Murky Ring", -- Damage taken -10%
+	right_ring = "Stikini Ring +1", -- Refresh +1, magic skills +8
 })
 
 sets.precast = {
@@ -63,6 +65,7 @@ sets.midcast.Cure = set_combine(action_set(sets.idleRefresh), {
 sets.midcast.Cursna = sets.midcast.Cure
 sets.midcast.Enhancing = set_combine(action_set(sets.idleDT), {
 	hands = "Inyan. Dastanas +2", -- Enhancing magic skill +20
+	left_ring = "Murky Ring", -- Damage taken -10%
 	right_ring = "Stikini Ring +1", -- Enhancing magic skill +8
 })
 sets.midcast.Bar = sets.midcast.Enhancing

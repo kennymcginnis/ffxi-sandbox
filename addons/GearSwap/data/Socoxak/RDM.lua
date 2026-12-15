@@ -19,7 +19,8 @@ sets.default = {
 	left_ear = "Ethereal Earring", -- Converts 3% of damage taken to MP
 	right_ear = "Loquac. Earring", -- Fast Cast and MP
 	left_ring = "Tamas Ring", -- INT, MND and MP
-	right_ring = "Stikini Ring +1", -- Refresh +1, magic accuracy and magic skills
+	right_ring = "Murky Ring", -- Magic accuracy, damage taken -10%, Spell interruption rate -3%
+	-- right_ring = "Stikini Ring +1", -- Refresh +1, magic accuracy and magic skills
 	back = { name = "Ghostfyre Cape", augments = { "Enfb.mag. skill +3", "Enha.mag. skill +8", "Mag. Acc.+7", "Enh. Mag. eff. dur. +15" } }, -- Enhancing duration, magic skills and Enspell damage
 }
 

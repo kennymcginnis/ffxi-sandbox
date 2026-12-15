@@ -55,7 +55,8 @@ end
 
 status_change("Idle", "Engaged")
 assert(sets.idle == sets.idleDT and equipped.head == "Nyame Helm")
-assert(equipped.body == "Inyanga Jubbah +2" and equipped.left_ring == "Murky Ring")
+assert(equipped.body == "Inyanga Jubbah +2" and equipped.left_ring == "Shneddick Ring")
+assert(equipped.right_ring == "Murky Ring")
 check_default_gear()
 assert(equipped.neck == "Aceso's Choker +1" and equipped.waist == "Othila Sash")
 
@@ -75,20 +76,22 @@ test_spell("Banish III", "Divine Magic", sets.midcast.DivineDamage)
 self_command("idle")
 assert(sets.idle == sets.idleRefresh)
 assert(equipped.head == "Inyanga Tiara +2" and equipped.feet == "Inyan. Crackows +2")
-assert(equipped.left_ring == "Shneddick Ring")
+assert(equipped.left_ring == "Shneddick Ring" and equipped.right_ring == "Stikini Ring +1")
 test_spell("Cure IV", "Healing Magic", sets.midcast.Cure)
-assert(equipped.head == "Inyanga Tiara +2")
+assert(equipped.head == "Inyanga Tiara +2" and equipped.left_ring == "Shneddick Ring")
 
 busy = true
 self_command("idle")
 assert(sets.idle == sets.idleDT and equipped.head == "Inyanga Tiara +2")
 busy = false
 aftercast({ english = "Cure IV" })
-assert(equipped.head == "Nyame Helm")
+assert(equipped.head == "Nyame Helm" and equipped.left_ring == "Shneddick Ring")
+assert(equipped.right_ring == "Murky Ring")
 
 player.status = "Engaged"
 status_change("Engaged", "Idle")
 assert(equipped.body == "Nyame Mail" and equipped.hands == "Nyame Gauntlets")
+assert(equipped.left_ring == "Murky Ring" and equipped.right_ring == "Stikini Ring +1")
 local ws = { type = "WeaponSkill", english = "Judgment" }
 precast(ws)
 assert(last_set == sets.WS.default)

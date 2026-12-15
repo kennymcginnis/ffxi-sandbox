@@ -1,4 +1,5 @@
 local DisposeBag = require('cylibs/events/dispose_bag')
+local Weapon = require('cylibs/battle/weapons/weapon')
 
 local Aftermather = setmetatable({}, {__index = Role })
 Aftermather.__index = Aftermather
@@ -165,20 +166,24 @@ end
 function Aftermather:update_weapons()
     self:set_aftermath_weapon_skill(nil)
 
-    local weapons = require('cylibs/res/weapons')
+    local player = self:get_party():get_player()
+    local weapon_ids = L{}
+    if player:get_main_weapon_id() ~= nil then
+        weapon_ids:append(player:get_main_weapon_id())
+    end
+    if player:get_ranged_weapon_id() ~= nil then
+        weapon_ids:append(player:get_ranged_weapon_id())
+    end
 
-    local weapon_names = L{
-        self:get_party():get_player():get_main_weapon_id(),
-        self:get_party():get_player():get_ranged_weapon_id()
-    }:compact_map():map(function(weapon_id) return weapons[weapon_id].en end)
-
-    for weapon_name in weapon_names:it() do
-        local aftermath_weapon_skill_id = aftermath_weapon_skills[weapon_name]
-        if aftermath_weapon_skill_id then
-            self:set_aftermath_weapon_skill(WeaponSkill.new(res.weapon_skills[aftermath_weapon_skill_id].en, L{ MinTacticalPointsCondition.new(3000) }))
+    for weapon_id in weapon_ids:it() do
+        local weapon = Weapon.new(weapon_id)
+        if weapon then
+            local aftermath_weapon_skill_id = aftermath_weapon_skills[weapon:get_name()]
+            if aftermath_weapon_skill_id then
+                self:set_aftermath_weapon_skill(WeaponSkill.new(res.weapon_skills[aftermath_weapon_skill_id].en, L{ MinTacticalPointsCondition.new(3000) }))
+            end
         end
     end
-    weapons = nil
 end
 
 function Aftermather:set_is_aftermath_active(is_aftermath_active)

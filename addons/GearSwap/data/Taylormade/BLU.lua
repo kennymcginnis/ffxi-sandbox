@@ -20,7 +20,8 @@ sets.default = {
 	left_ear = "Suppanomimi", -- Dual Wield +5 and sword skill +5
 	right_ear = "Mache Earring +1", -- Accuracy +10 and Double Attack +2%
 	left_ring = "Etana Ring", -- HP, MP, accuracy and magic accuracy
-	right_ring = "Stikini Ring +1", -- Refresh +1, magic accuracy and magic skills
+	right_ring = "Murky Ring", -- Magic accuracy, damage taken -10%, Spell interruption rate -3%
+	-- right_ring = "Stikini Ring +1", -- Refresh +1, magic accuracy and magic skills
 	back = { name = "Mecisto. Mantle", augments = { "Cap. Point+38%", "MP+25", "Mag. Acc.+3", "DEF+3" } }, -- Capacity Points +38%, MP and magic accuracy
 }
 
